@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Publicar uma oportunidade no ITC Talent Hub.">
+  <title>Publicar oportunidade — ITC Talent Hub</title>
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/forms.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="pagina-aplicacao" data-raiz="../.." data-pagina="oportunidades">
+  <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <div class="app-shell">
+    <div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
+    <header class="app-cabecalho">
+      <div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><a class="breadcrumbs" href="opportunities.html">← Voltar às oportunidades</a></div>
+      <div class="app-cabecalho__accoes"><span class="badge badge--suave">Área de empresa</span><span class="avatar avatar--pequeno" aria-label="MobiTech">MT</span></div>
+    </header>
+    <main class="app-conteudo" id="conteudo">
+      <header class="pagina-topo"><div><span class="sobretitulo">Recrutamento</span><h1>Publicar oportunidade.</h1><p>Apresenta a função com clareza para receber candidaturas mais relevantes.</p></div></header>
+      <form class="formulario formulario-pagina" data-formulario="oportunidade" novalidate>
+        <section class="formulario-seccao">
+          <header class="formulario-seccao__titulo"><h2>Informação principal</h2><p>Campos assinalados são obrigatórios.</p></header>
+          <div class="formulario__linha">
+            <div class="formulario__grupo"><label for="titulo">Título da oportunidade *</label><input id="titulo" name="titulo" maxlength="90" autocomplete="off" placeholder="Ex.: Estágio em Desenvolvimento Web" required><span class="formulario__erro" data-erro="titulo"></span></div>
+            <div class="formulario__grupo"><label for="empresa">Empresa *</label><input id="empresa" name="empresa" maxlength="80" autocomplete="organization" placeholder="Nome da organização" required><span class="formulario__erro" data-erro="empresa"></span></div>
+          </div>
+          <div class="formulario__linha">
+            <div class="formulario__grupo"><label for="tipo">Tipo *</label><select id="tipo" name="tipo" required><option value="">Seleccionar</option><option>Estágio</option><option>Primeiro emprego</option><option>Projecto</option><option>Programa</option></select><span class="formulario__erro" data-erro="tipo"></span></div>
+            <div class="formulario__grupo"><label for="modalidade">Modalidade *</label><select id="modalidade" name="modalidade" required><option value="">Seleccionar</option><option>Presencial</option><option>Híbrido</option><option>Remoto</option></select><span class="formulario__erro" data-erro="modalidade"></span></div>
+          </div>
+          <div class="formulario__linha">
+            <div class="formulario__grupo"><label for="localizacao">Localização *</label><input id="localizacao" name="localizacao" maxlength="70" placeholder="Ex.: Maputo" required><span class="formulario__erro" data-erro="localizacao"></span></div>
+            <div class="formulario__grupo"><label for="prazo">Prazo de candidatura *</label><input id="prazo" name="prazo" type="date" required><span class="formulario__erro" data-erro="prazo"></span></div>
+          </div>
+        </section>
+        <section class="formulario-seccao">
+          <header class="formulario-seccao__titulo"><h2>Descrição e competências</h2><p>Evita dados pessoais ou informação confidencial.</p></header>
+          <div class="formulario__grupo"><label for="descricao">Descrição *</label><textarea id="descricao" name="descricao" maxlength="1800" placeholder="Responsabilidades, contexto e condições da oportunidade" required></textarea><span class="formulario__erro" data-erro="descricao"></span></div>
+          <div class="formulario__grupo"><label for="competencias">Competências *</label><input id="competencias" name="competencias" maxlength="160" placeholder="HTML, JavaScript, Comunicação" required><span class="formulario__ajuda">Separa cada competência por vírgula.</span><span class="formulario__erro" data-erro="competencias"></span></div>
+        </section>
+        <div class="formulario__accoes"><a class="botao botao--secundario" href="opportunities.html">Cancelar</a><button class="botao botao--primario" type="submit">Publicar oportunidade</button></div>
+      </form>
+    </main>
+  </div>
+  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/opportunities.js"></script>
+</body>
+</html>

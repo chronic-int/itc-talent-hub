@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Acompanhamento de candidaturas no ITC Talent Hub.">
+  <title>Candidaturas — ITC Talent Hub</title>
+  <link rel="stylesheet" href="../../assets/css/main.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/forms.css"><link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="pagina-aplicacao" data-raiz="../.." data-pagina="candidaturas">
+  <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <div class="app-shell">
+    <div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
+    <header class="app-cabecalho">
+      <div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar candidaturas</span><input type="search" maxlength="80" data-pesquisa-candidaturas placeholder="Pesquisar candidaturas"></label></div>
+      <div class="app-cabecalho__accoes"><a class="botao botao--texto botao--pequeno" href="opportunities.html">Explorar oportunidades</a><span class="avatar avatar--pequeno" aria-label="Amélia Mucavele">AM</span></div>
+    </header>
+    <main class="app-conteudo" id="conteudo">
+      <header class="pagina-topo">
+        <div><span class="sobretitulo">Percurso profissional</span><h1>As tuas candidaturas.</h1><p>Acompanha cada processo e prepara com antecedência os próximos passos.</p></div>
+        <a class="botao botao--primario" href="opportunities.html">Encontrar oportunidades</a>
+      </header>
+      <section class="grelha-metricas" aria-label="Resumo das candidaturas">
+        <article class="metrica"><span class="metrica__icone" aria-hidden="true">□</span><small>Total</small><strong>04</strong></article>
+        <article class="metrica"><span class="metrica__icone" aria-hidden="true">○</span><small>Em análise</small><strong>01</strong></article>
+        <article class="metrica"><span class="metrica__icone" aria-hidden="true">◎</span><small>Entrevistas</small><strong>01</strong></article>
+        <article class="metrica"><span class="metrica__icone" aria-hidden="true">✓</span><small>Enviadas</small><strong>01</strong></article>
+      </section>
+      <section class="painel">
+        <header class="painel__cabecalho"><h2>Histórico</h2><div class="tabs" role="tablist" aria-label="Filtrar candidaturas"><button class="tab" type="button" role="tab" aria-selected="true" data-estado-candidaturas="">Todas</button><button class="tab" type="button" role="tab" aria-selected="false" data-estado-candidaturas="activas">Activas</button><button class="tab" type="button" role="tab" aria-selected="false" data-estado-candidaturas="concluidas">Concluídas</button></div></header>
+        <div class="painel__corpo tabela-responsiva">
+          <table class="tabela"><thead><tr><th>Oportunidade</th><th>Empresa</th><th>Data</th><th>Estado</th><th><span class="sr-only">Acção</span></th></tr></thead><tbody data-lista="candidaturas"></tbody></table>
+          <div class="estado-vazio estado-vazio--compacto" data-estado-vazio="candidaturas" hidden><h3>Nenhuma candidatura neste filtro</h3><p>Selecciona outro estado ou explora novas oportunidades.</p></div>
+        </div>
+      </section>
+      <section class="seccao seccao--compacta" aria-labelledby="candidatos-empresa">
+        <header class="seccao__cabecalho">
+          <div><span class="sobretitulo">Vista da empresa · MobiTech</span><h2 id="candidatos-empresa">Candidatos recebidos</h2><p>Este bloco distingue o contexto da empresa e antecipa o futuro fluxo de recrutamento.</p></div>
+          <span class="badge badge--aviso">Demonstração</span>
+        </header>
+        <div class="painel">
+          <div class="painel__corpo tabela-responsiva">
+            <table class="tabela">
+              <thead><tr><th>Candidato</th><th>Curso</th><th>Compatibilidade</th><th>Estado</th><th><span class="sr-only">Acção</span></th></tr></thead>
+              <tbody>
+                <tr><td data-rotulo="Candidato"><strong>Amélia Mucavele</strong></td><td data-rotulo="Curso">Programação de Sistemas</td><td data-rotulo="Compatibilidade">HTML · JavaScript</td><td data-rotulo="Estado"><span class="estado-candidatura">Em análise</span></td><td class="tabela__accao"><button class="botao botao--secundario botao--pequeno" type="button" data-rever-candidato>Rever</button></td></tr>
+                <tr><td data-rotulo="Candidato"><strong>Celso Mbanze</strong></td><td data-rotulo="Curso">Programação de Sistemas</td><td data-rotulo="Compatibilidade">CSS · Acessibilidade</td><td data-rotulo="Estado"><span class="estado-candidatura estado-candidatura--sucesso">Entrevista</span></td><td class="tabela__accao"><button class="botao botao--secundario botao--pequeno" type="button" data-rever-candidato>Rever</button></td></tr>
+                <tr><td data-rotulo="Candidato"><strong>Nádia Bila</strong></td><td data-rotulo="Curso">Gestão de Sistemas</td><td data-rotulo="Compatibilidade">Python · MySQL</td><td data-rotulo="Estado"><span class="estado-candidatura">Novo</span></td><td class="tabela__accao"><button class="botao botao--secundario botao--pequeno" type="button" data-rever-candidato>Rever</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/opportunities.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<nav class="navbar" aria-label="Navegação principal">
+  <a class="marca" href="{{ROOT}}/pages/index.html" aria-label="ITC Talent Hub - Início">
+    <span class="marca__simbolo" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span class="marca__texto">ITC <strong>Talent Hub</strong></span>
+  </a>
+
+  <button class="navbar__alternador" type="button" aria-expanded="false" aria-controls="menu-principal">
+    <span class="sr-only">Abrir navegação</span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+  </button>
+
+  <div class="navbar__conteudo" id="menu-principal">
+    <div class="navbar__links">
+      <a href="{{ROOT}}/pages/index.html" data-nav="inicio">Início</a>
+      <a href="{{ROOT}}/pages/projects/projects.html" data-nav="projectos">Projectos</a>
+      <a href="{{ROOT}}/pages/opportunities/opportunities.html" data-nav="oportunidades">Oportunidades</a>
+      <a href="{{ROOT}}/pages/mentorship/mentors.html" data-nav="mentoria">Mentoria</a>
+      <a href="{{ROOT}}/pages/index.html#sobre" data-nav="sobre">Sobre</a>
+    </div>
+
+    <div class="navbar__accoes">
+      <a class="botao botao--texto" href="{{ROOT}}/pages/login.html">Entrar</a>
+      <a class="botao botao--primario botao--pequeno" href="{{ROOT}}/pages/register.html">
+        Criar conta
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</nav>

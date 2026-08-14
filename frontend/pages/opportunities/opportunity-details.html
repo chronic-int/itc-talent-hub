@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detalhes de uma oportunidade profissional no ITC Talent Hub.">
+  <title>Oportunidade — ITC Talent Hub</title>
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/forms.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="pagina-publica" data-raiz="../.." data-pagina="oportunidades">
+  <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="pagina-publica__cabecalho" data-componente="navbar"></header>
+  <main class="seccao" id="conteudo">
+    <div class="contentor">
+      <div class="breadcrumbs"><a href="../index.html">Início</a><span>/</span><a href="opportunities.html">Oportunidades</a><span>/</span><span data-oportunidade="titulo">Detalhe</span></div>
+      <div class="detalhe-grelha">
+        <article class="painel painel--artigo detalhe-conteudo">
+          <div class="oportunidade-cabecalho">
+            <span class="empresa-marca empresa-marca--grande" data-oportunidade="sigla">MT</span>
+            <div>
+              <p class="cartao__sobretitulo" data-oportunidade="empresa">Empresa</p>
+              <h1 data-oportunidade="titulo">Oportunidade</h1>
+              <div class="lista-tags" aria-label="Informação principal">
+                <span class="tag" data-oportunidade="tipo"></span>
+                <span class="tag" data-oportunidade="localizacao"></span>
+                <span class="tag" data-oportunidade="modalidade"></span>
+              </div>
+            </div>
+          </div>
+          <div class="texto-artigo">
+            <h2>Sobre a oportunidade</h2>
+            <p data-oportunidade="descricao"></p>
+            <h2>O perfil que procuramos</h2>
+            <p>Procuramos uma pessoa curiosa, responsável e disponível para aprender com a equipa. Projectos académicos e vontade de evoluir contam tanto como experiência formal.</p>
+            <h2>Competências valorizadas</h2>
+            <div class="lista-tags" data-oportunidade="competencias"></div>
+            <div class="nota-demonstracao"><strong>Protótipo demonstrativo</strong><p>Os dados desta oportunidade são fictícios e servem para validar a experiência de utilização.</p></div>
+          </div>
+        </article>
+
+        <aside class="painel detalhe-lateral">
+          <header class="painel__cabecalho"><h2>Candidatura</h2></header>
+          <div class="painel__corpo pilha-accoes">
+            <div class="resumo-chave"><small>Prazo</small><strong data-oportunidade="prazo"></strong></div>
+            <div class="resumo-chave"><small>Publicada em</small><strong data-oportunidade="publicadaEm"></strong></div>
+            <button class="botao botao--primario botao--bloco" type="button" data-candidatar>Candidatar-me</button>
+            <button class="botao botao--secundario botao--bloco" type="button" data-guardar>Guardar oportunidade</button>
+            <a class="botao botao--texto botao--bloco" href="applications.html">Ver candidaturas</a>
+            <p class="texto-pequeno">A demonstração não envia dados para entidades externas.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <div data-componente="footer"></div>
+  <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/opportunities.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+"use strict";
+
+(function configurarOportunidades() {
+  function renderizarLista() {
+    const aplicacao = window.ITCTalentHub;
+    const lista = document.querySelector("[data-lista='oportunidades']");
+
+    if (!aplicacao || !lista) {
+      return;
+    }
+
+    const pesquisa = document.querySelector("[data-filtro='pesquisa-oportunidades']");
+    const tipo = document.querySelector("[data-filtro='tipo-oportunidades']");
+    const modalidade = document.querySelector("[data-filtro='modalidade-oportunidades']");
+    const vazio = document.querySelector("[data-estado-vazio='oportunidades']");
+    const contador = document.querySelector("[data-contador='oportunidades']");
+
+    function filtrar() {
+      const termo = pesquisa.value.trim().toLocaleLowerCase("pt-PT");
+      const resultados = aplicacao.dados.oportunidades.filter((oportunidade) => {
+        const texto = [oportunidade.titulo, oportunidade.empresa, ...oportunidade.competencias].join(" ").toLocaleLowerCase("pt-PT");
+        return texto.includes(termo)
+          && (!tipo.value || oportunidade.tipo === tipo.value)
+          && (!modalidade.value || oportunidade.modalidade === modalidade.value);
+      });
+
+      lista.replaceChildren(...resultados.map(aplicacao.criarCartaoOportunidade));
+      lista.hidden = resultados.length === 0;
+      vazio.hidden = resultados.length > 0;
+      contador.textContent = `${resultados.length} ${resultados.length === 1 ? "oportunidade" : "oportunidades"}`;
+    }
+
+    [pesquisa, tipo, modalidade].forEach((campo) => campo.addEventListener(campo === pesquisa ? "input" : "change", filtrar));
+    document.querySelector("[data-limpar-filtros]")?.addEventListener("click", () => {
+      pesquisa.value = "";
+      tipo.value = "";
+      modalidade.value = "";
+      filtrar();
+      pesquisa.focus();
+    });
+    filtrar();
+  }
+
+  function renderizarDetalhe() {
+    const aplicacao = window.ITCTalentHub;
+    const titulo = document.querySelector("[data-oportunidade='titulo']");
+
+    if (!aplicacao || !titulo) {
+      return;
+    }
+
+    const id = Number(new URLSearchParams(window.location.search).get("id") || 1);
+    const oportunidade = aplicacao.dados.oportunidades.find((item) => item.id === id) || aplicacao.dados.oportunidades[0];
+    const campos = ["titulo", "empresa", "sigla", "tipo", "localizacao", "modalidade"];
+
+    campos.forEach((campo) => {
+      document.querySelectorAll(`[data-oportunidade='${campo}']`).forEach((elemento) => {
+        elemento.textContent = oportunidade[campo];
+      });
+    });
+
+    document.querySelector("[data-oportunidade='descricao']").textContent = oportunidade.descricao;
+    document.querySelector("[data-oportunidade='prazo']").textContent = aplicacao.formatarData(oportunidade.prazo, { year: "numeric" });
+    document.querySelector("[data-oportunidade='publicadaEm']").textContent = aplicacao.formatarData(oportunidade.publicadaEm, { year: "numeric" });
+    document.querySelector("[data-oportunidade='competencias']").replaceChildren(...oportunidade.competencias.map(aplicacao.criarTag));
+    document.title = `${oportunidade.titulo} — ITC Talent Hub`;
+
+    const chave = `itc-candidatura-${oportunidade.id}`;
+    const candidatar = document.querySelector("[data-candidatar]");
+    const guardar = document.querySelector("[data-guardar]");
+
+    if (sessionStorage.getItem(chave)) {
+      candidatar.textContent = "Candidatura enviada";
+      candidatar.disabled = true;
+    }
+
+    candidatar.addEventListener("click", () => {
+      sessionStorage.setItem(chave, "enviada");
+      candidatar.textContent = "Candidatura enviada";
+      candidatar.disabled = true;
+      aplicacao.mostrarToast("Candidatura registada nesta demonstração.");
+    });
+
+    guardar.addEventListener("click", () => {
+      const guardada = guardar.getAttribute("aria-pressed") === "true";
+      guardar.setAttribute("aria-pressed", String(!guardada));
+      guardar.textContent = guardada ? "Guardar oportunidade" : "Oportunidade guardada";
+      aplicacao.mostrarToast(guardada ? "Oportunidade removida dos guardados." : "Oportunidade guardada.");
+    });
+  }
+
+  function configurarFormulario() {
+    const formulario = document.querySelector("[data-formulario='oportunidade']");
+
+    if (!formulario) {
+      return;
+    }
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      const obrigatorios = ["titulo", "empresa", "tipo", "modalidade", "localizacao", "prazo", "descricao", "competencias"];
+      let valido = true;
+
+      obrigatorios.forEach((nome) => {
+        const campo = formulario.elements[nome];
+        const invalido = !campo.value.trim();
+        const erro = formulario.querySelector(`[data-erro='${nome}']`);
+        campo.setAttribute("aria-invalid", String(invalido));
+        campo.closest(".formulario__grupo")?.classList.toggle("formulario__grupo--erro", invalido);
+        erro.textContent = invalido ? "Este campo é obrigatório." : "";
+        valido = valido && !invalido;
+      });
+
+      if (!valido) {
+        formulario.querySelector("[aria-invalid='true']")?.focus();
+        return;
+      }
+
+      window.ITCTalentHub?.mostrarToast("Oportunidade publicada nesta demonstração.");
+      window.setTimeout(() => { window.location.href = "opportunity-details.html?id=1"; }, 700);
+    });
+  }
+
+  function renderizarCandidaturas() {
+    const aplicacao = window.ITCTalentHub;
+    const corpoTabela = document.querySelector("[data-lista='candidaturas']");
+
+    if (!aplicacao || !corpoTabela) {
+      return;
+    }
+
+    const pesquisa = document.querySelector("[data-pesquisa-candidaturas]");
+    const vazio = document.querySelector("[data-estado-vazio='candidaturas']");
+    let filtroEstado = "";
+
+    function criarLinha(candidatura) {
+      const linha = document.createElement("tr");
+      const classeEstado = candidatura.estado === "Entrevista" ? "estado-candidatura--sucesso" : candidatura.estado === "Não seleccionada" ? "estado-candidatura--inactivo" : "";
+      const valores = [candidatura.titulo, candidatura.empresa, aplicacao.formatarData(candidatura.data, { year: "numeric" })];
+
+      valores.forEach((valor, indice) => {
+        const celula = document.createElement("td");
+        const texto = indice === 0 ? document.createElement("strong") : document.createElement("span");
+        celula.dataset.rotulo = ["Oportunidade", "Empresa", "Data"][indice];
+        texto.textContent = valor;
+        celula.append(texto);
+        linha.append(celula);
+      });
+
+      const estado = document.createElement("td");
+      estado.dataset.rotulo = "Estado";
+      const badge = document.createElement("span");
+      badge.className = `estado-candidatura ${classeEstado}`.trim();
+      badge.textContent = candidatura.estado;
+      estado.append(badge);
+
+      const accao = document.createElement("td");
+      accao.className = "tabela__accao";
+      const ligacao = document.createElement("a");
+      ligacao.className = "ligacao-seta";
+      ligacao.href = `opportunity-details.html?id=${candidatura.oportunidadeId}`;
+      ligacao.setAttribute("aria-label", `Ver ${candidatura.titulo}`);
+      ligacao.textContent = "↗";
+      accao.append(ligacao);
+      linha.append(estado, accao);
+      return linha;
+    }
+
+    function filtrar() {
+      const termo = pesquisa.value.trim().toLocaleLowerCase("pt-PT");
+      const resultados = aplicacao.dados.candidaturas.filter((candidatura) => {
+        const activa = candidatura.estado !== "Não seleccionada";
+        const correspondeEstado = !filtroEstado || (filtroEstado === "activas" ? activa : !activa);
+        return `${candidatura.titulo} ${candidatura.empresa}`.toLocaleLowerCase("pt-PT").includes(termo) && correspondeEstado;
+      });
+
+      corpoTabela.replaceChildren(...resultados.map(criarLinha));
+      vazio.hidden = resultados.length > 0;
+    }
+
+    pesquisa.addEventListener("input", filtrar);
+    document.querySelectorAll("[data-estado-candidaturas]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("[data-estado-candidaturas]").forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+        filtroEstado = tab.dataset.estadoCandidaturas;
+        filtrar();
+      });
+    });
+    filtrar();
+  }
+
+  function configurarCandidatosEmpresa() {
+    document.querySelectorAll("[data-rever-candidato]").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        window.ITCTalentHub?.mostrarToast("Perfil do candidato aberto em modo demonstrativo.");
+      });
+    });
+  }
+
+  document.addEventListener("componentes:prontos", () => {
+    renderizarLista();
+    renderizarDetalhe();
+    renderizarCandidaturas();
+    configurarCandidatosEmpresa();
+  });
+  document.addEventListener("DOMContentLoaded", configurarFormulario);
+})();

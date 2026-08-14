@@ -3,171 +3,197 @@
 ## Ponto de controlo
 
 - **Data:** 14 de Agosto de 2026
-- **Estado:** marco Git `v0.1` e execução prioritária do front-end aprovados
-- **Código funcional:** ainda não iniciado
+- **Ramo activo:** `feature/frontend`
+- **Marco estável:** `v0.1` no commit `4e15f1f`
+- **Estado:** front-end executado e verificado; aguarda aprovação final
+- **Publicação remota:** não autorizada e não efectuada
+- **Commit do front-end:** ainda não criado
 
-Este relatório regista a fundação aprovada do repositório e a autorização para iniciar o front-end. A publicação remota continua separada e não foi autorizada.
+Este relatório apresenta o trabalho realizado depois da aprovação do marco Git `v0.1` e do plano prioritário do front-end. As alterações encontram-se apenas na árvore de trabalho local para permitir a revisão antes do commit e da futura integração em `develop`.
 
-## 1. Trabalho concluído
+## 1. Resultado entregue
 
-### Auditoria inicial
+Foi criada uma demonstração navegável do ITC Talent Hub com identidade própria em branco, azul e azul-escuro, profundidade visual inspirada nas referências aprovadas e conteúdo adaptado ao contexto do ITC.
 
-- Confirmado o repositório local na pasta `Kendol Team - ITC HUB TALENT`.
-- Confirmado o ramo `main`.
-- Confirmada a ausência de commits, etiquetas e remotos.
-- Confirmado que `user.name` e `user.email` estão configurados no Git, sem alterar a configuração global.
-- Não foram encontrados segredos ou credenciais no conteúdo inicial.
-- Registado o SHA-256 do PDF original para controlo de integridade.
-
-### Estrutura criada
+O fluxo disponível é:
 
 ```text
-frontend/
-  pages/
-    profile/
-    projects/
-    opportunities/
-    mentorship/
-    admin/
-  assets/
-    css/
-    js/
-    images/
-  components/
-
-backend/
-  routes/
-  models/
-  services/
-  utils/
-
-database/
-uploads/
-  profiles/
-  projects/
-tests/
-docs/
+Início -> Registo/Login -> Dashboard -> Perfil -> Projectos
+                                      -> Oportunidades -> Candidaturas
+                                      -> Mentoria
 ```
 
-As pastas ainda vazias contêm apenas `.gitkeep`. Não foram criados ficheiros Python, HTML, CSS, JavaScript ou SQL.
+O front-end funciona com HTML, CSS e JavaScript locais, sem dependências externas e sem instalação de pacotes.
 
-### Documentação criada
+## 2. Trabalho concluído
 
-- `README.md`: apresentação do projecto, âmbito, perfis, tecnologias previstas, estrutura, segurança e estratégia Git.
-- `CONTRIBUTING.md`: regras de ramos, commits, revisão, integração, formatação e segurança.
-- `docs/features.md`: núcleo obrigatório, funcionalidades secundárias, elementos fora do MVP e fluxo de aceitação.
-- `docs/database-model.md`: modelo conceptual, relações, regras mínimas e decisões pendentes.
-- `docs/presentation.md`: história, sequência, dados mínimos e preparação da demonstração.
-- `PLANO_DE_EXECUCAO_INICIAL.md`: plano aprovado e respectivos pontos de controlo.
-- `PLANO_REGRAS_DESIGN_CODIGO_AGENTES.md`: plano aprovado para o contrato documental do projecto.
-- `PLANO_DESENVOLVIMENTO_FRONTEND.md`: execução prioritária do front-end, ainda a aguardar aprovação específica.
+### Fundação e componentes
 
-### Regras do projecto criadas
+- quatro folhas de estilo para fundação, componentes, formulários e responsividade;
+- variáveis visuais, grelhas, contentores, tipografia de sistema e foco visível;
+- navbar pública, sidebar autenticada, rodapé e modelos reutilizáveis de cartões;
+- botões, tags, badges, métricas, mensagens breves, filtros, tabs e tabelas responsivas;
+- estados normal, hover, foco, activo, desactivado, carregamento, erro, sucesso e vazio;
+- movimento reduzido respeitado com `prefers-reduced-motion`;
+- componentes e listas carregados a partir do próprio servidor local.
 
-- `AGENTS.md`: regras operacionais para agentes e colaboradores automatizados.
-- `docs/rules/README.md`: índice, obrigatoriedade e precedência das regras.
-- `docs/rules/DESIGN.md`: identidade branca, azul e azul-escuro, interacção, responsividade e acessibilidade.
-- `docs/rules/CODE_STYLE.md`: Clean Code humano e identificadores de domínio em português.
-- `docs/rules/SECURITY.md`: controlos proporcionais contra SQL Injection, DoS, CSRF, XSS e Code Injection.
-- `docs/rules/QUALITY.md`: critérios bloqueadores e Definition of Done.
+### Páginas implementadas
 
-### Referências preservadas
+Foram criadas 16 páginas:
 
-- `docs/references/ITC_Talent_Hub_Guia_Design_UI_UX.md`: cópia exacta do guia fornecido.
-- `docs/references/ui-ux-visual-reference.png`: cópia exacta da imagem fornecida.
+```text
+frontend/pages/
+  index.html
+  login.html
+  register.html
+  dashboard.html
+  profile/
+    profile.html
+    edit-profile.html
+  projects/
+    projects.html
+    project-details.html
+    create-project.html
+  opportunities/
+    opportunities.html
+    opportunity-details.html
+    create-opportunity.html
+    applications.html
+  mentorship/
+    mentors.html
+    mentor-profile.html
+  admin/
+    admin-dashboard.html
+```
 
-As referências ficaram dentro do repositório para evitar dependência da pasta de transferências ou de um caminho temporário. O design deve adaptar a linguagem visual à identidade azul do ITC Talent Hub, sem copiar literalmente a referência.
+### Dados fictícios
 
-### Preparação Git criada
+O ficheiro `frontend/assets/js/dados-demo.js` mantém os dados separados da apresentação:
 
-- `.gitignore`: exclui ambientes locais, segredos, caches, bases locais, temporários, dependências e uploads privados.
-- `.gitattributes`: normaliza ficheiros de texto e identifica PDFs e outros formatos binários.
-- `.editorconfig`: define UTF-8, indentação e finais de linha consistentes.
-- `.env.example`: documenta apenas variáveis previstas e valores de exemplo.
-- Estratégia documentada para `main`, `develop` e `feature/*`.
+- 6 estudantes;
+- 3 empresas;
+- 8 projectos;
+- 6 oportunidades;
+- 4 mentores;
+- 4 candidaturas.
 
-## 2. Resultados das verificações
+### Interacções
+
+- validação visual de login, registo, perfil, projectos e oportunidades;
+- mostrar e ocultar palavra-passe;
+- submissões simuladas com estado de carregamento e confirmação;
+- pesquisa e filtros de projectos, oportunidades e mentores;
+- candidatura simulada com prevenção de repetição durante a sessão;
+- acompanhamento de candidaturas do estudante;
+- vista demonstrativa de candidatos da empresa;
+- pedido simples de mentoria, sem chat;
+- acções administrativas claramente marcadas como demonstração;
+- menus públicos e privados adaptados ao telemóvel.
+
+### Documentação de integração
+
+- `docs/frontend-page-map.md`: inventário de páginas, fluxos, perfis, componentes, estados e rotas futuras;
+- `docs/frontend-handoff.md`: contrato dos dados fictícios, acções, permissões, protecções e ordem de integração;
+- `README.md`: estado e instruções actualizados para executar o front-end localmente.
+
+## 3. Verificações executadas
+
+### QA no navegador
+
+As 16 páginas foram abertas através de um servidor HTTP local e verificadas em quatro dimensões:
+
+| Contexto | Dimensão | Resultado |
+|---|---:|---|
+| Telemóvel | 390 × 844 | Aprovado |
+| Tablet | 768 × 1024 | Aprovado |
+| Portátil | 1024 × 768 | Aprovado |
+| Ecrã largo | 1440 × 900 | Aprovado |
+
+Resultados:
+
+- 16 páginas carregadas sem falha dos componentes;
+- nenhuma rolagem horizontal inesperada;
+- nenhuma mensagem de erro ou aviso na consola;
+- títulos e conteúdo principal presentes;
+- menus público e autenticado funcionais em mobile;
+- formulários de login e projecto testados com erro e sucesso;
+- pesquisa vazia e reposição dos projectos verificadas;
+- prevenção visual de candidatura repetida verificada após recarregar;
+- tabs de candidaturas e vista da empresa verificadas;
+- pedido de mentoria e mensagens de confirmação verificados;
+- foco visível por teclado confirmado.
+
+Durante o QA foram detectados e corrigidos:
+
+1. transbordo horizontal causado pelos controlos invisíveis do tipo de utilizador no registo;
+2. tabelas demasiado largas na página móvel de candidaturas, convertidas em blocos responsivos com rótulos.
+
+O servidor local utilizado no teste foi encerrado depois da verificação.
+
+### Verificações estáticas
 
 | Verificação | Resultado |
 |---|---|
-| Ramo principal | `main` |
-| Identidade Git | Configurada |
-| Remoto Git | Nenhum |
-| Commits | Nenhum |
-| Etiquetas | Nenhuma |
-| Ficheiros de código funcional | 0 |
-| Ficheiros de texto inválidos em UTF-8 | 0 |
-| Ficheiros de texto com CR/CRLF inesperado | 0 |
-| Ficheiros UTF-8 com BOM | 0 |
-| Espaços finais detectados | 0 |
-| Assinaturas comuns de segredos detectadas | 0 |
-| Valores sensíveis em `.env.example` | Apenas marcadores de substituição |
-| Ligações locais do `README.md` | Válidas |
-| Regras de `.gitignore` testadas | Aprovadas |
-| Regras de `.gitattributes` testadas | Aprovadas |
-| Ligações Markdown locais | 0 ligações quebradas |
-| Cobertura de SQL Injection, DoS, CSRF, XSS e Code Injection | Confirmada |
-| Integridade do guia UI/UX | Cópia idêntica à origem |
-| Integridade da imagem de referência | Cópia idêntica à origem |
-| SHA-256 do PDF | `C7EB8C5C924073A1C47EA7C59716377CF5BCF548F993459768EA037148D5EFB8` |
-| SHA-256 do guia UI/UX | `EB96207E2EA4CEFE926258F65FF915E6E87B93868929C6306DC2D89253CFEB23` |
-| SHA-256 da imagem de referência | `D150F4E3B3F04A2DFBD5D15845A8E49A4D461B124C1534941DC32B06ACCE2B1A` |
+| Sintaxe dos 8 ficheiros JavaScript | Válida |
+| Ligações e recursos HTML locais | Válidos |
+| Ligações Markdown locais | Válidas |
+| Identificadores HTML duplicados | Nenhum |
+| Labels sem campo correspondente | Nenhum |
+| Blocos CSS | Equilibrados |
+| Estilos ou scripts inline | Nenhum |
+| `eval`, `new Function` ou `document.write` | Nenhum |
+| Possíveis segredos ou credenciais | Nenhum |
+| Espaços finais e erros do diff | Nenhum |
 
-O SHA-256 final do PDF coincide com o valor registado antes das alterações. O documento original não foi modificado.
+`innerHTML` é utilizado somente para carregar os fragmentos internos versionados de navegação, rodapé e modelos de cartões. Os dados fictícios são inseridos com `textContent` ou criação explícita de elementos.
 
-Os hashes das duas referências internas coincidem com os respectivos ficheiros de origem.
+## 4. Limites desta fase
 
-## 3. Estado do marco Git `v0.1`
+O front-end não representa segurança real. Ainda não existem:
 
-- O primeiro commit foi criado com a mensagem `chore: preparar estrutura inicial do projecto`.
-- A estrutura inicial foi marcada com a etiqueta anotada `v0.1`.
-- O ramo `main` permanece a base estável.
-- O ramo `develop` foi criado para integração.
-- O ramo `feature/frontend` foi criado para executar o plano aprovado.
-- Não existe remoto configurado.
-- Não foi efectuada qualquer publicação ou envio externo.
+- autenticação ou sessão no servidor;
+- base de dados MySQL;
+- rotas Flask ou API;
+- permissões efectivas por perfil ou propriedade;
+- protecção CSRF no servidor;
+- consultas parametrizadas;
+- limites de pedidos;
+- upload real de ficheiros;
+- persistência de candidaturas ou pedidos de mentoria.
 
-## 4. Decisões ainda pendentes
+As protecções contra SQL Injection, DoS, CSRF, XSS e Code Injection estão especificadas nas regras e na documentação de integração. A aplicação real só será considerada protegida quando esses controlos forem aplicados e testados no back-end.
 
-Para o front-end:
+## 5. Estado Git
 
-1. confirmar o logótipo oficial e respectivas permissões;
-2. confirmar fotografias e imagens de demonstração;
-3. seleccionar fonte e ícones locais;
-4. confirmar conteúdos institucionais finais.
+- `main`, `develop` e `feature/frontend` continuam a apontar para o marco aprovado `4e15f1f` enquanto as alterações não forem confirmadas;
+- o front-end está no ramo correcto, `feature/frontend`;
+- não foi criado commit do front-end;
+- não foi feito merge em `develop`;
+- não existe remoto configurado;
+- não foi efectuado `push` nem qualquer publicação externa.
 
-Até essas decisões existirem, serão utilizadas uma marca textual própria, ilustrações CSS e alternativas tipográficas locais, sem depender da Internet.
+## 6. Decisões pendentes
 
-Antes de uma publicação remota, ainda devem ser confirmados:
+Para completar a identidade institucional:
 
-1. **Destino:** GitHub ou outro serviço Git.
-2. **Nome remoto:** nome final a utilizar no serviço de alojamento.
-3. **Visibilidade:** repositório público ou privado.
-4. **Licença:** necessária para definir claramente as condições de reutilização se o repositório for público.
-5. **Organização ou conta:** proprietário remoto do repositório.
+1. confirmar o logótipo oficial e as respectivas permissões;
+2. seleccionar fotografias ou imagens finais;
+3. confirmar a fonte e o conjunto de ícones locais;
+4. substituir conteúdo institucional provisório.
 
-## 5. Execução prioritária do front-end
+Antes da publicação remota:
 
-O front-end foi aprovado como primeira prioridade. A sequência activa é:
+1. escolher o serviço e a conta ou organização proprietária;
+2. confirmar o nome e a visibilidade do repositório;
+3. escolher uma licença;
+4. configurar o remoto;
+5. rever o histórico antes do primeiro `push`.
 
-1. mapa de páginas, navegação, conteúdo e estados;
-2. sistema visual e componentes globais;
-3. landing page, autenticação visual, dashboard e perfil;
-4. projectos, oportunidades, candidaturas e mentoria;
-5. responsividade, acessibilidade e QA;
-6. documentação para integração;
-7. apresentação do ponto de controlo antes de integrar o ramo.
+## 7. Próximo passo sujeito a aprovação
 
-## 6. Trabalho ainda não efectuado
+Rever este front-end e decidir se o ponto de controlo está aprovado. Só depois de autorização explícita deverão ser executados:
 
-- o front-end ainda não foi implementado;
-- não foram instaladas dependências;
-- não foi criado o esquema MySQL;
-- não foi iniciado o back-end;
-- não foi configurado um remoto;
-- não foi publicado conteúdo;
-- o PDF original não foi alterado.
-
-## 7. Próximo ponto de controlo
-
-Apresentar o front-end navegável, os testes visuais e a documentação de integração antes de criar o commit da funcionalidade ou integrar `feature/frontend` em `develop`.
+1. criação do commit da funcionalidade no ramo `feature/frontend`;
+2. integração em `develop` conforme `CONTRIBUTING.md`;
+3. preparação do plano de autenticação e back-end;
+4. configuração e publicação remota, apenas se for autorizada separadamente.

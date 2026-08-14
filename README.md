@@ -4,7 +4,7 @@ Plataforma profissional interna para a comunidade do Instituto de Transporte e C
 
 ## Estado do projecto
 
-O repositório encontra-se na fase de estrutura e documentação. A aplicação ainda não foi implementada e não existe, neste momento, qualquer serviço executável.
+O marco estrutural `v0.1` está concluído. Existe agora um front-end navegável no ramo `feature/frontend`, com dados fictícios locais, componentes partilhados e os fluxos principais do MVP. A autenticação, persistência, base de dados e permissões reais ainda não foram implementadas.
 
 Consulte:
 
@@ -18,6 +18,8 @@ Consulte:
 - [Modelo de dados previsto](docs/database-model.md)
 - [Plano da demonstração](docs/presentation.md)
 - [Plano original do MVP](ITC_Talent_Hub_Plano_MVP_Equipa.pdf)
+- [Mapa de páginas do front-end](docs/frontend-page-map.md)
+- [Preparação para integração](docs/frontend-handoff.md)
 
 ## Objectivo
 
@@ -55,7 +57,7 @@ Perfil -> Projectos -> Oportunidades -> Candidaturas -> Mentoria
 - **Base de dados:** MySQL Server;
 - **Administração da base de dados:** MySQL Workbench.
 
-Estas tecnologias estão planeadas, mas as dependências e o código ainda não foram adicionados.
+O front-end utiliza actualmente apenas HTML, CSS e JavaScript, sem dependências externas. Flask e MySQL continuam planeados para a fase de integração.
 
 ## Regras do projecto
 
@@ -84,11 +86,21 @@ As pastas vazias contêm `.gitkeep` apenas para poderem ser acompanhadas pelo Gi
 
 Não se deve desenvolver directamente em `main`. As regras completas encontram-se em [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Execução local do front-end
+
+A partir da pasta `frontend`, iniciar um servidor HTTP local:
+
+```powershell
+python -m http.server 8765 --bind 127.0.0.1
+```
+
+Depois, abrir `http://127.0.0.1:8765/pages/index.html`. O servidor local é necessário porque os componentes HTML partilhados são carregados por `fetch`.
+
 ## Configuração local futura
 
 O ficheiro `.env.example` documenta variáveis previstas, sem conter credenciais reais. Quando a aplicação for criada, cada membro deverá copiar esse modelo para `.env` e preencher apenas valores locais. O ficheiro `.env` está excluído do Git.
 
-Ainda não existem comandos de instalação ou execução, porque a fase actual não inclui código funcional nem dependências.
+Não é necessária instalação para o front-end. A futura aplicação Flask utilizará as variáveis documentadas em `.env.example`.
 
 ## Segurança e privacidade
 
