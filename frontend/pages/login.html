@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Entrar no ITC Talent Hub.">
+  <title>Entrar — ITC Talent Hub</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/forms.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-raiz=".." data-pagina="login">
+  <a class="saltar-conteudo" href="#formulario-login">Saltar para o formulário</a>
+  <main class="auth-pagina">
+    <section class="auth-visual" aria-labelledby="titulo-auth">
+      <a class="marca" href="index.html" aria-label="ITC Talent Hub - Início">
+        <span class="marca__simbolo" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="marca__texto">ITC <strong>Talent Hub</strong></span>
+      </a>
+      <div class="auth-visual__conteudo">
+        <span class="sobretitulo">O teu espaço profissional</span>
+        <h1 id="titulo-auth">Continua a construir o teu <span class="texto-destaque">futuro.</span></h1>
+        <p>Entra para actualizar o perfil, apresentar projectos e acompanhar oportunidades relevantes.</p>
+        <div class="auth-visual__destaques"><span>Projectos</span><span>Oportunidades</span><span>Mentoria</span></div>
+      </div>
+      <div class="auth-visual__nota">
+        <span class="avatar avatar--pequeno" aria-hidden="true">ITC</span>
+        <span><strong>Demonstração do front-end</strong><small>A autenticação real será ligada durante a integração com Flask.</small></span>
+      </div>
+    </section>
+
+    <section class="auth-formulario-area" aria-labelledby="titulo-login">
+      <div class="auth-formulario">
+        <div class="auth-formulario__topo">
+          <span class="badge badge--suave">Bem-vindo de volta</span>
+          <h2 id="titulo-login">Entrar na conta</h2>
+          <p>Utiliza os teus dados do Talent Hub.</p>
+        </div>
+        <form class="formulario" id="formulario-login" novalidate data-formulario="login">
+          <div class="formulario__grupo">
+            <label for="email-login">Email</label>
+            <input id="email-login" name="email" type="email" autocomplete="email" placeholder="nome@itc.ac.mz" required>
+            <span class="formulario__erro" data-erro="email"></span>
+          </div>
+          <div class="formulario__grupo">
+            <label for="palavra-passe-login">Palavra-passe</label>
+            <div class="campo-palavra-passe">
+              <input id="palavra-passe-login" name="palavraPasse" type="password" autocomplete="current-password" placeholder="Introduz a tua palavra-passe" minlength="8" required>
+              <button type="button" data-mostrar-palavra-passe aria-label="Mostrar palavra-passe">Ver</button>
+            </div>
+            <span class="formulario__erro" data-erro="palavraPasse"></span>
+          </div>
+          <div class="formulario__opcoes">
+            <label class="checkbox"><input type="checkbox" name="lembrar"> Manter sessão</label>
+            <a href="#" data-accao-indisponivel>Esqueci a palavra-passe</a>
+          </div>
+          <button class="botao botao--primario botao--bloco" type="submit">Entrar <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-formulario__rodape">Ainda não tens conta? <a href="register.html">Criar conta</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/dados-demo.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/auth.js"></script>
+</body>
+</html>

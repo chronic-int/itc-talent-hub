@@ -2,7 +2,7 @@
 
 ## Estado
 
-**Aprovado para execução.** O desenvolvimento prioritário do front-end foi autorizado em 14 de Agosto de 2026 e deverá seguir as fases e pontos de controlo deste documento.
+**Executado e a aguardar aprovação do ponto de controlo final.** O desenvolvimento prioritário do front-end foi autorizado e executado em 14 de Agosto de 2026 no ramo `feature/frontend`. O código permanece sem commit próprio até à revisão do resultado.
 
 Condições aprovadas para o início:
 

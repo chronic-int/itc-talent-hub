@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Directório de mentores e antigos estudantes do ITC.">
+  <title>Mentoria — ITC Talent Hub</title>
+  <link rel="stylesheet" href="../../assets/css/main.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/forms.css"><link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="pagina-publica" data-raiz="../.." data-pagina="mentoria">
+  <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="pagina-publica__cabecalho" data-componente="navbar"></header>
+  <main id="conteudo">
+    <header class="cabecalho-interno">
+      <div class="contentor cabecalho-interno__conteudo">
+        <div><div class="breadcrumbs"><a href="../index.html">Início</a><span>/</span><span>Mentoria</span></div><span class="sobretitulo">Experiência que aproxima</span><h1>Aprende com quem já percorreu o caminho.</h1><p>Encontra antigos estudantes e profissionais disponíveis para orientar projectos, carreira e preparação para o mercado.</p></div>
+        <a class="botao botao--secundario" href="../profile/profile.html">Completar o meu perfil</a>
+      </div>
+    </header>
+    <section class="seccao">
+      <div class="contentor">
+        <div class="filtros" role="search">
+          <label class="filtros__pesquisa"><span class="sr-only">Pesquisar mentores</span><input type="search" maxlength="80" data-filtro="pesquisa-mentores" placeholder="Pesquisar por nome, área ou competência"></label>
+          <label><span class="sr-only">Filtrar por disponibilidade</span><select data-filtro="disponibilidade-mentores"><option value="">Toda a disponibilidade</option><option value="disponivel">Com disponibilidade</option><option value="espera">Lista de espera</option></select></label>
+        </div>
+        <p class="contador-resultados" aria-live="polite" data-contador="mentores"></p>
+        <div class="grelha-cartoes" data-lista="mentores"></div>
+        <div class="estado-vazio" data-estado-vazio="mentores" hidden><span class="estado-vazio__icone" aria-hidden="true">◎</span><h2>Nenhum mentor encontrado</h2><p>Experimenta outra área ou remove o filtro de disponibilidade.</p><button class="botao botao--secundario" type="button" data-limpar-filtros-mentores>Limpar filtros</button></div>
+      </div>
+    </section>
+  </main>
+  <div data-componente="footer"></div>
+  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/mentorship.js"></script>
+</body>
+</html>

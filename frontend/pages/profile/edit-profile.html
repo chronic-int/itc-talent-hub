@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Editar perfil no ITC Talent Hub.">
+  <title>Editar perfil — ITC Talent Hub</title>
+  <link rel="stylesheet" href="../../assets/css/main.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/forms.css"><link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="pagina-aplicacao" data-raiz="../.." data-pagina="perfil">
+  <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <div class="app-shell">
+    <div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
+    <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar</span><input type="search" placeholder="Pesquisar no Talent Hub"></label></div><div class="app-cabecalho__accoes"><span class="avatar avatar--pequeno">AM</span></div></header>
+    <main class="app-conteudo" id="conteudo">
+      <header class="pagina-topo"><div><div class="breadcrumbs"><a href="profile.html">Perfil</a><span>/</span><span>Editar</span></div><h1>Editar perfil</h1><p>Mantém a informação clara, profissional e útil para empresas e mentores.</p></div></header>
+      <form class="formulario formulario-pagina" data-formulario="perfil" novalidate>
+        <section class="formulario-seccao">
+          <header class="formulario-seccao__titulo"><h2>Informação principal</h2><p>Dados visíveis no cabeçalho do perfil.</p></header>
+          <div class="formulario__linha"><div class="formulario__grupo"><label for="nome-perfil">Nome completo</label><input id="nome-perfil" name="nome" type="text" value="Amélia Mucavele" required><span class="formulario__erro" data-erro="nome"></span></div><div class="formulario__grupo"><label for="curso-perfil">Curso</label><input id="curso-perfil" name="curso" type="text" value="Programação de Sistemas" required><span class="formulario__erro" data-erro="curso"></span></div></div>
+          <div class="formulario__linha"><div class="formulario__grupo"><label for="ano-perfil">Ano</label><select id="ano-perfil" name="ano"><option>1.º ano</option><option>2.º ano</option><option selected>3.º ano</option></select></div><div class="formulario__grupo"><label for="localizacao-perfil">Localização</label><input id="localizacao-perfil" name="localizacao" type="text" value="Maputo, Moçambique"></div></div>
+          <div class="formulario__grupo"><label for="bio-perfil">Sobre</label><textarea id="bio-perfil" name="bio" maxlength="420" required>Estudante apaixonada por produtos digitais úteis, dados e experiências acessíveis. Procuro transformar problemas locais em soluções simples e bem construídas.</textarea><span class="formulario__ajuda">Máximo de 420 caracteres.</span><span class="formulario__erro" data-erro="bio"></span></div>
+        </section>
+        <section class="formulario-seccao">
+          <header class="formulario-seccao__titulo"><h2>Competências e ligações</h2><p>Separa as competências por vírgulas.</p></header>
+          <div class="formulario__grupo"><label for="competencias-perfil">Competências</label><input id="competencias-perfil" name="competencias" type="text" value="Python, JavaScript, MySQL, UI/UX"></div>
+          <div class="formulario__linha"><div class="formulario__grupo"><label for="github-perfil">GitHub</label><input id="github-perfil" name="github" type="url" value="https://github.com/ameliamucavele"></div><div class="formulario__grupo"><label for="portfolio-perfil">Portfólio</label><input id="portfolio-perfil" name="portfolio" type="url" value="https://amelia.dev"></div></div>
+        </section>
+        <div class="formulario__accoes"><a class="botao botao--secundario" href="profile.html">Cancelar</a><button class="botao botao--primario" type="submit">Guardar alterações</button></div>
+      </form>
+    </main>
+  </div>
+  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/profile.js"></script>
+</body>
+</html>

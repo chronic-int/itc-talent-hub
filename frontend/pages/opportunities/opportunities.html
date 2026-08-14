@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Oportunidades profissionais para estudantes e antigos estudantes do ITC.">
+  <title>Oportunidades — ITC Talent Hub</title>
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/forms.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="pagina-publica" data-raiz="../.." data-pagina="oportunidades">
+  <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="pagina-publica__cabecalho" data-componente="navbar"></header>
+  <main id="conteudo">
+    <header class="cabecalho-interno">
+      <div class="contentor cabecalho-interno__conteudo">
+        <div>
+          <div class="breadcrumbs"><a href="../index.html">Início</a><span>/</span><span>Oportunidades</span></div>
+          <span class="sobretitulo">Da formação ao mercado</span>
+          <h1>O próximo passo pode estar aqui.</h1>
+          <p>Estágios, projectos e primeiros empregos seleccionados para aproximar o talento do ITC das empresas.</p>
+        </div>
+        <a class="botao botao--primario" href="create-opportunity.html">Publicar oportunidade <span aria-hidden="true">+</span></a>
+      </div>
+    </header>
+
+    <section class="seccao">
+      <div class="contentor">
+        <div class="filtros" role="search">
+          <label class="filtros__pesquisa">
+            <span class="sr-only">Pesquisar oportunidades</span>
+            <input type="search" maxlength="80" data-filtro="pesquisa-oportunidades" placeholder="Pesquisar por função, empresa ou competência">
+          </label>
+          <label>
+            <span class="sr-only">Filtrar por tipo</span>
+            <select data-filtro="tipo-oportunidades">
+              <option value="">Todos os tipos</option>
+              <option>Estágio</option><option>Primeiro emprego</option><option>Projecto</option><option>Programa</option>
+            </select>
+          </label>
+          <label>
+            <span class="sr-only">Filtrar por modalidade</span>
+            <select data-filtro="modalidade-oportunidades">
+              <option value="">Todas as modalidades</option>
+              <option>Presencial</option><option>Híbrido</option><option>Remoto</option>
+            </select>
+          </label>
+        </div>
+        <p class="contador-resultados" aria-live="polite" data-contador="oportunidades"></p>
+        <div class="grelha-cartoes" data-lista="oportunidades"></div>
+        <div class="estado-vazio" data-estado-vazio="oportunidades" hidden>
+          <span class="estado-vazio__icone" aria-hidden="true">⌕</span>
+          <h2>Nenhuma oportunidade encontrada</h2>
+          <p>Experimenta outros critérios ou remove os filtros activos.</p>
+          <button class="botao botao--secundario" type="button" data-limpar-filtros>Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-componente="footer"></div>
+  <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/opportunities.js"></script>
+</body>
+</html>

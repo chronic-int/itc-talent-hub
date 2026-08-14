@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explorar projectos de estudantes do ITC.">
+  <title>Projectos — ITC Talent Hub</title>
+  <link rel="stylesheet" href="../../assets/css/main.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/forms.css"><link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="pagina-publica" data-raiz="../.." data-pagina="projectos">
+  <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="pagina-publica__cabecalho" data-componente="navbar"></header>
+  <main id="conteudo">
+    <header class="cabecalho-interno">
+      <div class="contentor cabecalho-interno__conteudo">
+        <div><div class="breadcrumbs"><a href="../index.html">Início</a><span>/</span><span>Projectos</span></div><span class="sobretitulo">Talento em construção</span><h1>Projectos do ITC.</h1><p>Explora ideias, protótipos e soluções criadas por estudantes que estão a transformar aprendizagem em trabalho visível.</p></div>
+        <a class="botao botao--primario" href="create-project.html">Publicar projecto <span aria-hidden="true">+</span></a>
+      </div>
+    </header>
+    <section class="seccao">
+      <div class="contentor">
+        <div class="filtros" role="search">
+          <label class="filtros__pesquisa"><span class="sr-only">Pesquisar projectos</span><input type="search" data-filtro="pesquisa-projectos" placeholder="Pesquisar por projecto, autor ou tecnologia"></label>
+          <label><span class="sr-only">Filtrar por área</span><select data-filtro="area-projectos"><option value="">Todas as áreas</option><option>Mobilidade</option><option>Gestão</option><option>Comunidade</option><option>Energia</option><option>Redes</option><option>Serviços</option><option>Educação</option><option>Segurança</option></select></label>
+        </div>
+        <div class="grelha-cartoes" data-lista="projectos"></div>
+        <div class="estado-vazio" data-estado-vazio="projectos" hidden><span class="estado-vazio__icone" aria-hidden="true">⌕</span><h2>Nenhum projecto encontrado</h2><p>Experimenta outro termo ou remove o filtro de área.</p><button class="botao botao--secundario" type="button" data-limpar-filtros>Limpar filtros</button></div>
+      </div>
+    </section>
+  </main>
+  <div data-componente="footer"></div>
+  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/projects.js"></script>
+</body>
+</html>
