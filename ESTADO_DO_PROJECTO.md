@@ -3,10 +3,10 @@
 ## Ponto de controlo
 
 - **Data:** 14 de Agosto de 2026
-- **Estado:** estrutura, regras e plano prioritário do front-end concluídos; a aguardar aprovação dos próximos marcos
+- **Estado:** marco Git `v0.1` e execução prioritária do front-end aprovados
 - **Código funcional:** ainda não iniciado
 
-Este relatório regista o trabalho efectuado depois da primeira aprovação e apresenta as decisões e acções seguintes. Nenhum commit, etiqueta, ramo adicional ou publicação remota foi criado.
+Este relatório regista a fundação aprovada do repositório e a autorização para iniciar o front-end. A publicação remota continua separada e não foi autorizada.
 
 ## 1. Trabalho concluído
 
@@ -117,25 +117,28 @@ O SHA-256 final do PDF coincide com o valor registado antes das alterações. O 
 
 Os hashes das duas referências internas coincidem com os respectivos ficheiros de origem.
 
-## 3. Estado actual do Git
+## 3. Estado do marco Git `v0.1`
 
-- Todos os ficheiros do projecto continuam sem acompanhamento, porque o primeiro commit depende da segunda aprovação.
-- O índice não foi preparado.
-- O ramo `develop` ainda não foi criado.
-- A etiqueta `v0.1` ainda não foi criada.
+- O primeiro commit foi criado com a mensagem `chore: preparar estrutura inicial do projecto`.
+- A estrutura inicial foi marcada com a etiqueta anotada `v0.1`.
+- O ramo `main` permanece a base estável.
+- O ramo `develop` foi criado para integração.
+- O ramo `feature/frontend` foi criado para executar o plano aprovado.
 - Não existe remoto configurado.
 - Não foi efectuada qualquer publicação ou envio externo.
 
-## 4. Decisões pendentes
+## 4. Decisões ainda pendentes
 
-Antes do desenvolvimento:
+Para o front-end:
 
-1. aprovar o marco Git `v0.1`;
-2. aprovar `PLANO_DESENVOLVIMENTO_FRONTEND.md`;
-3. depois do marco inicial, autorizar a criação de `feature/frontend` a partir de `develop`;
-4. confirmar logótipo, imagens, fonte, ícones e conteúdos institucionais finais quando estiverem disponíveis.
+1. confirmar o logótipo oficial e respectivas permissões;
+2. confirmar fotografias e imagens de demonstração;
+3. seleccionar fonte e ícones locais;
+4. confirmar conteúdos institucionais finais.
 
-Antes de uma publicação remota, devem ser confirmados:
+Até essas decisões existirem, serão utilizadas uma marca textual própria, ilustrações CSS e alternativas tipográficas locais, sem depender da Internet.
+
+Antes de uma publicação remota, ainda devem ser confirmados:
 
 1. **Destino:** GitHub ou outro serviço Git.
 2. **Nome remoto:** nome final a utilizar no serviço de alojamento.
@@ -143,38 +146,9 @@ Antes de uma publicação remota, devem ser confirmados:
 4. **Licença:** necessária para definir claramente as condições de reutilização se o repositório for público.
 5. **Organização ou conta:** proprietário remoto do repositório.
 
-Nenhuma destas decisões foi assumida automaticamente.
+## 5. Execução prioritária do front-end
 
-## 5. Acções propostas após a segunda aprovação
-
-### Marco Git `v0.1`
-
-1. Rever a lista exacta de ficheiros a acompanhar.
-2. Adicionar apenas os ficheiros aprovados ao índice.
-3. Executar as verificações finais sobre as alterações preparadas.
-4. Criar o primeiro commit com a mensagem proposta:
-
-   ```text
-   chore: preparar estrutura inicial do projecto
-   ```
-
-5. Criar a etiqueta anotada `v0.1` para a estrutura inicial.
-6. Criar o ramo `develop` a partir de `main`.
-7. Manter `main` como ramo estável e deixar o trabalho futuro para `develop` e `feature/*`.
-
-### Publicação remota
-
-Depois de o destino, a visibilidade, a licença e a conta estarem definidos:
-
-1. criar ou identificar o repositório remoto;
-2. configurar `origin` com o endereço correcto;
-3. confirmar novamente que não existem segredos ou ficheiros privados;
-4. publicar `main`, `develop` e a etiqueta `v0.1`;
-5. confirmar o ramo predefinido e, quando disponível, as regras de protecção de `main`.
-
-### Desenvolvimento posterior
-
-O front-end passa a ser a primeira prioridade de desenvolvimento. Depois das aprovações e da preparação dos ramos, a sequência será:
+O front-end foi aprovado como primeira prioridade. A sequência activa é:
 
 1. mapa de páginas, navegação, conteúdo e estados;
 2. sistema visual e componentes globais;
@@ -182,22 +156,18 @@ O front-end passa a ser a primeira prioridade de desenvolvimento. Depois das apr
 4. projectos, oportunidades, candidaturas e mentoria;
 5. responsividade, acessibilidade e QA;
 6. documentação para integração;
-7. modelo e scripts MySQL;
-8. back-end Flask e integração por módulo;
-9. testes finais e preparação da feira.
+7. apresentação do ponto de controlo antes de integrar o ramo.
 
-## 6. Trabalho não efectuado
+## 6. Trabalho ainda não efectuado
 
-- não foi escrito código funcional;
+- o front-end ainda não foi implementado;
 - não foram instaladas dependências;
 - não foi criado o esquema MySQL;
-- não foram criados commits ou etiquetas;
-- não foi criado o ramo `develop`;
+- não foi iniciado o back-end;
 - não foi configurado um remoto;
 - não foi publicado conteúdo;
-- não foi alterado o PDF original.
-- não foi iniciado o front-end.
+- o PDF original não foi alterado.
 
-## 7. Aprovação necessária
+## 7. Próximo ponto de controlo
 
-O trabalho fica suspenso neste ponto. A próxima execução requer aprovação explícita do marco Git `v0.1` e do plano prioritário do front-end. A publicação remota continuará separada até serem definidos destino, proprietário, visibilidade e licença.
+Apresentar o front-end navegável, os testes visuais e a documentação de integração antes de criar o commit da funcionalidade ou integrar `feature/frontend` em `develop`.

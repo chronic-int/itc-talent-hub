@@ -2,9 +2,7 @@
 
 ## Estado
 
-**A aguardar aprovação.** Este documento apresenta apenas o plano proposto. As regras definitivas, as cópias das referências e as alterações aos documentos existentes não serão criadas antes da aprovação explícita do utilizador.
-
-O marco Git `v0.1` continua suspenso. Não serão efectuados commits, etiquetas, criação do ramo `develop`, configuração de remoto ou publicação durante esta etapa.
+**Aprovado e executado.** As regras, referências internas e actualizações documentais foram concluídas e incluídas no marco inicial autorizado em 14 de Agosto de 2026.
 
 ## 1. Objectivo
 

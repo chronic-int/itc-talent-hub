@@ -2,9 +2,9 @@
 
 ## Estado
 
-**A aguardar aprovação específica.** Este documento planeia o desenvolvimento prioritário do front-end. A sua criação não autoriza ainda a implementação de HTML, CSS ou JavaScript.
+**Aprovado para execução.** O desenvolvimento prioritário do front-end foi autorizado em 14 de Agosto de 2026 e deverá seguir as fases e pontos de controlo deste documento.
 
-O desenvolvimento só deverá começar depois de:
+Condições aprovadas para o início:
 
 1. o marco Git inicial ser aprovado e criado;
 2. existir o ramo `develop`;

@@ -2,7 +2,7 @@
 
 ## Estado
 
-**A aguardar aprovação.** Este ficheiro é apenas um plano. Nenhuma das etapas abaixo será executada antes da aprovação explícita do utilizador.
+**Aprovado e executado.** A estrutura documental e a preparação Git foram concluídas, e o marco `v0.1` foi autorizado em 14 de Agosto de 2026.
 
 ## 1. Objectivo deste passo
 
