@@ -1,6 +1,6 @@
 <aside class="sidebar" id="sidebar-aplicacao" aria-label="Navegação da área pessoal">
   <div class="sidebar__cabecalho">
-    <a class="marca marca--compacta" href="{{ROOT}}/pages/dashboard.html" aria-label="ITC Talent Hub - Dashboard">
+    <a class="marca marca--compacta" href="{{ROOT}}/pages/feed.html" aria-label="ITC Talent Hub - Área autenticada" data-sidebar-marca>
       <span class="marca__simbolo" aria-hidden="true">
         <span></span>
         <span></span>
@@ -12,46 +12,14 @@
     <button class="sidebar__fechar" type="button" data-fechar-sidebar aria-label="Fechar menu">×</button>
   </div>
 
-  <nav class="sidebar__navegacao" aria-label="Área do estudante">
-    <p class="sidebar__rotulo">Espaço pessoal</p>
-    <a href="{{ROOT}}/pages/dashboard.html" data-nav="dashboard">
-      <span class="icone-linha" aria-hidden="true">⌂</span>
-      Dashboard
-    </a>
-    <a href="{{ROOT}}/pages/profile/profile.html" data-nav="perfil">
-      <span class="icone-linha" aria-hidden="true">○</span>
-      Perfil
-    </a>
-    <a href="{{ROOT}}/pages/projects/projects.html" data-nav="projectos">
-      <span class="icone-linha" aria-hidden="true">◇</span>
-      Projectos
-    </a>
-    <a href="{{ROOT}}/pages/opportunities/opportunities.html" data-nav="oportunidades">
-      <span class="icone-linha" aria-hidden="true">□</span>
-      Oportunidades
-    </a>
-    <a href="{{ROOT}}/pages/opportunities/applications.html" data-nav="candidaturas">
-      <span class="icone-linha" aria-hidden="true">✓</span>
-      Candidaturas
-    </a>
-    <a href="{{ROOT}}/pages/mentorship/mentors.html" data-nav="mentoria">
-      <span class="icone-linha" aria-hidden="true">◎</span>
-      Mentoria
-    </a>
-
-    <p class="sidebar__rotulo">Gestão</p>
-    <a href="{{ROOT}}/pages/admin/admin-dashboard.html" data-nav="administracao">
-      <span class="icone-linha" aria-hidden="true">▦</span>
-      Administração
-    </a>
-  </nav>
+  <nav class="sidebar__navegacao" aria-label="Área autenticada" data-navegacao-perfil></nav>
 
   <div class="sidebar__utilizador">
-    <span class="avatar avatar--pequeno" aria-hidden="true">AM</span>
+    <span class="avatar avatar--pequeno" aria-hidden="true" data-sidebar-iniciais>--</span>
     <span>
-      <strong>Amélia Mucavele</strong>
-      <small>Estudante · 3.º ano</small>
+      <strong data-sidebar-nome>Utilizador</strong>
+      <small data-sidebar-funcao>Perfil demonstrativo</small>
     </span>
-    <a href="{{ROOT}}/pages/index.html" aria-label="Terminar sessão">↗</a>
+    <button type="button" aria-label="Terminar sessão" data-terminar-sessao>↗</button>
   </div>
 </aside>

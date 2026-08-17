@@ -14,8 +14,8 @@
     const vazio = document.querySelector("[data-estado-vazio='projectos']");
 
     function filtrar() {
-      const termo = pesquisa.value.trim().toLocaleLowerCase("pt-PT");
-      const areaSeleccionada = area.value;
+      const termo = pesquisa ? pesquisa.value.trim().toLocaleLowerCase("pt-PT") : "";
+      const areaSeleccionada = area ? area.value : "";
       const resultados = aplicacao.dados.projectos.filter((projecto) => {
         const texto = [projecto.titulo, projecto.autor, projecto.area, ...projecto.tecnologias].join(" ").toLocaleLowerCase("pt-PT");
         return texto.includes(termo) && (!areaSeleccionada || projecto.area === areaSeleccionada);
@@ -23,16 +23,20 @@
 
       lista.replaceChildren(...resultados.map(aplicacao.criarCartaoProjecto));
       lista.hidden = resultados.length === 0;
-      vazio.hidden = resultados.length > 0;
+      if (vazio) vazio.hidden = resultados.length > 0;
     }
 
-    pesquisa.addEventListener("input", filtrar);
-    area.addEventListener("change", filtrar);
+    if (pesquisa) {
+      pesquisa.addEventListener("input", filtrar);
+    }
+    if (area) {
+      area.addEventListener("change", filtrar);
+    }
     document.querySelector("[data-limpar-filtros]")?.addEventListener("click", () => {
-      pesquisa.value = "";
-      area.value = "";
+      if (pesquisa) pesquisa.value = "";
+      if (area) area.value = "";
       filtrar();
-      pesquisa.focus();
+      pesquisa?.focus();
     });
     filtrar();
   }
@@ -66,9 +70,10 @@
   function configurarFormulario() {
     const formulario = document.querySelector("[data-formulario='projecto']");
 
-    if (!formulario) {
+    if (!formulario || formulario.dataset.configurado === "true") {
       return;
     }
+    formulario.dataset.configurado = "true";
 
     formulario.addEventListener("submit", (evento) => {
       evento.preventDefault();
@@ -96,14 +101,19 @@
 
       window.ITCTalentHub?.mostrarToast("Projecto publicado nesta demonstração.");
       window.setTimeout(() => {
-        window.location.href = "project-details.html?id=1";
+        if (window.ITCAreaAutenticada) window.ITCAreaAutenticada.navegar("projecto", { id: 1 });
+        else window.location.href = "project-details.html?id=1";
       }, 700);
     });
   }
 
-  document.addEventListener("componentes:prontos", () => {
+  function iniciarVista() {
     renderizarLista();
     renderizarDetalhe();
-  });
+    configurarFormulario();
+  }
+
+  document.addEventListener("componentes:prontos", iniciarVista);
+  document.addEventListener("vista:pronta", iniciarVista);
   document.addEventListener("DOMContentLoaded", configurarFormulario);
 })();

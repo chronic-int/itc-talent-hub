@@ -4,13 +4,18 @@ Plataforma profissional interna para a comunidade do Instituto de Transporte e C
 
 ## Estado do projecto
 
-O marco estrutural `v0.1` está concluído. Existe agora um front-end navegável no ramo `feature/frontend`, com dados fictícios locais, componentes partilhados e os fluxos principais do MVP. A autenticação, persistência, base de dados e permissões reais ainda não foram implementadas.
+O marco estrutural `v0.1` está concluído e o primeiro front-end foi integrado em `develop`. As Fases 2 e 3 encontram-se implementadas localmente em `feature/frontend-perfis-feed`, com quatro perfis demonstrativos, painel persistente por perfil, feed profissional, perfis públicos, áreas próprias de empresa e mentor, moderação e auditoria. A autenticação e as permissões continuam a ser simulações do cliente; a persistência, base de dados e autorização real ainda não foram implementadas.
 
 Consulte:
 
-- [Plano de execução inicial](PLANO_DE_EXECUCAO_INICIAL.md)
-- [Plano das regras do projecto](PLANO_REGRAS_DESIGN_CODIGO_AGENTES.md)
-- [Plano prioritário do front-end](PLANO_DESENVOLVIMENTO_FRONTEND.md)
+- [Plano de execução inicial](docs/planos/PLANO_DE_EXECUCAO_INICIAL.md)
+- [Plano das regras do projecto](docs/planos/PLANO_REGRAS_DESIGN_CODIGO_AGENTES.md)
+- [Plano prioritário do front-end](docs/planos/PLANO_DESENVOLVIMENTO_FRONTEND.md)
+- [Plano de melhoria do front-end — Fase 2](docs/planos/PLANO_MELHORIA_FRONTEND_FASE_2.md)
+- [Plano de correcções do front-end — Fase 3](docs/planos/PLANO_CORRECCOES_FRONTEND_FASE_3.md)
+- [Plano de organização, testes e design premium](docs/planos/PLANO_ORGANIZACAO_TESTES_DESIGN_PREMIUM.md)
+- [Plano de balanceamento de cores e design premium](docs/planos/PLANO_BALANCEAMENTO_CORES_DESIGN_PREMIUM.md)
+- [Plano de redesign premium dos dashboards e da sidebar](docs/planos/PLANO_REDESIGN_PREMIUM_DASHBOARDS_E_SIDEBAR.md)
 - [Estado actual do projecto](ESTADO_DO_PROJECTO.md)
 - [Regras para agentes](AGENTS.md)
 - [Regras de design, código, segurança e qualidade](docs/rules/README.md)
@@ -25,12 +30,12 @@ Consulte:
 
 Entregar um MVP pequeno, integrado, estável e visualmente profissional para a feira do ITC, prevista para Setembro de 2026. O prazo indicado no plano é de três semanas para uma equipa de três membros.
 
-## Perfis previstos
+## Perfis demonstrativos
 
 - **Estudante:** cria e edita o perfil, publica projectos, consulta oportunidades, apresenta candidaturas e encontra mentores.
 - **Empresa:** cria o perfil, publica oportunidades e acompanha candidatos e candidaturas.
 - **Mentor ou antigo estudante:** apresenta experiência, competências, disponibilidade e contacto profissional.
-- **Administrador:** acompanha utilizadores e conteúdos e realiza moderação básica.
+- **Administrador:** acompanha a plataforma, modera conteúdo público, controla o acesso de contas suspeitas e consulta auditoria, sem alterar credenciais ou dados privados.
 
 ## Núcleo obrigatório do MVP
 
@@ -94,7 +99,9 @@ A partir da pasta `frontend`, iniciar um servidor HTTP local:
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Depois, abrir `http://127.0.0.1:8765/pages/index.html`. O servidor local é necessário porque os componentes HTML partilhados são carregados por `fetch`.
+Depois, abrir `http://127.0.0.1:8765/pages/index.html` ou `http://127.0.0.1:8765/pages/login.html`. O servidor local é necessário porque os componentes HTML partilhados são carregados por `fetch`.
+
+As quatro contas utilizam identidades e credenciais exclusivamente demonstrativas. As palavras-passe não são registadas na documentação do repositório; devem ser partilhadas directamente no ponto de controlo de testes.
 
 ## Configuração local futura
 

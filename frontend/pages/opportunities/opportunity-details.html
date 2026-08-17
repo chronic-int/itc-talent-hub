@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../../assets/css/forms.css">
   <link rel="stylesheet" href="../../assets/css/responsive.css">
 </head>
-<body class="pagina-publica" data-raiz="../.." data-pagina="oportunidades">
+<body class="pagina-publica" data-raiz="../.." data-pagina="oportunidades" data-area-autenticada="oportunidade">
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
   <header class="pagina-publica__cabecalho" data-componente="navbar"></header>
   <main class="seccao" id="conteudo">
@@ -46,9 +46,9 @@
           <div class="painel__corpo pilha-accoes">
             <div class="resumo-chave"><small>Prazo</small><strong data-oportunidade="prazo"></strong></div>
             <div class="resumo-chave"><small>Publicada em</small><strong data-oportunidade="publicadaEm"></strong></div>
-            <button class="botao botao--primario botao--bloco" type="button" data-candidatar>Candidatar-me</button>
+            <button class="botao botao--primario botao--bloco" type="button" data-candidatar data-perfis-visiveis="estudante">Candidatar-me</button>
             <button class="botao botao--secundario botao--bloco" type="button" data-guardar>Guardar oportunidade</button>
-            <a class="botao botao--texto botao--bloco" href="applications.html">Ver candidaturas</a>
+            <a class="botao botao--texto botao--bloco" href="applications.html" data-perfis-visiveis="estudante">Ver candidaturas</a>
             <p class="texto-pequeno">A demonstração não envia dados para entidades externas.</p>
           </div>
         </aside>
@@ -57,6 +57,7 @@
   </main>
   <div data-componente="footer"></div>
   <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/session-demo.js"></script>
   <script src="../../assets/js/main.js"></script>
   <script src="../../assets/js/opportunities.js"></script>
 </body>

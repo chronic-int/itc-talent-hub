@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Área demonstrativa de empresa no ITC Talent Hub.">
+  <title>Dashboard da empresa — ITC Talent Hub</title>
+  <link rel="stylesheet" href="../../assets/css/main.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/forms.css"><link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="pagina-aplicacao" data-raiz="../.." data-pagina="empresa-dashboard" data-privada="true" data-perfis="empresa" data-painel="true">
+  <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <div class="app-shell"><div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
+    <header class="app-cabecalho">
+      <div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar talento</span><input type="search" placeholder="Pesquisar talento no ITC"></label></div>
+      <div class="app-cabecalho__accoes"><a class="botao botao--primario botao--pequeno" href="../opportunities/create-opportunity.html">Nova oportunidade</a><span class="avatar avatar--pequeno" data-utilizador-iniciais>MT</span></div>
+    </header>
+    <main class="app-conteudo" id="conteudo">
+      <header class="pagina-topo"><div><span class="sobretitulo">Recrutamento com propósito</span><h1>Bom dia, MobiTech.</h1><p>Acompanha oportunidades e encontra estudantes através do trabalho que publicam.</p></div><div class="pagina-topo__accoes"><a class="botao botao--secundario" href="company-profile.html">Ver perfil</a><a class="botao botao--primario" href="../opportunities/create-opportunity.html">Publicar oportunidade <span aria-hidden="true">+</span></a></div></header>
+      <section class="grelha-metricas" aria-label="Resumo da empresa">
+        <article class="metrica"><span class="metrica__icone">□</span><small>Oportunidades activas</small><strong>02</strong></article>
+        <article class="metrica"><span class="metrica__icone">✓</span><small>Novas candidaturas</small><strong>08</strong></article>
+        <article class="metrica"><span class="metrica__icone">◇</span><small>Talentos guardados</small><strong>12</strong></article>
+        <article class="metrica"><span class="metrica__icone">○</span><small>Visualizações do perfil</small><strong>146</strong></article>
+      </section>
+      <div class="grelha-dashboard">
+        <section class="painel"><header class="painel__cabecalho"><h2>Candidaturas recentes</h2><a class="ligacao-seta ligacao-seta--texto" href="candidates.html">Ver todas →</a></header><div class="painel__corpo lista-actividade" data-resumo-candidatos></div></section>
+        <aside class="painel"><header class="painel__cabecalho"><h2>Próximas acções</h2></header><div class="painel__corpo pilha-accoes"><a class="cartao-atalho" href="../opportunities/create-opportunity.html"><span>01</span><strong>Publicar uma vaga</strong><small>Cria critérios claros e inclusivos.</small></a><a class="cartao-atalho" href="../projects/projects.html"><span>02</span><strong>Descobrir projectos</strong><small>Avalia talento através de trabalho real.</small></a><a class="cartao-atalho" href="company-profile.html"><span>03</span><strong>Completar o perfil</strong><small>Explica a cultura e as áreas da empresa.</small></a></div></aside>
+      </div>
+      <section class="seccao seccao--compacta"><header class="seccao__cabecalho"><div><span class="sobretitulo">Em aberto</span><h2>Oportunidades da MobiTech</h2></div><a class="botao botao--secundario" href="../opportunities/create-opportunity.html">Gerir oportunidades</a></header><div class="grelha-cartoes grelha-cartoes--dupla" data-oportunidades-empresa></div></section>
+    </main>
+  </div>
+  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/session-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/rotas-internas.js"></script><script src="../../assets/js/navigation.js"></script><script src="../../assets/js/projects.js"></script><script src="../../assets/js/opportunities.js"></script><script src="../../assets/js/mentorship.js"></script><script src="../../assets/js/feed.js"></script><script src="../../assets/js/company.js"></script><script src="../../assets/js/perfil-publico.js"></script><script src="../../assets/js/area-autenticada.js"></script>
+</body>
+</html>

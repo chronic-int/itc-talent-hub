@@ -1,4 +1,8 @@
 @media (max-width: 1080px) {
+  .feed-grelha {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
   .navbar__links a {
     padding-inline: 9px;
   }
@@ -25,6 +29,19 @@
 }
 
 @media (max-width: 900px) {
+  .feed-grelha {
+    grid-template-columns: 1fr;
+  }
+
+  .feed-lateral {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feed-lateral__nota {
+    grid-column: 1 / -1;
+  }
+
   .navbar__alternador {
     display: block;
   }
@@ -38,10 +55,10 @@
     padding: 16px;
     align-items: stretch;
     flex-direction: column;
-    border: 1px solid var(--linha);
+    border: 1px solid var(--publico-card-borda);
     border-radius: 16px;
-    background: rgba(6, 26, 47, 0.97);
-    box-shadow: var(--sombra-grande);
+    background: rgba(8, 14, 26, 0.98);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
   }
 
   .navbar__conteudo--aberto {
@@ -138,6 +155,72 @@
 }
 
 @media (max-width: 720px) {
+  .feed-lateral {
+    grid-template-columns: 1fr;
+  }
+
+  .feed-lateral__nota {
+    grid-column: auto;
+  }
+
+  .compositor-feed__rodape,
+  .perfil-empresa-cabecalho,
+  .item-moderacao {
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .compositor-feed__rodape {
+    flex-wrap: wrap;
+  }
+
+  .perfil-empresa-cabecalho {
+    padding: 24px;
+    text-align: center;
+  }
+
+  .perfil-empresa-cabecalho .empresa-marca,
+  .perfil-empresa-cabecalho .lista-tags {
+    margin-inline: auto;
+    justify-content: center;
+  }
+
+  .item-moderacao__corpo,
+  .item-moderacao__accoes {
+    grid-column: 1;
+  }
+
+  .item-moderacao__accoes {
+    padding-top: 0;
+  }
+
+  .publicacao__rodape {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .comentario-feed,
+  .perfil-publico__cabecalho,
+  .perfil-publico__grelha {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-publico__cabecalho,
+  .perfil-publico__apreciacao {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .cartao-pedido__topo,
+  .cartao-pedido__accoes,
+  .nota-limites {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .accoes-tabela {
+    flex-wrap: wrap;
+  }
+
   .contentor {
     width: min(calc(100% - 28px), var(--contentor));
   }
@@ -263,8 +346,9 @@
   }
 
   .app-conteudo {
-    width: calc(100% - 32px);
-    padding-top: 32px;
+    padding: 24px 16px 48px;
+    width: 100%;
+    margin-inline: auto;
   }
 
   .grelha-metricas {
@@ -421,6 +505,10 @@
 
   .app-cabecalho {
     gap: 8px;
+  }
+
+  .app-cabecalho__accoes > .badge {
+    display: none;
   }
 
   .app-pesquisa input {

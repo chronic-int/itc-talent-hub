@@ -16,27 +16,29 @@
     const contador = document.querySelector("[data-contador='oportunidades']");
 
     function filtrar() {
-      const termo = pesquisa.value.trim().toLocaleLowerCase("pt-PT");
+      const termo = pesquisa ? pesquisa.value.trim().toLocaleLowerCase("pt-PT") : "";
+      const tipoVal = tipo ? tipo.value : "";
+      const modalidadeVal = modalidade ? modalidade.value : "";
       const resultados = aplicacao.dados.oportunidades.filter((oportunidade) => {
         const texto = [oportunidade.titulo, oportunidade.empresa, ...oportunidade.competencias].join(" ").toLocaleLowerCase("pt-PT");
         return texto.includes(termo)
-          && (!tipo.value || oportunidade.tipo === tipo.value)
-          && (!modalidade.value || oportunidade.modalidade === modalidade.value);
+          && (!tipoVal || oportunidade.tipo === tipoVal)
+          && (!modalidadeVal || oportunidade.modalidade === modalidadeVal);
       });
 
       lista.replaceChildren(...resultados.map(aplicacao.criarCartaoOportunidade));
       lista.hidden = resultados.length === 0;
-      vazio.hidden = resultados.length > 0;
-      contador.textContent = `${resultados.length} ${resultados.length === 1 ? "oportunidade" : "oportunidades"}`;
+      if (vazio) vazio.hidden = resultados.length > 0;
+      if (contador) contador.textContent = `${resultados.length} ${resultados.length === 1 ? "oportunidade" : "oportunidades"}`;
     }
 
-    [pesquisa, tipo, modalidade].forEach((campo) => campo.addEventListener(campo === pesquisa ? "input" : "change", filtrar));
+    [pesquisa, tipo, modalidade].filter(Boolean).forEach((campo) => campo.addEventListener(campo === pesquisa ? "input" : "change", filtrar));
     document.querySelector("[data-limpar-filtros]")?.addEventListener("click", () => {
-      pesquisa.value = "";
-      tipo.value = "";
-      modalidade.value = "";
+      if (pesquisa) pesquisa.value = "";
+      if (tipo) tipo.value = "";
+      if (modalidade) modalidade.value = "";
       filtrar();
-      pesquisa.focus();
+      pesquisa?.focus();
     });
     filtrar();
   }
@@ -59,42 +61,54 @@
       });
     });
 
-    document.querySelector("[data-oportunidade='descricao']").textContent = oportunidade.descricao;
-    document.querySelector("[data-oportunidade='prazo']").textContent = aplicacao.formatarData(oportunidade.prazo, { year: "numeric" });
-    document.querySelector("[data-oportunidade='publicadaEm']").textContent = aplicacao.formatarData(oportunidade.publicadaEm, { year: "numeric" });
-    document.querySelector("[data-oportunidade='competencias']").replaceChildren(...oportunidade.competencias.map(aplicacao.criarTag));
+    const descEl = document.querySelector("[data-oportunidade='descricao']");
+    if (descEl) descEl.textContent = oportunidade.descricao;
+    const prazoEl = document.querySelector("[data-oportunidade='prazo']");
+    if (prazoEl) prazoEl.textContent = aplicacao.formatarData(oportunidade.prazo, { year: "numeric" });
+    const pubEl = document.querySelector("[data-oportunidade='publicadaEm']");
+    if (pubEl) pubEl.textContent = aplicacao.formatarData(oportunidade.publicadaEm, { year: "numeric" });
+    document.querySelector("[data-oportunidade='competencias']")?.replaceChildren(...oportunidade.competencias.map(aplicacao.criarTag));
     document.title = `${oportunidade.titulo} — ITC Talent Hub`;
 
     const chave = `itc-candidatura-${oportunidade.id}`;
     const candidatar = document.querySelector("[data-candidatar]");
     const guardar = document.querySelector("[data-guardar]");
 
-    if (sessionStorage.getItem(chave)) {
-      candidatar.textContent = "Candidatura enviada";
-      candidatar.disabled = true;
+    if (candidatar) {
+      if (sessionStorage.getItem(chave)) {
+        candidatar.textContent = "Candidatura enviada";
+        candidatar.disabled = true;
+      }
+
+      if (candidatar.dataset.configurado !== "true") {
+        candidatar.dataset.configurado = "true";
+        candidatar.addEventListener("click", () => {
+          sessionStorage.setItem(chave, "enviada");
+          candidatar.textContent = "Candidatura enviada";
+          candidatar.disabled = true;
+          aplicacao.mostrarToast("Candidatura registada nesta demonstração.");
+        });
+      }
     }
 
-    candidatar.addEventListener("click", () => {
-      sessionStorage.setItem(chave, "enviada");
-      candidatar.textContent = "Candidatura enviada";
-      candidatar.disabled = true;
-      aplicacao.mostrarToast("Candidatura registada nesta demonstração.");
-    });
-
-    guardar.addEventListener("click", () => {
-      const guardada = guardar.getAttribute("aria-pressed") === "true";
-      guardar.setAttribute("aria-pressed", String(!guardada));
-      guardar.textContent = guardada ? "Guardar oportunidade" : "Oportunidade guardada";
-      aplicacao.mostrarToast(guardada ? "Oportunidade removida dos guardados." : "Oportunidade guardada.");
-    });
+    if (guardar && guardar.dataset.configurado !== "true") {
+      guardar.dataset.configurado = "true";
+      guardar.addEventListener("click", () => {
+        const guardada = guardar.getAttribute("aria-pressed") === "true";
+        guardar.setAttribute("aria-pressed", String(!guardada));
+        guardar.textContent = guardada ? "Guardar oportunidade" : "Oportunidade guardada";
+        aplicacao.mostrarToast(guardada ? "Oportunidade removida dos guardados." : "Oportunidade guardada.");
+      });
+    }
   }
 
   function configurarFormulario() {
     const formulario = document.querySelector("[data-formulario='oportunidade']");
 
-    if (!formulario) {
+    if (!formulario || formulario.dataset.configurado === "true") {
       return;
     }
+    formulario.dataset.configurado = "true";
 
     formulario.addEventListener("submit", (evento) => {
       evento.preventDefault();
@@ -117,7 +131,10 @@
       }
 
       window.ITCTalentHub?.mostrarToast("Oportunidade publicada nesta demonstração.");
-      window.setTimeout(() => { window.location.href = "opportunity-details.html?id=1"; }, 700);
+      window.setTimeout(() => {
+        if (window.ITCAreaAutenticada) window.ITCAreaAutenticada.navegar("oportunidade", { id: 1 });
+        else window.location.href = "opportunity-details.html?id=1";
+      }, 700);
     });
   }
 
@@ -197,11 +214,15 @@
     });
   }
 
-  document.addEventListener("componentes:prontos", () => {
+  function iniciarVista() {
     renderizarLista();
     renderizarDetalhe();
     renderizarCandidaturas();
     configurarCandidatosEmpresa();
-  });
+    configurarFormulario();
+  }
+
+  document.addEventListener("componentes:prontos", iniciarVista);
+  document.addEventListener("vista:pronta", iniciarVista);
   document.addEventListener("DOMContentLoaded", configurarFormulario);
 })();

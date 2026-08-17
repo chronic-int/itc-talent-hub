@@ -71,24 +71,46 @@
     const botao = formulario.querySelector("button[type='submit']");
     const textoOriginal = botao.textContent;
     const tipo = formulario.dataset.formulario;
+    const sessaoDemo = window.ITCSessaoDemo;
 
     botao.disabled = true;
     botao.textContent = tipo === "login" ? "A entrar…" : "A criar conta…";
 
     window.setTimeout(() => {
-      window.ITCTalentHub?.mostrarToast(tipo === "login" ? "Sessão de demonstração iniciada." : "Conta de demonstração criada.");
+      let sessao;
+
+      if (tipo === "login") {
+        const resultado = sessaoDemo?.autenticar(
+          formulario.elements.email.value,
+          formulario.elements.palavraPasse.value
+        );
+
+        if (!resultado?.sucesso) {
+          const mensagem = resultado?.motivo === "acesso"
+            ? `O acesso desta conta está ${resultado.estado.toLocaleLowerCase("pt-PT")}. Contacta a administração do ITC.`
+            : "Email ou palavra-passe incorrectos.";
+
+          definirErro(formulario.elements.email, mensagem);
+          definirErro(formulario.elements.palavraPasse, mensagem);
+          formulario.elements.email.focus();
+          window.ITCTalentHub?.mostrarToast(mensagem, "erro");
+          botao.disabled = false;
+          botao.textContent = textoOriginal;
+          return;
+        }
+
+        sessao = resultado.sessao;
+      } else {
+        const perfil = formulario.elements.perfil?.value || "estudante";
+        sessao = sessaoDemo?.criarSessaoTemporaria(formulario.elements.nome.value.trim(), perfil);
+      }
+
+      window.ITCTalentHub?.mostrarToast(tipo === "login" ? "Sessão demonstrativa iniciada." : "Conta demonstrativa criada.");
       botao.textContent = "Concluído";
       window.setTimeout(() => {
-        window.location.href = "dashboard.html";
-      }, 650);
+        window.location.href = sessaoDemo?.obterDestinoDepoisLogin(sessao) || "dashboard.html";
+      }, 450);
     }, 700);
-
-    window.setTimeout(() => {
-      if (document.contains(botao)) {
-        botao.disabled = false;
-        botao.textContent = textoOriginal;
-      }
-    }, 3000);
   }
 
   function iniciar() {

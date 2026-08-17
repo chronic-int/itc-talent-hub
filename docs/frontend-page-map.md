@@ -2,71 +2,95 @@
 
 ## Estado
 
-Implementado no ramo `feature/frontend` com dados locais fictícios. As rotas Flask desta página são propostas para a futura integração e ainda não existem.
+Implementado no ramo `feature/frontend-perfis-feed` com dados locais fictícios, controlo demonstrativo por perfil e painel persistente. As rotas Flask continuam propostas para integração futura.
 
-## Fluxo principal
+Quando existe sessão, as páginas funcionais são abertas no `<main>` do dashboard correspondente através de `?area=<nome>`. As páginas anteriores permanecem como entradas públicas ou rotas de compatibilidade e encaminham o utilizador autenticado para a vista interna equivalente.
 
-```text
-Início -> Registo/Login -> Dashboard -> Perfil -> Projectos
-                                      -> Oportunidades -> Candidaturas
-                                      -> Mentoria
-```
+## Páginas públicas e partilhadas
 
-## Inventário
-
-| Página | Público principal | Acção principal | Origem dos dados | Rota Flask futura |
-|---|---|---|---|---|
-| `pages/index.html` | Público | Criar conta ou explorar talento | `dados-demo.js` | `/` |
-| `pages/login.html` | Todos os perfis | Iniciar sessão | Simulação local | `/login` |
-| `pages/register.html` | Todos os perfis | Criar conta | Simulação local | `/registo` |
-| `pages/dashboard.html` | Estudante | Continuar perfil ou publicar projecto | `dados-demo.js` | `/dashboard` |
-| `pages/profile/profile.html` | Estudante | Consultar o perfil e portfólio | `estudanteActual`, `projectos` | `/perfil/<id>` |
-| `pages/profile/edit-profile.html` | Estudante | Guardar alterações do perfil | `estudanteActual` | `/perfil/editar` |
-| `pages/projects/projects.html` | Comunidade e empresas | Explorar ou publicar projecto | `projectos` | `/projectos` |
-| `pages/projects/project-details.html` | Comunidade e empresas | Consultar demonstração e repositório | `projectos` | `/projectos/<id>` |
-| `pages/projects/create-project.html` | Estudante autenticado | Publicar projecto | Formulário local | `/projectos/novo` |
-| `pages/opportunities/opportunities.html` | Estudante | Explorar oportunidades | `oportunidades` | `/oportunidades` |
-| `pages/opportunities/opportunity-details.html` | Estudante | Apresentar candidatura | `oportunidades` | `/oportunidades/<id>` |
-| `pages/opportunities/create-opportunity.html` | Empresa autenticada | Publicar oportunidade | Formulário local | `/oportunidades/nova` |
-| `pages/opportunities/applications.html` | Estudante e empresa | Acompanhar candidaturas e candidatos | `candidaturas`, `estudantes` | `/candidaturas` |
-| `pages/mentorship/mentors.html` | Estudante | Encontrar mentor | `mentores` | `/mentores` |
-| `pages/mentorship/mentor-profile.html` | Estudante | Pedir mentoria | `mentores` | `/mentores/<id>` |
-| `pages/admin/admin-dashboard.html` | Administrador | Rever conteúdo sinalizado | Valores demonstrativos | `/admin` |
-
-## Componentes partilhados
-
-| Componente | Ficheiro | Utilização |
+| Página | Público | Acção principal |
 |---|---|---|
-| Navegação pública | `frontend/components/navbar.html` | Páginas públicas e de descoberta |
-| Navegação autenticada | `frontend/components/sidebar.html` | Dashboard, perfil, criação, candidaturas e administração |
-| Rodapé | `frontend/components/footer.html` | Páginas públicas |
-| Cartões | `frontend/components/cards.html` | Projectos, oportunidades e mentores |
-| Mensagens breves | Criadas por `main.js` | Sucesso, erro e simulações de acções |
+| `pages/index.html` | Todos | Conhecer a plataforma |
+| `pages/login.html` | Todos | Iniciar uma sessão demonstrativa |
+| `pages/register.html` | Estudante, empresa e mentor | Criar um perfil temporário |
+| `pages/feed.html` | Quatro perfis autenticados | Acompanhar e publicar actividade profissional |
+| `pages/projects/projects.html` | Comunidade | Explorar projectos |
+| `pages/projects/project-details.html` | Comunidade | Consultar um projecto |
+| `pages/opportunities/opportunities.html` | Comunidade | Explorar oportunidades |
+| `pages/opportunities/opportunity-details.html` | Comunidade | Consultar uma oportunidade |
+| `pages/mentorship/mentors.html` | Comunidade | Encontrar mentores |
+| `pages/mentorship/mentor-profile.html` | Comunidade | Consultar um mentor |
+| `pages/community/public-profile.html` | Todos; apreciação exige sessão | Consultar informação pública de estudante, empresa, mentor ou instituição |
 
-Os fragmentos são carregados com `fetch` a partir do próprio repositório. Por isso, o front-end deve ser aberto através de um servidor HTTP local e não directamente com `file://`.
+## Área do estudante
 
-## Perfis e limites visuais
+| Página | Acção principal |
+|---|---|
+| `pages/dashboard.html` | Acompanhar perfil, projectos e carreira |
+| `pages/profile/profile.html` | Consultar o perfil e portfólio |
+| `pages/profile/edit-profile.html` | Editar o próprio perfil |
+| `pages/projects/create-project.html` | Publicar um projecto |
+| `pages/opportunities/applications.html` | Acompanhar as próprias candidaturas |
 
-- O estudante possui dashboard, perfil, projectos, candidaturas e acesso à mentoria.
-- A empresa possui o formulário de oportunidade e a vista demonstrativa de candidatos.
-- O mentor possui um perfil público e disponibilidade, sem chat.
-- O administrador possui somente uma visão de moderação; os controlos não alteram dados.
-- As diferenças visuais não constituem controlo de acesso. As permissões reais serão aplicadas no servidor.
+## Área da empresa
 
-## Estados cobertos
+| Página | Acção principal |
+|---|---|
+| `pages/company/company-dashboard.html` | Acompanhar recrutamento e oportunidades |
+| `pages/company/company-profile.html` | Consultar a apresentação pública da empresa |
+| `pages/company/candidates.html` | Filtrar e avaliar candidatos |
+| `pages/opportunities/create-opportunity.html` | Publicar uma oportunidade |
 
-- carregamento dos componentes e listas;
-- conteúdo normal, hover, foco e activo;
-- botões desactivados durante submissões;
-- erros de validação junto dos campos;
-- confirmações por mensagem breve;
-- listas vazias após pesquisa ou filtro;
-- candidatura repetida impedida visualmente durante a sessão;
-- movimento reduzido respeitado pelo CSS.
+## Área do mentor
 
-## Navegação responsiva
+| Página | Acção principal |
+|---|---|
+| `pages/mentorship/mentor-dashboard.html` | Acompanhar sessões e projectos |
+| `pages/mentorship/mentorship-requests.html` | Aceitar ou recusar pedidos recebidos |
 
-- Até `1080px`: cartões e métricas reduzem o número de colunas.
-- Até `900px`: a sidebar torna-se um painel lateral e a navegação pública torna-se expansível.
-- Até `720px`: grelhas passam a uma coluna, formulários deixam de comprimir campos e tabelas recebem deslocamento interno.
-- Até `480px`: acções passam a ocupar a largura disponível e o dashboard fica numa única coluna.
+## Área administrativa
+
+| Página | Acção principal |
+|---|---|
+| `pages/admin/admin-dashboard.html` | Consultar o estado geral e atalhos de segurança |
+| `pages/admin/moderation.html` | Ocultar, remover ou restaurar conteúdo com motivo |
+| `pages/admin/suspicious-accounts.html` | Suspender, banir ou reactivar acessos |
+| `pages/admin/audit-logs.html` | Consultar o histórico imutável da demonstração |
+
+## Permissões demonstrativas
+
+| Área | Estudante | Empresa | Mentor | Administrador |
+|---|---:|---:|---:|---:|
+| Feed | Sim | Sim | Sim | Sim |
+| Dashboard e perfil de estudante | Sim | Não | Não | Não |
+| Criação de projecto | Sim | Não | Não | Não |
+| Candidaturas pessoais | Sim | Não | Não | Não |
+| Dashboard, perfil e candidatos da empresa | Não | Sim | Não | Não |
+| Publicação de oportunidade | Não | Sim | Não | Não |
+| Dashboard e pedidos de mentor | Não | Não | Sim | Não |
+| Moderação, contas sinalizadas e auditoria | Não | Não | Não | Sim |
+| Perfis públicos somente de leitura | Sim | Sim | Sim | Sim |
+
+As permissões no cliente melhoram a demonstração, mas não substituem autorização no servidor.
+
+## Componentes e JavaScript
+
+- `components/navbar.html`: navegação pública e acesso à área da sessão activa;
+- `components/sidebar.html`: estrutura comum preenchida por `navigation.js`;
+- `session-demo.js`: autenticação local, sessão, perfil e protecção visual de rotas;
+- `rotas-internas.js`: matriz de áreas partilhadas e áreas específicas por perfil;
+- `area-autenticada.js`: troca do conteúdo central, histórico, foco e compatibilidade das ligações;
+- `feed.js`: renderização e interacções locais do feed;
+- `perfil-publico.js`: campos públicos permitidos, contribuições e apreciação demonstrativa;
+- `company.js`: dashboard e candidatos da empresa;
+- `mentorship.js`: directório, perfil, dashboard e pedidos de mentoria;
+- `admin.js`: moderação, contas sinalizadas e auditoria;
+- `main.js`: componentes, cartões, mensagens e comportamento transversal.
+
+## Responsividade
+
+- até `900px`, a sidebar passa a painel lateral;
+- até `720px`, grelhas e painéis passam a uma coluna;
+- em telemóvel, tabelas recebem rótulos de campo e o feed mantém uma única coluna;
+- a coluna contextual do feed passa para depois das publicações;
+- foram ensaiadas as dimensões `390 × 844`, `768 × 1024`, `1024 × 768` e `1440 × 900`.

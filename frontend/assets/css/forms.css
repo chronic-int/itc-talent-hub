@@ -1,6 +1,12 @@
+/* ==========================================================================
+   FORMULÁRIOS & AUTENTICAÇÃO — ITC TALENT HUB (DESIGN DE ASSINATURA)
+   ========================================================================== */
+
+/* --- FORMULÁRIOS NO ESPAÇO DE TRABALHO (DASHBOARD CLARO) --- */
+
 .formulario {
   display: grid;
-  gap: 20px;
+  gap: 22px;
 }
 
 .formulario__linha {
@@ -23,23 +29,24 @@
 .formulario__legenda {
   display: block;
   margin-bottom: 8px;
-  color: var(--branco-suave);
-  font-size: 0.8rem;
-  font-weight: 660;
+  color: var(--dashboard-texto-titulo);
+  font-size: 0.86rem;
+  font-weight: 650;
 }
 
 .formulario__grupo input,
 .formulario__grupo select,
 .formulario__grupo textarea {
   width: 100%;
-  min-height: 50px;
-  padding: 13px 15px;
-  border: 1px solid rgba(220, 238, 255, 0.14);
+  min-height: 48px;
+  padding: 11px 15px;
+  border: 1px solid var(--dashboard-borda);
   border-radius: 12px;
   outline: none;
-  background: rgba(245, 249, 255, 0.055);
-  color: var(--branco);
-  transition: border-color var(--transicao), background var(--transicao), box-shadow var(--transicao);
+  background: #FFFFFF;
+  color: var(--dashboard-texto-titulo);
+  font-size: 0.92rem;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
 }
 
 .formulario__grupo textarea {
@@ -48,48 +55,41 @@
 }
 
 .formulario__grupo select {
-  background-color: var(--azul-noite-800);
+  background-color: #FFFFFF;
 }
 
 .formulario__grupo input::placeholder,
 .formulario__grupo textarea::placeholder {
-  color: #71869d;
-}
-
-.formulario__grupo input:hover,
-.formulario__grupo select:hover,
-.formulario__grupo textarea:hover {
-  border-color: rgba(77, 163, 255, 0.32);
+  color: var(--dashboard-texto-suave);
 }
 
 .formulario__grupo input:focus,
 .formulario__grupo select:focus,
 .formulario__grupo textarea:focus {
-  border-color: var(--azul-400);
-  background: rgba(245, 249, 255, 0.075);
-  box-shadow: 0 0 0 3px rgba(20, 108, 255, 0.12);
-}
-
-.formulario__ajuda,
-.formulario__erro {
-  display: block;
-  margin-top: 7px;
-  font-size: 0.7rem;
+  border-color: var(--laranja-cta);
+  box-shadow: 0 0 0 3px rgba(255, 94, 20, 0.14);
 }
 
 .formulario__ajuda {
-  color: var(--texto-suave);
+  display: block;
+  margin-top: 6px;
+  color: var(--dashboard-texto-suave);
+  font-size: 0.74rem;
 }
 
 .formulario__erro {
-  color: #ffb6c0;
+  display: block;
+  margin-top: 6px;
+  color: var(--erro);
+  font-size: 0.74rem;
+  font-weight: 600;
 }
 
 .formulario__grupo--erro input,
 .formulario__grupo--erro select,
 .formulario__grupo--erro textarea {
-  border-color: rgba(255, 128, 145, 0.7);
-  box-shadow: 0 0 0 3px rgba(255, 128, 145, 0.08);
+  border-color: var(--erro);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
 .campo-palavra-passe {
@@ -110,12 +110,12 @@
   border-radius: 9px;
   cursor: pointer;
   background: transparent;
-  color: var(--texto-secundario);
+  color: var(--dashboard-texto-suave);
 }
 
 .campo-palavra-passe button:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--branco);
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--dashboard-texto-titulo);
 }
 
 .formulario__opcoes {
@@ -123,35 +123,72 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  color: var(--texto-secundario);
-  font-size: 0.76rem;
+  color: var(--dashboard-texto-corpo);
+  font-size: 0.78rem;
 }
 
 .checkbox {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  cursor: pointer;
 }
 
 .checkbox input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--azul-500);
+  width: 17px;
+  height: 17px;
+  accent-color: var(--laranja-cta);
 }
 
 .formulario__accoes {
   display: flex;
-  padding-top: 6px;
+  padding-top: 8px;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 12px;
 }
+
+.formulario-pagina {
+  max-width: 880px;
+}
+
+.formulario-seccao {
+  padding: 28px;
+  border: 1px solid var(--dashboard-borda);
+  border-radius: var(--raio-grande);
+  background: var(--dashboard-card);
+  box-shadow: var(--sombra-card-light);
+}
+
+.formulario-seccao + .formulario-seccao {
+  margin-top: 22px;
+}
+
+.formulario-seccao__titulo {
+  margin-bottom: 22px;
+}
+
+.formulario-seccao__titulo h2 {
+  margin-bottom: 7px;
+  font-size: 1.15rem;
+  color: var(--dashboard-texto-titulo);
+}
+
+.formulario-seccao__titulo p {
+  margin-bottom: 0;
+  color: var(--dashboard-texto-suave);
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   PÁGINAS DE AUTENTICAÇÃO (LOGIN & REGISTO — ESCURO TECH IMERSIVO)
+   ========================================================================== */
 
 .auth-pagina {
   display: grid;
   min-height: 100vh;
-  grid-template-columns: minmax(0, 1.05fr) minmax(460px, 0.75fr);
-  background: var(--azul-noite-950);
+  grid-template-columns: minmax(0, 1.1fr) minmax(460px, 0.85fr);
+  background: var(--publico-bg);
 }
 
 .auth-visual {
@@ -162,9 +199,11 @@
   overflow: hidden;
   flex-direction: column;
   justify-content: space-between;
+  border-right: 1px solid var(--publico-card-borda);
   background:
-    radial-gradient(circle at 65% 40%, rgba(20, 108, 255, 0.34), transparent 31%),
-    linear-gradient(145deg, #0b2545, #03101f 70%);
+    radial-gradient(circle at 65% 40%, rgba(255, 94, 20, 0.18), transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(14, 27, 46, 0.6), transparent 45%),
+    linear-gradient(145deg, #0C1222, #060913 75%);
 }
 
 .auth-visual::before {
@@ -174,20 +213,9 @@
   width: min(720px, 90vw);
   height: min(720px, 90vw);
   transform: translate(-40%, -48%);
-  border: 2px solid rgba(77, 163, 255, 0.34);
+  border: 2px solid rgba(255, 94, 20, 0.3);
   border-radius: 50%;
-  box-shadow: 0 0 60px rgba(20, 108, 255, 0.28);
-  content: "";
-}
-
-.auth-visual::after {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(circle at center, #000, transparent 72%);
+  box-shadow: 0 0 70px rgba(255, 94, 20, 0.2);
   content: "";
 }
 
@@ -202,13 +230,16 @@
 
 .auth-visual h1 {
   margin-bottom: 18px;
-  font-size: clamp(2.55rem, 5vw, 4.8rem);
+  font-size: clamp(2.55rem, 5vw, 4.6rem);
+  color: #FFFFFF;
+  line-height: 1.1;
 }
 
 .auth-visual p {
   max-width: 560px;
-  color: var(--texto-secundario);
-  font-size: 1.06rem;
+  color: var(--publico-texto-corpo);
+  font-size: 1.05rem;
+  line-height: 1.6;
 }
 
 .auth-visual__destaques {
@@ -219,33 +250,37 @@
 }
 
 .auth-visual__destaques span {
-  padding: 8px 11px;
-  border: 1px solid var(--linha);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.035);
-  color: var(--azul-100);
-  font-size: 0.72rem;
+  padding: 8px 14px;
+  border: 1px solid var(--publico-card-borda);
+  border-radius: var(--raio-pill);
+  background: rgba(255, 255, 255, 0.04);
+  color: #FFB38A;
+  font-size: 0.74rem;
+  font-weight: 600;
 }
 
 .auth-visual__nota {
   display: flex;
   max-width: 520px;
-  padding: 16px;
+  padding: 18px;
   align-items: center;
   gap: 12px;
-  border: 1px solid var(--linha);
+  border: 1px solid var(--publico-card-borda);
   border-radius: 14px;
-  background: rgba(6, 26, 47, 0.55);
-  backdrop-filter: blur(12px);
+  background: rgba(8, 14, 26, 0.75);
+  backdrop-filter: blur(14px);
 }
 
-.auth-visual__nota strong,
+.auth-visual__nota strong {
+  display: block;
+  color: #FFFFFF;
+  font-size: 0.86rem;
+}
+
 .auth-visual__nota small {
   display: block;
-}
-
-.auth-visual__nota small {
-  color: var(--texto-suave);
+  color: var(--publico-texto-suave);
+  font-size: 0.74rem;
 }
 
 .auth-formulario-area {
@@ -253,7 +288,7 @@
   min-height: 100vh;
   padding: 40px clamp(32px, 5vw, 72px);
   place-items: center;
-  background: #061426;
+  background: #080D1A;
 }
 
 .auth-formulario {
@@ -267,24 +302,60 @@
 .auth-formulario__topo h2 {
   margin-bottom: 10px;
   font-size: 2.15rem;
+  color: #FFFFFF;
 }
 
 .auth-formulario__topo p {
   margin-bottom: 0;
-  color: var(--texto-secundario);
+  color: var(--publico-texto-corpo);
+}
+
+.auth-formulario label,
+.auth-formulario .formulario__legenda {
+  color: #E2E8F0;
+}
+
+.auth-formulario input,
+.auth-formulario select,
+.auth-formulario textarea {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #FFFFFF;
+}
+
+.auth-formulario input:focus,
+.auth-formulario select:focus,
+.auth-formulario textarea:focus {
+  border-color: var(--laranja-cta);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 3px rgba(255, 94, 20, 0.2);
+}
+
+.auth-formulario .campo-palavra-passe button {
+  color: var(--publico-texto-suave);
+}
+
+.auth-formulario .campo-palavra-passe button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
 }
 
 .auth-formulario__rodape {
   margin: 25px 0 0;
-  color: var(--texto-secundario);
-  font-size: 0.8rem;
+  color: var(--publico-texto-corpo);
+  font-size: 0.82rem;
   text-align: center;
 }
 
 .auth-formulario__rodape a,
-.formulario__opcoes a {
-  color: var(--azul-200);
+.auth-formulario .formulario__opcoes a {
+  color: var(--laranja-cta-hover);
   font-weight: 670;
+}
+
+.auth-formulario__rodape a:hover,
+.auth-formulario .formulario__opcoes a:hover {
+  text-decoration: underline;
 }
 
 .seleccao-perfil {
@@ -306,60 +377,31 @@
   min-height: 88px;
   padding: 12px;
   place-items: center;
-  border: 1px solid var(--linha);
+  border: 1px solid var(--publico-card-borda);
   border-radius: 12px;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.025);
-  color: var(--texto-secundario);
-  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--publico-texto-corpo);
+  font-size: 0.74rem;
+  font-weight: 600;
   text-align: center;
   transition: border-color var(--transicao), background var(--transicao), color var(--transicao);
 }
 
 .seleccao-perfil label span {
   display: block;
-  color: var(--azul-200);
+  color: var(--laranja-cta);
   font-size: 1.25rem;
 }
 
 .seleccao-perfil input:checked + label {
-  border-color: var(--azul-400);
-  background: rgba(20, 108, 255, 0.12);
-  color: var(--branco);
-  box-shadow: 0 0 0 3px rgba(20, 108, 255, 0.08);
+  border-color: var(--laranja-cta);
+  background: rgba(255, 94, 20, 0.14);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(255, 94, 20, 0.12);
 }
 
 .seleccao-perfil input:focus-visible + label {
-  outline: 3px solid rgba(77, 163, 255, 0.76);
+  outline: 3px solid var(--laranja-cta);
   outline-offset: 3px;
-}
-
-.formulario-pagina {
-  max-width: 880px;
-}
-
-.formulario-seccao {
-  padding: 26px;
-  border: 1px solid var(--linha);
-  border-radius: var(--raio-grande);
-  background: rgba(11, 37, 69, 0.42);
-}
-
-.formulario-seccao + .formulario-seccao {
-  margin-top: 20px;
-}
-
-.formulario-seccao__titulo {
-  margin-bottom: 22px;
-}
-
-.formulario-seccao__titulo h2 {
-  margin-bottom: 7px;
-  font-size: 1.15rem;
-}
-
-.formulario-seccao__titulo p {
-  margin-bottom: 0;
-  color: var(--texto-suave);
-  font-size: 0.8rem;
 }

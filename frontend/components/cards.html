@@ -15,13 +15,13 @@
       <div class="lista-tags" data-campo="tecnologias" aria-label="Tecnologias"></div>
     </div>
     <footer class="cartao__rodape">
-      <span class="autor-miniatura">
+      <a class="autor-miniatura" data-campo="autor-link" href="#">
         <span class="avatar avatar--pequeno" data-campo="iniciais"></span>
         <span>
           <strong data-campo="autor"></strong>
           <small data-campo="curso"></small>
         </span>
-      </span>
+      </a>
       <a class="ligacao-seta" data-campo="ver-link" href="#" aria-label="Ver projecto">↗</a>
     </footer>
   </article>
@@ -34,7 +34,7 @@
       <span class="badge badge--estado" data-campo="tipo"></span>
     </div>
     <div class="cartao__corpo cartao__corpo--sem-padding">
-      <p class="cartao__sobretitulo" data-campo="empresa"></p>
+      <a class="cartao__sobretitulo" data-campo="empresa-link" href="#"><span data-campo="empresa"></span></a>
       <h3><a data-campo="titulo-link" href="#"><span data-campo="titulo"></span></a></h3>
       <p class="meta-linha">
         <span data-campo="localizacao"></span>
@@ -64,7 +64,7 @@
     </div>
     <div class="cartao__corpo cartao__corpo--sem-padding">
       <p class="cartao__sobretitulo">Antigo estudante do ITC</p>
-      <h3 data-campo="nome"></h3>
+      <h3><a data-campo="nome-link" href="#"><span data-campo="nome"></span></a></h3>
       <p class="mentor-area" data-campo="area"></p>
       <p data-campo="resumo"></p>
       <div class="lista-tags" data-campo="competencias" aria-label="Competências"></div>

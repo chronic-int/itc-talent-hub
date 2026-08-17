@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Gestão demonstrativa de candidatos no ITC Talent Hub.">
+  <title>Candidatos — ITC Talent Hub</title>
+  <link rel="stylesheet" href="../../assets/css/main.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/forms.css"><link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body class="pagina-aplicacao" data-raiz="../.." data-pagina="empresa-candidatos" data-privada="true" data-perfis="empresa" data-area-autenticada="candidatos">
+  <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <div class="app-shell"><div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
+    <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar candidatos</span><input type="search" maxlength="80" placeholder="Pesquisar candidato" data-pesquisa-candidatos></label></div><div class="app-cabecalho__accoes"><span class="avatar avatar--pequeno" data-utilizador-iniciais>MT</span></div></header>
+    <main class="app-conteudo" id="conteudo">
+      <header class="pagina-topo"><div><span class="sobretitulo">Recrutamento</span><h1>Candidatos</h1><p>Organiza candidaturas sem expor dados privados fora do processo de recrutamento.</p></div><a class="botao botao--secundario" href="../opportunities/create-opportunity.html">Ver oportunidades</a></header>
+      <div class="filtros"><label>Oportunidade <select data-filtro-oportunidade><option value="todas">Todas</option><option value="web">Desenvolvimento Web</option><option value="dados">Análise de Dados</option></select></label><label>Estado <select data-filtro-candidato><option value="todos">Todos</option><option value="novo">Novo</option><option value="analise">Em análise</option><option value="entrevista">Entrevista</option></select></label></div>
+      <section class="painel"><header class="painel__cabecalho"><h2>Fila de avaliação</h2><span class="badge badge--suave" data-total-candidatos>0 candidatos</span></header><div class="painel__corpo painel__corpo--sem-padding"><div class="tabela-responsiva"><table class="tabela"><thead><tr><th>Candidato</th><th>Oportunidade</th><th>Compatibilidade</th><th>Estado</th><th>Acção</th></tr></thead><tbody data-lista-candidatos></tbody></table></div></div></section>
+    </main>
+  </div>
+  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/session-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/navigation.js"></script><script src="../../assets/js/company.js"></script>
+</body>
+</html>

@@ -6,13 +6,13 @@
   <title>Administração — ITC Talent Hub</title>
   <link rel="stylesheet" href="../../assets/css/main.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/forms.css"><link rel="stylesheet" href="../../assets/css/responsive.css">
 </head>
-<body class="pagina-aplicacao" data-raiz="../.." data-pagina="administracao">
+<body class="pagina-aplicacao" data-raiz="../.." data-pagina="administracao" data-privada="true" data-perfis="administrador" data-painel="true">
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
   <div class="app-shell">
     <div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
-    <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar registos</span><input type="search" placeholder="Pesquisar registos" disabled></label></div><div class="app-cabecalho__accoes"><span class="badge badge--aviso">Modo demonstrativo</span><span class="avatar avatar--pequeno" aria-label="Administrador">AD</span></div></header>
+    <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar registos</span><input type="search" placeholder="Pesquisar registos" disabled></label></div><div class="app-cabecalho__accoes"><span class="badge badge--aviso">Modo demonstrativo</span><span class="avatar avatar--pequeno" data-utilizador-iniciais aria-label="Administrador">AD</span></div></header>
     <main class="app-conteudo" id="conteudo">
-      <header class="pagina-topo"><div><span class="sobretitulo">Visão institucional</span><h1>Administração.</h1><p>Um resumo simples da actividade da plataforma e dos itens que exigem moderação.</p></div><button class="botao botao--secundario" type="button" disabled>Exportar relatório</button></header>
+      <header class="pagina-topo"><div><span class="sobretitulo">Visão institucional</span><h1>Administração.</h1><p>Controlo do conteúdo público, contas suspeitas e rastreabilidade das acções de moderação.</p></div><a class="botao botao--secundario" href="audit-logs.html">Consultar auditoria</a></header>
       <section class="grelha-metricas" aria-label="Métricas da plataforma">
         <article class="metrica"><span class="metrica__icone" aria-hidden="true">○</span><small>Utilizadores</small><strong>146</strong></article>
         <article class="metrica"><span class="metrica__icone" aria-hidden="true">◇</span><small>Projectos</small><strong>38</strong></article>
@@ -21,15 +21,15 @@
       </section>
       <div class="grelha-dashboard">
         <section class="painel"><header class="painel__cabecalho"><h2>Fila de moderação</h2><span class="badge badge--aviso">5 pendentes</span></header><div class="painel__corpo lista-actividade">
-          <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">◇</span><span><strong>Projecto: Rede Verde ITC</strong><small>Novo projecto · há 18 minutos</small></span><button class="botao botao--secundario botao--pequeno" type="button" data-moderar>Rever</button></div>
-          <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">□</span><span><strong>Oportunidade: Assistente de TI</strong><small>Empresa nova · há 1 hora</small></span><button class="botao botao--secundario botao--pequeno" type="button" data-moderar>Rever</button></div>
-          <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">○</span><span><strong>Perfil: Celina Sitoe</strong><small>Alteração sinalizada · ontem</small></span><button class="botao botao--secundario botao--pequeno" type="button" data-moderar>Rever</button></div>
+          <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">◇</span><span><strong>Publicação: ligação externa</strong><small>Conteúdo sensível · há 18 minutos</small></span><a class="botao botao--secundario botao--pequeno" href="moderation.html">Rever</a></div>
+          <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">□</span><span><strong>Empresa Teste 4</strong><small>Oportunidades duplicadas · há 1 hora</small></span><a class="botao botao--secundario botao--pequeno" href="suspicious-accounts.html">Rever</a></div>
+          <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">○</span><span><strong>Conta Nova 17</strong><small>Actividade sinalizada · ontem</small></span><a class="botao botao--secundario botao--pequeno" href="suspicious-accounts.html">Rever</a></div>
         </div></section>
-        <aside class="painel"><header class="painel__cabecalho"><h2>Estado do sistema</h2></header><div class="painel__corpo pilha-accoes"><div class="resumo-chave"><small>Conteúdo aprovado</small><strong>96%</strong></div><div class="barra-progresso" aria-label="96 por cento aprovado"><span class="barra-progresso__valor barra-progresso__valor--96"></span></div><div class="resumo-chave"><small>Última revisão</small><strong>Hoje, 10:42</strong></div><div class="nota-demonstracao"><strong>Sem acções reais</strong><p>Os controlos administrativos apenas representam o futuro fluxo de moderação.</p></div></div></aside>
+        <aside class="painel"><header class="painel__cabecalho"><h2>Limites administrativos</h2></header><div class="painel__corpo pilha-accoes"><div class="resumo-chave"><small>Conteúdo aprovado</small><strong>96%</strong></div><div class="barra-progresso" aria-label="96 por cento aprovado"><span class="barra-progresso__valor barra-progresso__valor--96"></span></div><div class="resumo-chave"><small>Última revisão</small><strong>Hoje, 10:42</strong></div><div class="nota-demonstracao"><strong>Privacidade preservada</strong><p>O administrador não altera palavras-passe, emails, contactos privados, nem entra em contas alheias.</p></div></div></aside>
       </div>
       <section class="seccao seccao--compacta"><header class="seccao__cabecalho"><div><span class="sobretitulo">Crescimento</span><h2>Actividade dos últimos 7 dias</h2></div></header><div class="painel painel__corpo grafico-actividade" aria-label="Gráfico demonstrativo de actividade semanal"><span data-dia="S">42</span><span data-dia="T">58</span><span data-dia="Q">51</span><span data-dia="Q">73</span><span data-dia="S">67</span><span data-dia="S">84</span><span data-dia="D">62</span></div></section>
     </main>
   </div>
-  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/admin.js"></script>
+  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/session-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/rotas-internas.js"></script><script src="../../assets/js/navigation.js"></script><script src="../../assets/js/projects.js"></script><script src="../../assets/js/opportunities.js"></script><script src="../../assets/js/feed.js"></script><script src="../../assets/js/admin.js"></script><script src="../../assets/js/perfil-publico.js"></script><script src="../../assets/js/area-autenticada.js"></script>
 </body>
 </html>

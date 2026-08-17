@@ -43,9 +43,10 @@
   function configurarFormulario() {
     const formulario = document.querySelector("[data-formulario='perfil']");
 
-    if (!formulario) {
+    if (!formulario || formulario.dataset.configurado === "true") {
       return;
     }
+    formulario.dataset.configurado = "true";
 
     formulario.addEventListener("submit", (evento) => {
       evento.preventDefault();
@@ -74,11 +75,18 @@
 
       window.ITCTalentHub?.mostrarToast("Perfil actualizado nesta demonstração.");
       window.setTimeout(() => {
-        window.location.href = "profile.html";
+        if (window.ITCAreaAutenticada) window.ITCAreaAutenticada.navegar("perfil");
+        else window.location.href = "profile.html";
       }, 700);
     });
   }
 
-  document.addEventListener("componentes:prontos", preencherPerfil);
+  function iniciarVista() {
+    preencherPerfil();
+    configurarFormulario();
+  }
+
+  document.addEventListener("componentes:prontos", iniciarVista);
+  document.addEventListener("vista:pronta", iniciarVista);
   document.addEventListener("DOMContentLoaded", configurarFormulario);
 })();

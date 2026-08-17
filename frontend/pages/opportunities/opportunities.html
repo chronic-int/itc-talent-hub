@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../../assets/css/forms.css">
   <link rel="stylesheet" href="../../assets/css/responsive.css">
 </head>
-<body class="pagina-publica" data-raiz="../.." data-pagina="oportunidades">
+<body class="pagina-publica" data-raiz="../.." data-pagina="oportunidades" data-area-autenticada="oportunidades">
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
   <header class="pagina-publica__cabecalho" data-componente="navbar"></header>
   <main id="conteudo">
@@ -22,7 +22,7 @@
           <h1>O próximo passo pode estar aqui.</h1>
           <p>Estágios, projectos e primeiros empregos seleccionados para aproximar o talento do ITC das empresas.</p>
         </div>
-        <a class="botao botao--primario" href="create-opportunity.html">Publicar oportunidade <span aria-hidden="true">+</span></a>
+        <a class="botao botao--primario" href="create-opportunity.html" data-perfis-visiveis="empresa">Publicar oportunidade <span aria-hidden="true">+</span></a>
       </div>
     </header>
 
@@ -61,6 +61,7 @@
   </main>
   <div data-componente="footer"></div>
   <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/session-demo.js"></script>
   <script src="../../assets/js/main.js"></script>
   <script src="../../assets/js/opportunities.js"></script>
 </body>

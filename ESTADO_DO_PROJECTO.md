@@ -1,199 +1,139 @@
-# Estado do Projecto - ITC Talent Hub
+# Estado do Projecto — ITC Talent Hub
 
 ## Ponto de controlo
 
-- **Data:** 14 de Agosto de 2026
-- **Ramo activo:** `feature/frontend`
+- **Data:** 17 de Agosto de 2026
+- **Ramo activo:** `feature/frontend-perfis-feed`
 - **Marco estável:** `v0.1` no commit `4e15f1f`
-- **Estado:** front-end executado e verificado; aguarda aprovação final
+- **Front-end inicial:** commit `1cb294e`, integrado em `develop` por `5745f12`
+- **Estado:** Fases 2 e 3 e os três planos de modernização premium implementados e verificados; ponto de controlo autorizado para registo local no Git
 - **Publicação remota:** não autorizada e não efectuada
-- **Commit do front-end:** ainda não criado
+- **Remoto Git:** inexistente
 
-Este relatório apresenta o trabalho realizado depois da aprovação do marco Git `v0.1` e do plano prioritário do front-end. As alterações encontram-se apenas na árvore de trabalho local para permitir a revisão antes do commit e da futura integração em `develop`.
+## Resultado actual
 
-## 1. Resultado entregue
-
-Foi criada uma demonstração navegável do ITC Talent Hub com identidade própria em branco, azul e azul-escuro, profundidade visual inspirada nas referências aprovadas e conteúdo adaptado ao contexto do ITC.
-
-O fluxo disponível é:
+O front-end possui 26 páginas navegáveis, quatro perfis demonstrativos e uma sessão local estável na mesma aba. Cada perfil mantém o respectivo dashboard-base enquanto o conteúdo central muda através de áreas internas:
 
 ```text
-Início -> Registo/Login -> Dashboard -> Perfil -> Projectos
-                                      -> Oportunidades -> Candidaturas
-                                      -> Mentoria
+Login por perfil
+  Estudante -> Dashboard pessoal -> Feed -> Projectos -> Oportunidades -> Candidaturas -> Mentoria
+  Empresa   -> Dashboard da empresa -> Feed -> Oportunidades -> Candidatos
+  Mentor    -> Dashboard de mentoria -> Feed -> Projectos -> Pedidos recebidos
+  Admin     -> Visão geral -> Moderação -> Contas sinalizadas -> Auditoria
 ```
 
-O front-end funciona com HTML, CSS e JavaScript locais, sem dependências externas e sem instalação de pacotes.
+## Trabalho concluído no Redesign dos Dashboards, Alinhamento da Sidebar e Correcção de Cliques
 
-## 2. Trabalho concluído
+- **Alinhamento e Modernização da Sidebar:**
+  - Substituição de todos os glifos de texto por ícones vectoriais SVG nativos, perfeitamente centrados (18x18px) para todas as categorias de navegação (Feed, Dashboard, Perfil, Projectos, Oportunidades, Candidaturas, Mentoria, Administração, Moderação, Contas, Auditoria);
+  - Aplicação estrita da classe `.sidebar__item` a todos os links gerados por `navigation.js`;
+  - Rótulos de grupo (`.sidebar__rotulo`) em caixa alta refinada (`0.68rem`, `letter-spacing: 0.08em`, `#64748B`);
+  - Item activo destacado com barra lateral de 3px em Laranja `#FF5E14`, fundo translúcido e texto branco cristalino;
+  - Cartão de utilizador no rodapé alinhado com botão de logout iluminado.
+- **Card de Perfil de Assinatura (`.perfil-cabecalho`):**
+  - Redesign do cabeçalho de perfil em cartão fechado `#FFFFFF` com borda `#E2E8F0` e sombra leve;
+  - Avatar de 96px com anel de gradiente suave e badge de disponibilidade ("Disponível para estágio");
+  - Metadados organizados em pills discretas (Curso, Ano, Localização) e tags de competências neutras;
+  - Botão "Editar perfil" perfeitamente posicionado.
+- **Blindagem e Defesa de Cliques na Navegação SPA:**
+  - Protecção de *event listeners* contra elementos ausentes (`optional chaining`) em `projects.js`, `opportunities.js`, `mentorship.js`, `company.js`, `admin.js` e `area-autenticada.js`;
+  - Mapeamento completo dos 4 dashboards principais em `rotas-internas.js`, assegurando transições instantâneas sem recargas completas da página.
 
-### Fundação e componentes
+## Trabalho concluído no Plano de Design de Assinatura, Harmonização e Testes
 
-- quatro folhas de estilo para fundação, componentes, formulários e responsividade;
-- variáveis visuais, grelhas, contentores, tipografia de sistema e foco visível;
-- navbar pública, sidebar autenticada, rodapé e modelos reutilizáveis de cartões;
-- botões, tags, badges, métricas, mensagens breves, filtros, tabs e tabelas responsivas;
-- estados normal, hover, foco, activo, desactivado, carregamento, erro, sucesso e vazio;
-- movimento reduzido respeitado com `prefers-reduced-motion`;
-- componentes e listas carregados a partir do próprio servidor local.
+- centralização de todos os ficheiros de planeamento no directório dedicado `docs/planos/`;
+- validação da matriz de 12 Casos de Uso (UC-01 a UC-12) com 100% de aprovação estática e funcional;
+- eliminação total do "efeito zebra" (cortes abruptos de contraste e cabeçalhos brancos em páginas escuras);
+- definição estrita de **2 contextos 100% coesos**:
+  - **Contexto Público (Obsidian Tech Dark):** fundo contínuo `#060913`, cabeçalhos integrados com gradiente, cartões escuros com elevação suave, filtros integrados e botões de acção principal em Laranja `#FF5E14` com iluminação sutil (*glow*);
+  - **Contexto Autenticado (Clean Professional Workspace):** fundo anti-fadiga `#F8FAFC`, sidebar fixa em Azul-Noite `#080E1A` com indicador activo em Laranja, cartões brancos puros `#FFFFFF` e tipografia nítida `#0F172A`;
+- aplicação rigorosa da **Regra dos 10% de Laranja** (reservado a CTAs, foco e selecção activa; tags e secundários neutros);
+- actualização das directrizes em `docs/rules/DESIGN.md` com proibição explícita de faixas desconexas e poluição visual;
+- total consistência responsiva em telemóvel, tablet, portátil e ecrã largo.
 
-### Páginas implementadas
+## Trabalho concluído na Fase 3
 
-Foram criadas 16 páginas:
+- dashboard-base persistente para estudante, empresa, mentor e administrador;
+- navegação de projectos, oportunidades, mentoria, feed, detalhes e formulários dentro do mesmo painel;
+- histórico interno com `pushState`, `popstate`, foco no título e última área autorizada;
+- página inicial, navbar, rodapé e chamadas principais conscientes da sessão activa;
+- logout com limpeza das chaves da aplicação, `location.replace()` e nova validação em `pageshow`;
+- bloqueio do painel restaurado pelo botão “Voltar” depois do logout;
+- revelação automática de cartões inseridos dinamicamente;
+- comentários com nome, iniciais, função e perfil público do autor autenticado;
+- perfil público somente de leitura para estudantes, empresas, mentores e instituição;
+- apreciações demonstrativas de perfis, sem seguidores ou mensagens privadas;
+- acções de criação ocultadas quando não pertencem ao perfil autenticado.
 
-```text
-frontend/pages/
-  index.html
-  login.html
-  register.html
-  dashboard.html
-  profile/
-    profile.html
-    edit-profile.html
-  projects/
-    projects.html
-    project-details.html
-    create-project.html
-  opportunities/
-    opportunities.html
-    opportunity-details.html
-    create-opportunity.html
-    applications.html
-  mentorship/
-    mentors.html
-    mentor-profile.html
-  admin/
-    admin-dashboard.html
-```
+## Trabalho concluído na Fase 2
 
-### Dados fictícios
+- quatro contas demonstrativas com credenciais distintas e rotas iniciais próprias;
+- login exacto, mensagem genérica para credenciais inválidas e sessão em `sessionStorage`;
+- sidebar gerada por perfil, sem funções administrativas para estudante, empresa ou mentor;
+- redireccionamento de acesso indevido sem terminar a sessão;
+- feed profissional do ITC com filtros, apreciações, guardados, comentários, partilha de ligação e publicação local;
+- área principal e painéis mais claros, mantendo a sidebar em azul-noite;
+- dashboard, perfil e candidatos próprios da empresa;
+- dashboard e pedidos recebidos próprios do mentor;
+- administração isolada, com moderação de conteúdo e controlo de acesso de contas suspeitas;
+- ocultação, remoção e restauração de conteúdo mediante justificação;
+- suspensão, banimento e reactivação demonstrativos;
+- página de logs e auditoria somente para leitura;
+- separação entre candidaturas do estudante e candidatos da empresa;
+- tabelas, feed e navegação adaptados a telemóvel, tablet, portátil e ecrã largo.
 
-O ficheiro `frontend/assets/js/dados-demo.js` mantém os dados separados da apresentação:
+## Limites administrativos preservados
 
-- 6 estudantes;
-- 3 empresas;
-- 8 projectos;
-- 6 oportunidades;
-- 4 mentores;
-- 4 candidaturas.
+O administrador não dispõe de funções para:
 
-### Interacções
+- consultar ou alterar palavras-passe;
+- alterar email, telefone ou contactos privados;
+- entrar como outro utilizador;
+- editar conteúdo como se fosse o autor;
+- apagar definitivamente uma conta;
+- editar ou apagar logs de auditoria.
 
-- validação visual de login, registo, perfil, projectos e oportunidades;
-- mostrar e ocultar palavra-passe;
-- submissões simuladas com estado de carregamento e confirmação;
-- pesquisa e filtros de projectos, oportunidades e mentores;
-- candidatura simulada com prevenção de repetição durante a sessão;
-- acompanhamento de candidaturas do estudante;
-- vista demonstrativa de candidatos da empresa;
-- pedido simples de mentoria, sem chat;
-- acções administrativas claramente marcadas como demonstração;
-- menus públicos e privados adaptados ao telemóvel.
-
-### Documentação de integração
-
-- `docs/frontend-page-map.md`: inventário de páginas, fluxos, perfis, componentes, estados e rotas futuras;
-- `docs/frontend-handoff.md`: contrato dos dados fictícios, acções, permissões, protecções e ordem de integração;
-- `README.md`: estado e instruções actualizados para executar o front-end localmente.
-
-## 3. Verificações executadas
-
-### QA no navegador
-
-As 16 páginas foram abertas através de um servidor HTTP local e verificadas em quatro dimensões:
-
-| Contexto | Dimensão | Resultado |
-|---|---:|---|
-| Telemóvel | 390 × 844 | Aprovado |
-| Tablet | 768 × 1024 | Aprovado |
-| Portátil | 1024 × 768 | Aprovado |
-| Ecrã largo | 1440 × 900 | Aprovado |
-
-Resultados:
-
-- 16 páginas carregadas sem falha dos componentes;
-- nenhuma rolagem horizontal inesperada;
-- nenhuma mensagem de erro ou aviso na consola;
-- títulos e conteúdo principal presentes;
-- menus público e autenticado funcionais em mobile;
-- formulários de login e projecto testados com erro e sucesso;
-- pesquisa vazia e reposição dos projectos verificadas;
-- prevenção visual de candidatura repetida verificada após recarregar;
-- tabs de candidaturas e vista da empresa verificadas;
-- pedido de mentoria e mensagens de confirmação verificados;
-- foco visível por teclado confirmado.
-
-Durante o QA foram detectados e corrigidos:
-
-1. transbordo horizontal causado pelos controlos invisíveis do tipo de utilizador no registo;
-2. tabelas demasiado largas na página móvel de candidaturas, convertidas em blocos responsivos com rótulos.
-
-O servidor local utilizado no teste foi encerrado depois da verificação.
-
-### Verificações estáticas
+## Verificações executadas
 
 | Verificação | Resultado |
 |---|---|
-| Sintaxe dos 8 ficheiros JavaScript | Válida |
-| Ligações e recursos HTML locais | Válidos |
-| Ligações Markdown locais | Válidas |
+| Sintaxe dos ficheiros JavaScript | Aprovada |
+| Ligações e recursos locais das 26 páginas | Aprovados |
 | Identificadores HTML duplicados | Nenhum |
-| Labels sem campo correspondente | Nenhum |
-| Blocos CSS | Equilibrados |
-| Estilos ou scripts inline | Nenhum |
-| `eval`, `new Function` ou `document.write` | Nenhum |
-| Possíveis segredos ou credenciais | Nenhum |
-| Espaços finais e erros do diff | Nenhum |
+| Login inválido e quatro logins por perfil | Aprovados |
+| Menus e rotas iniciais por perfil | Aprovados |
+| Acesso directo não autorizado com sessão preservada | Aprovado |
+| Filtros e interacções do feed | Aprovados |
+| Filtro de candidatos e pedidos de mentoria | Aprovados |
+| Remoção e restauração de conteúdo | Aprovadas |
+| Banimento, recusa de login e reactivação | Aprovados |
+| Registo das acções na auditoria | Aprovado |
+| Consola nas rotas ensaiadas | Sem erros |
+| `390 × 844`, `768 × 1024`, `1024 × 768`, `1440 × 900` | Sem rolagem horizontal inesperada |
+| Painel persistente por perfil | Aprovado para estudante, empresa, mentor e administrador |
+| Projectos e oportunidades dinâmicos | 8 e 6 cartões apresentados, respectivamente |
+| Página inicial com sessão | Apenas “Minha área”; chamadas e rodapé adaptados |
+| Comentário com identidade da sessão | Aprovado |
+| Perfil público e apreciação | Aprovados |
+| Logout seguido de “Voltar” | Login mantido e painel não exposto |
 
-`innerHTML` é utilizado somente para carregar os fragmentos internos versionados de navegação, rodapé e modelos de cartões. Os dados fictícios são inseridos com `textContent` ou criação explícita de elementos.
+Durante o QA, o controlo de logout foi tornado independente do carregamento assíncrono da sidebar e as tabelas administrativas receberam rótulos móveis explícitos.
 
-## 4. Limites desta fase
+## Segurança e limites desta demonstração
 
-O front-end não representa segurança real. Ainda não existem:
+Os dados são inteiramente fictícios. A sessão, as permissões, a moderação e os logs no navegador são demonstrações e podem ser alterados por quem controla o cliente. A versão real deverá repetir no servidor Flask todas as validações e autorizações, utilizar CSRF, consultas parametrizadas, limites de pedidos, tratamento seguro de saída e auditoria protegida contra alteração.
 
-- autenticação ou sessão no servidor;
-- base de dados MySQL;
-- rotas Flask ou API;
-- permissões efectivas por perfil ou propriedade;
-- protecção CSRF no servidor;
-- consultas parametrizadas;
-- limites de pedidos;
-- upload real de ficheiros;
-- persistência de candidaturas ou pedidos de mentoria.
+Não existem ainda autenticação no servidor, MySQL, API, upload real ou persistência duradoura.
 
-As protecções contra SQL Injection, DoS, CSRF, XSS e Code Injection estão especificadas nas regras e na documentação de integração. A aplicação real só será considerada protegida quando esses controlos forem aplicados e testados no back-end.
+## Estado Git
 
-## 5. Estado Git
-
-- `main`, `develop` e `feature/frontend` continuam a apontar para o marco aprovado `4e15f1f` enquanto as alterações não forem confirmadas;
-- o front-end está no ramo correcto, `feature/frontend`;
-- não foi criado commit do front-end;
-- não foi feito merge em `develop`;
+- `main` permanece em `4e15f1f` com a etiqueta `v0.1`;
+- `feature/frontend` contém o commit `1cb294e`;
+- `develop` contém a integração `5745f12`;
+- `feature/frontend-perfis-feed` parte de `develop` e reúne as Fases 2 e 3 e o redesign premium para registo no presente ponto de controlo;
 - não existe remoto configurado;
-- não foi efectuado `push` nem qualquer publicação externa.
+- não foi efectuado `push` nem publicação externa.
 
-## 6. Decisões pendentes
+## Próximo ponto de controlo
 
-Para completar a identidade institucional:
-
-1. confirmar o logótipo oficial e as respectivas permissões;
-2. seleccionar fotografias ou imagens finais;
-3. confirmar a fonte e o conjunto de ícones locais;
-4. substituir conteúdo institucional provisório.
-
-Antes da publicação remota:
-
-1. escolher o serviço e a conta ou organização proprietária;
-2. confirmar o nome e a visibilidade do repositório;
-3. escolher uma licença;
-4. configurar o remoto;
-5. rever o histórico antes do primeiro `push`.
-
-## 7. Próximo passo sujeito a aprovação
-
-Rever este front-end e decidir se o ponto de controlo está aprovado. Só depois de autorização explícita deverão ser executados:
-
-1. criação do commit da funcionalidade no ramo `feature/frontend`;
-2. integração em `develop` conforme `CONTRIBUTING.md`;
-3. preparação do plano de autenticação e back-end;
-4. configuração e publicação remota, apenas se for autorizada separadamente.
+Preparar a integração deste ramo depois da revisão do commit local. A configuração de remoto, a escolha de licença, a integração noutro ramo e a publicação continuam a exigir aprovação separada.

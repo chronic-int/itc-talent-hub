@@ -2,7 +2,7 @@
 
 ## Estado
 
-**Aprovado em 14 de Agosto de 2026; execução a aguardar regularização Git.** O plano, a matriz de quatro perfis, o feed social simplificado e o modelo administrativo de moderação, banimento e auditoria foram aprovados. Nenhuma alteração de código desta fase deverá começar antes da autorização explícita para o commit, integração e criação do ramo previstos no ponto de controlo Git.
+**Aprovado e executado em 14 de Agosto de 2026.** A regularização Git foi autorizada e concluída: o front-end inicial foi registado em `feature/frontend`, integrado em `develop` e a Fase 2 foi desenvolvida em `feature/frontend-perfis-feed`. A implementação desta fase permanece sem commit para revisão do ponto de controlo.
 
 ## 1. Objectivo
 
@@ -754,14 +754,14 @@ Nenhum commit, merge, remoto ou publicação deverá ser executado automaticamen
 - Fotografias reais continuam dependentes de autorização e recursos fornecidos.
 - O conteúdo deverá ser suficiente para dar vida ao feed sem introduzir excesso de dados ou componentes genéricos.
 
-## 18. Aprovação necessária
+## 18. Aprovação e estado da execução
 
-A execução começará apenas depois de uma resposta explícita que aprove:
+Foram aprovados:
 
 1. este plano de melhoria;
 2. a matriz de quatro perfis;
 3. o feed social no âmbito simplificado aqui descrito;
 4. o modelo administrativo de moderação, banimento e auditoria;
-5. a regularização Git da primeira fase antes do novo ramo.
+5. as três operações Git de regularização da primeira fase.
 
-Até essa aprovação, não serão alterados HTML, CSS ou JavaScript para esta fase.
+A implementação e o QA foram concluídos no ramo `feature/frontend-perfis-feed`. Qualquer commit, integração adicional, remoto ou publicação exige nova autorização explícita.

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Perfil público de um membro da comunidade ITC Talent Hub.">
+  <title>Perfil público — ITC Talent Hub</title>
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/forms.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body data-raiz="../.." data-pagina="perfil-publico" data-area-autenticada="perfil-publico">
+  <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
+  <div data-componente="navbar"></div>
+
+  <main id="conteudo" class="conteudo-principal perfil-publico-pagina">
+    <section class="seccao seccao--primeira">
+      <div class="contentor">
+        <nav class="breadcrumbs" aria-label="Navegação estrutural">
+          <a href="../feed.html">Comunidade</a><span aria-hidden="true">/</span><span>Perfil público</span>
+        </nav>
+
+        <div data-estado-perfil>
+          <header class="perfil-publico__cabecalho painel" data-revelar>
+            <span class="avatar avatar--perfil" data-perfil-publico="iniciais" aria-hidden="true"></span>
+            <div class="perfil-publico__identidade">
+              <span class="badge badge--estado" data-perfil-publico="tipo"></span>
+              <h1 data-perfil-publico="nome">Perfil da comunidade</h1>
+              <p data-perfil-publico="titulo"></p>
+              <small data-perfil-publico="localizacao"></small>
+            </div>
+            <div class="perfil-publico__apreciacao">
+              <strong><span data-perfil-publico="apreciacoes">0</span> apreciações</strong>
+              <button class="botao botao--primario" type="button" data-apreciar-perfil aria-pressed="false">Apreciar perfil</button>
+              <small data-ajuda-apreciacao>Reconhece o trabalho desta pessoa.</small>
+            </div>
+          </header>
+
+          <div class="perfil-publico__grelha">
+            <section class="painel" data-revelar>
+              <header class="painel__cabecalho"><h2>Sobre</h2></header>
+              <div class="painel__corpo"><p class="perfil-publico__bio" data-perfil-publico="bio"></p></div>
+            </section>
+            <section class="painel" data-revelar>
+              <header class="painel__cabecalho"><h2>Competências e interesses</h2></header>
+              <div class="painel__corpo"><div class="lista-tags" data-perfil-publico="competencias"></div></div>
+            </section>
+          </div>
+
+          <section class="perfil-publico__actividade" aria-labelledby="titulo-actividade">
+            <header class="seccao__cabecalho seccao__cabecalho--linha">
+              <div><span class="sobretitulo">Contribuições públicas</span><h2 id="titulo-actividade">Trabalho na comunidade</h2></div>
+            </header>
+            <div class="grelha-cartoes grelha-cartoes--tres" data-actividade-publica></div>
+          </section>
+        </div>
+
+        <div class="estado-vazio" data-perfil-indisponivel hidden>
+          <h1>Perfil não disponível</h1>
+          <p>O perfil pedido não existe ou deixou de estar publicamente acessível.</p>
+          <a class="botao botao--primario" href="../feed.html">Voltar à comunidade</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-componente="footer"></div>
+  <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/session-demo.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/perfil-publico.js"></script>
+</body>
+</html>

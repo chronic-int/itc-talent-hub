@@ -1,74 +1,72 @@
-# Regras de Design e Experiência
+# Regras de Design e Experiência — ITC Talent Hub
 
 ## Direcção principal
 
-O ITC Talent Hub deve ser moderno, profissional, tecnológico, intuitivo e visualmente próprio. A interface deve impressionar pela hierarquia, profundidade, interacção e acabamento, não pela quantidade de efeitos.
+O ITC Talent Hub deve ser moderno, profissional, tecnológico, intuitivo e visualmente próprio. A interface deve impressionar pela hierarquia, profundidade, interacção e acabamento de classe mundial, não pela quantidade de efeitos.
 
 Regra principal:
 
-> Escuro, limpo, profissional, orientado por azul e centrado no conteúdo.
+> Design de Assinatura Única: Coeso, limpo, tecnológico, com Preto refinado, Azul-escuro estrutural, Laranja vibrante como acento de destaque e Branco anti-fadiga nos dashboards.
 
 Quando houver dúvida entre acrescentar um efeito e simplificar, simplificar.
 
-## Referências
+---
 
-- [Guia UI/UX](../references/ITC_Talent_Hub_Guia_Design_UI_UX.md)
-- [Imagem de referência](../references/ui-ux-visual-reference.png)
+## Identidade Própria e Coesão por Contexto
 
-![Referência visual de linguagem e profundidade](../references/ui-ux-visual-reference.png)
+A plataforma divide-se em **dois contextos intencionais e 100% coesos**:
 
-A imagem orienta a linguagem visual. Não copiar a marca, os textos, os gráficos, o roxo ou a composição exacta.
+1. **Contexto Público (Landing Page, Projectos, Oportunidades, Mentoria, Detalhes, Login e Registo):**
+   * Tema escuro contínuo de prestígio (*Obsidian Tech Dark* — `#060913` a `#0C1222`).
+   * A navbar, o cabeçalho, a barra de pesquisa/filtros, os cartões e o rodapé pertencem ao mesmo fluxo escuro, fluido e tecnológico.
+   * **PROIBIDO o efeito "zebra" (faixas brancas intercaladas com blocos escuros na mesma página).**
 
-## Identidade própria
+2. **Contexto Autenticado (Dashboards de Estudante, Empresa, Mentor e Administrador):**
+   * Espaço de trabalho ergonómico e anti-fadiga (*Clean Professional Workspace* — Fundo `#F8FAFC`).
+   * Sidebar estrutural fixa em Azul-Noite (`#080E1A`) com indicador activo em Laranja (`#FF5E14`).
+   * Cartões de métricas, tabelas e feed em branco puro (`#FFFFFF`) com elevação suave e bordas sutis (`#E2E8F0`).
 
-O produto deve parecer uma plataforma do ITC para estudantes, empresas e mentores. A diferenciação deve surgir de:
+Evitar totalmente o aspecto de template SaaS genérico, blocos desconectados, portal escolar antigo ou cópia do LinkedIn.
 
-- perfis e projectos académicos reais;
-- oportunidades e candidaturas;
-- mentoria e antigos estudantes;
-- linguagem jovem, directa e profissional;
-- identidade azul consistente;
-- componentes criados para os fluxos do MVP.
+---
 
-Evitar o aspecto de template SaaS genérico, portal escolar antigo, dashboard administrativo pesado ou cópia do LinkedIn.
+## Paleta de Cores e Proporção 60-30-10
 
-## Paleta
-
-| Token | Valor | Utilização principal |
-|---|---|---|
-| Azul-escuro principal | `#061A2F` | fundo, navegação, sidebar e rodapé |
-| Azul-escuro secundário | `#0B2545` | cartões, painéis e superfícies elevadas |
-| Azul principal | `#146CFF` | acção principal, ligação, selecção e indicador |
-| Azul claro | `#4DA3FF` | hover, foco, ícone e brilho |
-| Azul muito claro | `#DCEEFF` | badge, informação e superfície clara |
-| Branco principal | `#FFFFFF` | título, texto em fundo escuro e superfície clara |
-| Branco suave | `#F5F9FF` | fundo claro, input e contraste suave |
-
-Proporção orientadora:
+| Família | Token / Cor | Proporção | Utilização Principal |
+|---|---|---|---|
+| **Pretos & Obsidian** | `#060913`, `#0C1222` | 60% (Público) | Fundo contínuo de páginas públicas, hero, cartões escuros e rodapé |
+| **Branco & Off-White** | `#FFFFFF`, `#F8FAFC` | 60% (Dashboards) | Fundo de trabalho dos dashboards, cartões brancos e painéis de dados |
+| **Azul-Escuro (Navy)** | `#080E1A`, `#0E1B2E` | 30% (Estrutura) | Sidebar lateral fixa, arcos de profundidade e contraste estrutural |
+| **Laranja Vibrante** | `#FF5E14`, `#FF7533` | 10% (Acento) | **Exclusivo:** CTAs principais, item activo da sidebar, glow de foco e badges de alta prioridade |
+| **Neutros de Suporte** | `#F1F5F9`, `#475569` | Neutros | Fundo e texto de tags de tecnologias e botões secundários |
 
 ```text
-60% azul-escuro
-25% branco
-15% azul
+REGRA DOS 10% DE LARANJA:
+O Laranja é a cor mais quente e potente do sistema.
+DEVE ser reservado estritamente para acções de conversão (Criar conta, Publicar, Candidatar, Salvar)
+e indicadores de foco/activo. NUNCA espalhar laranja por todas as tags e ícones secundários.
 ```
 
-O azul destaca decisões e estados. Não deve competir consigo próprio em todos os elementos.
+---
 
-## Gradientes, sombras e brilho
+## Gradientes, Sombras e Brilho
 
-- Utilizar gradientes apenas como apoio à hierarquia.
-- Reservar o arco luminoso e o glow principal para o hero ou um momento focal.
-- Manter sombras discretas e coerentes com a elevação.
-- Não aplicar brilho a todos os cartões, ícones ou botões.
-- Substituir qualquer influência roxa da referência por azul ou azul-claro.
+- Utilizar gradientes apenas como apoio à hierarquia e profundidade.
+- Reservar o arco luminoso e o glow principal para o hero e para o botão CTA primário.
+- Manter sombras discretas e coerentes com a elevação:
+  - Modo escuro: bordas sutis `rgba(255, 255, 255, 0.08)` e fundos translúcidos com `backdrop-filter`.
+  - Modo claro: sombras suaves `0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(15,23,42,0.04)`.
+- Não aplicar brilho nem neon excessivo a todos os componentes.
+
+---
 
 ## Tipografia
 
-- Família principal prevista: Inter, com alternativas sans-serif do sistema.
+- Família principal: Inter, com alternativas sans-serif do sistema.
 - Títulos fortes, curtos e com entrelinha controlada.
 - Corpo entre 14 e 16 px, conforme contexto e dispositivo.
-- Não usar peso reduzido em texto pequeno sobre fundo escuro.
-- Limitar largura de parágrafos para leitura confortável.
+- No modo público escuro: Títulos em branco puro (`#FFFFFF`), texto secundário em `#94A3B8`.
+- No modo dashboard claro: Títulos em preto-ardósia (`#0F172A`), texto secundário em `#334155`, metadados em `#64748B`.
 
 Escala orientadora:
 
@@ -80,15 +78,9 @@ Título de cartão: 18-20 px
 Corpo: 14-16 px
 ```
 
-Em ecrãs pequenos, adaptar a escala sem comprometer hierarquia ou legibilidade.
+---
 
-## Espaçamento e forma
-
-Escala de espaçamento:
-
-```text
-4, 8, 12, 16, 24, 32, 48, 64 e 96 px
-```
+## Espaçamento e Formas
 
 Raios orientadores:
 
@@ -100,134 +92,35 @@ Navbar: 16-20 px
 Avatares: circulares
 ```
 
-Manter espaço negativo suficiente. Não comprimir conteúdo para mostrar tudo no primeiro ecrã.
+---
 
-## Composição da landing page
+## Navegação e Cabeçalhos
 
-Ordem prevista:
+- **Navbar Pública:** Vidro escuro translúcido com blur. O item activo não é um botão tosco solto, mas sim um link refinado com texto branco e traço/fundo sutil.
+- **Cabeçalhos Internos Públicos (`cabecalho-interno`):** Devem integrar-se suavemente no fundo escuro público, com subtítulo em traço laranja e tipografia clara.
+- **Sidebar dos Dashboards:** Fundo Azul-Noite (`#080E1A`), item activo com indicador vertical em Laranja (`#FF5E14`).
 
-```text
-Navbar
-Hero
-Pré-visualização da plataforma
-Destaques
-Projectos
-Oportunidades
-Mentoria
-Acção final
-Rodapé
-```
+---
 
-O hero deve combinar:
+## Elementos Proibidos (Directrizes Estritas)
 
-- badge curto ligado ao ITC;
-- título de grande impacto;
-- descrição directa;
-- uma acção principal e uma secundária;
-- arco azul luminoso;
-- grelha ou linhas técnicas muito discretas;
-- pré-visualização convincente do produto.
+- **Efeito "zebra" (alternância de faixas brancas e pretas numa mesma página);**
+- **Cabeçalhos brancos em páginas públicas de tema escuro;**
+- **Barras de pesquisa brancas soltas sobre fundos escuros;**
+- **Excesso de Laranja:** tags, ícones decorativos ou fundos de tabelas a laranja;
+- Roxo, verde ou gradientes arco-íris como estrutura visual;
+- Neon excessivo ou sombras exageradas;
+- Glassmorphism aplicado indiscriminadamente em toda a interface;
+- Imagens stock genéricas de escritórios;
+- Botões activos na navbar que pareçam caixas desconexas;
+- Textos ou layouts que imitem directamente o LinkedIn ou templates genéricos de SaaS.
 
-## Navegação
+---
 
-- Navbar compacta e sofisticada, com transparência controlada.
-- Item actual claramente identificado.
-- Uma acção principal por contexto.
-- Rótulos simples e previsíveis.
-- No dashboard, sidebar estável em desktop e menu apropriado em mobile.
-- O utilizador deve perceber onde está, o que pode fazer e qual é o próximo passo.
+## Lista de Revisão Visual
 
-## Componentes
-
-Criar componentes reutilizáveis para navegação, botões, formulários, alertas, badges, cartões, estados vazios, carregamento, pesquisa, filtros, avatar, dropdown e tabs.
-
-Os cartões devem ser específicos:
-
-- **Projecto:** imagem, título, resumo, tecnologias, autor e acção.
-- **Oportunidade:** empresa, título, tipo, localização, requisitos, prazo e acção.
-- **Mentor:** fotografia, nome, área, experiência, competências, disponibilidade e acção.
-
-Não usar o mesmo cartão genérico para conteúdos com prioridades diferentes.
-
-## Estados e reacção ao internauta
-
-Todo componente interactivo deve possuir, quando aplicável:
-
-| Estado | Resposta esperada |
-|---|---|
-| Normal | função e hierarquia claras |
-| Hover | elevação, cor ou contorno subtil |
-| Foco | indicador visível, não dependente apenas de cor |
-| Activo | selecção persistente e reconhecível |
-| Desactivado | indisponibilidade clara, sem parecer erro |
-| Carregamento | feedback imediato sem bloquear toda a página |
-| Erro | mensagem específica e orientação de correcção |
-| Sucesso | confirmação curta e próxima acção clara |
-
-As transições devem durar, em geral, entre 160 e 240 ms. Respeitar a preferência por movimento reduzido e evitar alterações de layout inesperadas.
-
-## Formulários
-
-- Rótulo persistente para cada campo.
-- Instruções apenas quando necessárias.
-- Validação próxima do campo e resumo quando existirem vários erros.
-- Foco azul visível.
-- Mensagens que expliquem como corrigir.
-- Nunca usar apenas placeholder como rótulo.
-- Não apagar os valores válidos depois de um erro.
-
-## Estados vazios e mensagens
-
-Uma página vazia deve explicar:
-
-1. o que ainda não existe;
-2. por que é útil criá-lo;
-3. qual é a próxima acção.
-
-O tom deve ser directo, simples, jovem e profissional. Evitar linguagem burocrática ou entusiasmo artificial.
-
-## Responsividade
-
-- Desktop: grelhas completas, navegação persistente e melhor aproveitamento horizontal.
-- Tablet: duas colunas quando o conteúdo permitir e sidebar recolhível.
-- Mobile: uma coluna, menu compacto e acções acessíveis ao polegar.
-- Não reduzir componentes até ficarem ilegíveis.
-- Evitar rolagem horizontal, excepto em conteúdos que a exijam e tenham alternativa clara.
-- Testar o conteúdo real, não apenas cartões vazios.
-
-## Acessibilidade
-
-- HTML semântico e ordem lógica de títulos.
-- Navegação integral por teclado.
-- Foco sempre visível.
-- Contraste suficiente entre texto, fundo e estados.
-- Alvos de toque confortáveis.
-- Texto alternativo em imagens informativas.
-- Ícones acompanhados por nome acessível quando representam acções.
-- Erros associados aos campos correspondentes.
-- Informação não transmitida apenas por cor.
-- Animações compatíveis com movimento reduzido.
-
-## Elementos proibidos
-
-- roxo, verde ou gradientes arco-íris como estrutura visual;
-- neon excessivo;
-- glassmorphism em toda a interface;
-- grandes sombras em todos os componentes;
-- imagens stock genéricas de escritórios;
-- estilos de ícones misturados;
-- animações decorativas longas;
-- demasiados tons de azul no mesmo componente;
-- feed ou perfil copiado do LinkedIn;
-- textos e gráficos copiados da referência.
-
-## Lista de revisão visual
-
-- A página parece pertencer ao ITC Talent Hub?
-- Existe apenas uma acção principal?
-- A informação mais importante é imediatamente reconhecível?
-- Estados interactivos e feedback estão completos?
-- O ecrã funciona com teclado e em mobile?
-- O azul está a destacar, em vez de dominar tudo?
-- Os efeitos apoiam o conteúdo?
-- O resultado evita aparência genérica?
+1. O ecrã pertence a um contexto coeso (totalmente escuro na área pública ou perfeitamente limpo e ergonómico no dashboard)?
+2. Foi evitado qualquer efeito "zebra" ou corte abrupto de contraste?
+3. O Laranja está a agir como o ponto focal (10%), sem poluir a interface?
+4. A tipografia possui contraste nítido e hierarquia clara?
+5. Todos os estados interactivos (hover, foco, activo, disabled) estão calibrados?
