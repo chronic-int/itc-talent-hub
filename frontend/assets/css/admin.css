@@ -330,8 +330,8 @@
 .app-conteudo--admin .filtros button[aria-pressed="true"],
 .filtros button[data-filtro-moderacao].activo,
 .filtros button[data-filtro-moderacao][aria-pressed="true"] {
-  border-color: var(--azul-noite);
-  background: var(--azul-noite);
+  border-color: var(--azul-noite-profundo);
+  background: var(--azul-noite-profundo);
   color: #FFFFFF;
   font-weight: 650;
   box-shadow: 0 2px 8px rgba(8, 14, 26, 0.18);

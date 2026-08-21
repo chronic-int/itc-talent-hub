@@ -49,6 +49,17 @@
     document.body.append(contentor);
   }
 
+  async function carregarNavegacaoMovel() {
+    if (corpo.classList.contains("pagina-autenticacao") || seleccionar("[data-navegacao-movel]")) {
+      return;
+    }
+
+    const contentor = document.createElement("div");
+    contentor.dataset.componenteMovel = "true";
+    contentor.innerHTML = await obterFragmento("components/mobile-navigation.html");
+    document.body.append(contentor);
+  }
+
   function clonarModelo(id) {
     const modelo = seleccionar(`#${id}`);
 
@@ -241,6 +252,87 @@
     fundo?.addEventListener("click", () => alternar(false));
   }
 
+  function configurarFolhasMoveis() {
+    if (corpo.dataset.folhasMoveisConfiguradas === "true") {
+      return;
+    }
+
+    corpo.dataset.folhasMoveisConfiguradas = "true";
+    let accionadorActual = null;
+
+    function obterFolha(nome) {
+      return seleccionar(`[data-folha-movel='${nome}']`);
+    }
+
+    function fecharFolha(folha) {
+      if (!folha || folha.hidden) return;
+      folha.classList.remove("folha-movel--aberta");
+      corpo.classList.remove("folha-movel-aberta");
+      seleccionarTodos("[data-abrir-folha]").forEach((botao) => botao.setAttribute("aria-expanded", "false"));
+      window.setTimeout(() => {
+        folha.hidden = true;
+        accionadorActual?.focus();
+        accionadorActual = null;
+      }, 210);
+    }
+
+    function abrirFolha(nome, accionador) {
+      const folha = obterFolha(nome);
+      if (!folha) return;
+      accionadorActual = accionador;
+      folha.hidden = false;
+      corpo.classList.add("folha-movel-aberta");
+      accionador?.setAttribute("aria-expanded", "true");
+      window.requestAnimationFrame(() => {
+        folha.classList.add("folha-movel--aberta");
+        seleccionar(".folha-movel__fechar", folha)?.focus();
+      });
+    }
+
+    document.addEventListener("click", (evento) => {
+      const abrir = evento.target.closest("[data-abrir-folha]");
+      if (abrir) {
+        evento.preventDefault();
+        abrirFolha(abrir.dataset.abrirFolha, abrir);
+        return;
+      }
+
+      const fechar = evento.target.closest("[data-fechar-folha]");
+      if (fechar) {
+        fecharFolha(fechar.closest("[data-folha-movel]"));
+        return;
+      }
+
+      const ligacao = evento.target.closest("[data-folha-movel] a");
+      if (ligacao) fecharFolha(ligacao.closest("[data-folha-movel]"));
+    });
+
+    document.addEventListener("keydown", (evento) => {
+      const folha = seleccionar(".folha-movel--aberta");
+      if (!folha) return;
+
+      if (evento.key === "Escape") {
+        evento.preventDefault();
+        fecharFolha(folha);
+        return;
+      }
+
+      if (evento.key !== "Tab") return;
+      const focaveis = seleccionarTodos("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])", folha)
+        .filter((elemento) => elemento.tabIndex >= 0 && !elemento.hidden && elemento.getClientRects().length > 0);
+      if (!focaveis.length) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      if (evento.shiftKey && document.activeElement === primeiro) {
+        evento.preventDefault();
+        ultimo.focus();
+      } else if (!evento.shiftKey && document.activeElement === ultimo) {
+        evento.preventDefault();
+        primeiro.focus();
+      }
+    });
+  }
+
   function revelarElementos(contexto = document) {
     const elementos = [];
     if (contexto instanceof Element && contexto.matches("[data-revelar]")) elementos.push(contexto);
@@ -295,6 +387,7 @@
     const sessao = moduloSessao.obterSessao();
     const accoesPublicas = seleccionar("[data-accoes-publicas]");
     const accaoSessao = seleccionar("[data-accao-sessao]");
+    const utilizadorFolha = seleccionar("[data-utilizador-folha]");
 
     if (accoesPublicas) {
       accoesPublicas.hidden = Boolean(sessao);
@@ -302,6 +395,10 @@
 
     if (accaoSessao) {
       accaoSessao.hidden = !sessao;
+    }
+
+    if (utilizadorFolha) {
+      utilizadorFolha.hidden = !sessao;
     }
 
     if (sessao) {
@@ -390,10 +487,11 @@
     corpo.classList.add("interface-carregando");
 
     try {
-      await Promise.all([carregarComponentes(), carregarModelosCartoes()]);
+      await Promise.all([carregarComponentes(), carregarModelosCartoes(), carregarNavegacaoMovel()]);
       activarNavegacao();
       configurarMenuPublico();
       configurarSidebar();
+      configurarFolhasMoveis();
       preencherAno();
       configurarSessaoInterface();
       preencherDestaquesLanding();
