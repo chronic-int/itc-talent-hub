@@ -184,6 +184,11 @@
    PÁGINAS DE AUTENTICAÇÃO (LOGIN & REGISTO — ESCURO TECH IMERSIVO)
    ========================================================================== */
 
+.pagina-autenticacao {
+  min-height: 100vh;
+  background: var(--publico-bg);
+}
+
 .auth-pagina {
   display: grid;
   min-height: 100vh;

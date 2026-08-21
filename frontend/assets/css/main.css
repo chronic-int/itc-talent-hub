@@ -249,6 +249,21 @@ textarea {
   font-weight: 800;
 }
 
+.marca--compacta {
+  gap: 8px;
+}
+
+.marca--compacta .marca__simbolo {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.marca--compacta .marca__texto {
+  font-size: 0.95rem;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -320,13 +335,14 @@ textarea {
   border-radius: 2px;
 }
 
-/* CABEÇALHOS INTERNOS PÚBLICOS (SEM EFEITO ZEBRA!) */
+/* CABEÇALHOS INTERNOS PÚBLICOS (PORTAL EXTERNO) */
 
 .cabecalho-interno {
   position: relative;
   padding: 60px 0 44px;
   border-bottom: 1px solid var(--publico-card-borda);
   background: linear-gradient(180deg, #0C1222 0%, #060913 100%);
+  color: var(--publico-texto-corpo);
 }
 
 .cabecalho-interno::before {
@@ -348,22 +364,29 @@ textarea {
   gap: 32px;
 }
 
-.caminho-navegacao {
+.caminho-navegacao,
+.cabecalho-interno .breadcrumbs {
   display: flex;
   margin-bottom: 14px;
   align-items: center;
   gap: 8px;
-  color: var(--publico-texto-suave);
+  color: var(--publico-texto-suave) !important;
   font-size: 0.8rem;
 }
 
-.caminho-navegacao a {
-  color: var(--publico-texto-corpo);
+.caminho-navegacao a,
+.cabecalho-interno .breadcrumbs a {
+  color: var(--publico-texto-corpo) !important;
   transition: color var(--transicao);
 }
 
-.caminho-navegacao a:hover {
-  color: #FFFFFF;
+.caminho-navegacao a:hover,
+.cabecalho-interno .breadcrumbs a:hover {
+  color: #FFFFFF !important;
+}
+
+.cabecalho-interno .breadcrumbs span:last-child {
+  color: #FFFFFF !important;
 }
 
 .sobretitulo {
@@ -388,6 +411,7 @@ textarea {
 
 .cabecalho-interno h1 {
   margin: 0 0 12px;
+  color: #FFFFFF !important;
   font-size: clamp(2.2rem, 3.6vw, 3.4rem);
   line-height: 1.15;
 }
@@ -395,8 +419,57 @@ textarea {
 .cabecalho-interno p {
   max-width: 620px;
   margin: 0;
+  color: var(--publico-texto-corpo) !important;
   font-size: 1.05rem;
   line-height: 1.6;
+}
+
+/* ==========================================================================
+   HARMONIZAÇÃO QUANDO CARREGADO DENTRO DO PAINEL AUTENTICADO (SPA)
+   ========================================================================== */
+
+.pagina-aplicacao .cabecalho-interno,
+.app-conteudo .cabecalho-interno {
+  position: relative;
+  padding: 0 0 28px !important;
+  margin-bottom: 28px !important;
+  border-bottom: 1px solid var(--dashboard-borda) !important;
+  background: transparent !important;
+  color: var(--dashboard-texto-corpo) !important;
+}
+
+.pagina-aplicacao .cabecalho-interno::before,
+.app-conteudo .cabecalho-interno::before {
+  display: none !important;
+}
+
+.pagina-aplicacao .cabecalho-interno h1,
+.app-conteudo .cabecalho-interno h1 {
+  color: var(--dashboard-texto-titulo) !important;
+  font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+}
+
+.pagina-aplicacao .cabecalho-interno p,
+.app-conteudo .cabecalho-interno p {
+  color: var(--dashboard-texto-suave) !important;
+  font-size: 0.95rem;
+}
+
+.pagina-aplicacao .cabecalho-interno .breadcrumbs,
+.app-conteudo .cabecalho-interno .breadcrumbs {
+  display: none !important;
+}
+
+.pagina-aplicacao .cabecalho-interno__conteudo,
+.pagina-aplicacao .cabecalho-interno .contentor,
+.app-conteudo .cabecalho-interno .contentor,
+.app-conteudo .cabecalho-interno__conteudo,
+.pagina-aplicacao .seccao > .contentor,
+.app-conteudo .seccao > .contentor {
+  max-width: 100% !important;
+  padding-inline: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
 }
 
 /* HERO DA LANDING PAGE (ALTO PRESTÍGIO) */
@@ -1252,4 +1325,158 @@ textarea {
   display: none;
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(4px);
+}
+
+/* --- PAINÉIS NO CONTEXTO PÚBLICO (OBSIDIAN TECH DARK) --- */
+
+.pagina-publica .painel {
+  border: 1px solid var(--publico-card-borda);
+  border-radius: var(--raio-grande);
+  background: var(--publico-card);
+  box-shadow: var(--sombra-card-dark);
+}
+
+.pagina-publica .painel__cabecalho {
+  border-bottom: 1px solid var(--publico-linha);
+}
+
+.pagina-publica .painel__cabecalho h2 {
+  color: var(--publico-texto-titulo);
+}
+
+/* --- CABEÇALHO DE PERFIL NO CONTEXTO PÚBLICO & MENTOR --- */
+
+.pagina-publica .perfil-cabecalho,
+.perfil-cabecalho--mentor {
+  border-color: var(--publico-card-borda);
+  background: var(--publico-card);
+  box-shadow: var(--sombra-card-dark);
+}
+
+.pagina-publica .perfil-cabecalho h1,
+.perfil-cabecalho--mentor h1 {
+  color: #FFFFFF;
+}
+
+.pagina-publica .perfil-cabecalho p,
+.perfil-cabecalho--mentor p {
+  color: var(--publico-texto-corpo);
+}
+
+.pagina-publica .perfil-cabecalho .avatar--perfil,
+.perfil-cabecalho--mentor .avatar--perfil {
+  box-shadow: 0 0 0 4px var(--publico-card), 0 0 20px rgba(255, 94, 20, 0.35);
+}
+
+/* --- PERFIL PÚBLICO DA COMUNIDADE --- */
+
+.perfil-publico-pagina {
+  padding-bottom: 64px;
+}
+
+.perfil-publico__cabecalho {
+  display: grid;
+  margin-bottom: 28px;
+  padding: 32px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+}
+
+.perfil-publico__identidade {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.perfil-publico__identidade h1 {
+  margin: 0;
+  font-size: 1.85rem;
+  color: #FFFFFF;
+}
+
+.perfil-publico__identidade p {
+  margin: 0;
+  color: var(--publico-texto-corpo);
+  font-size: 0.95rem;
+}
+
+.perfil-publico__identidade small {
+  color: var(--publico-texto-suave);
+  font-size: 0.82rem;
+}
+
+.perfil-publico__apreciacao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
+}
+
+.perfil-publico__apreciacao strong {
+  color: #FFFFFF;
+  font-size: 1.1rem;
+}
+
+.perfil-publico__apreciacao small {
+  color: var(--publico-texto-suave);
+  font-size: 0.78rem;
+}
+
+.perfil-publico__grelha {
+  display: grid;
+  margin-bottom: 32px;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.perfil-publico__bio {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--publico-texto-corpo);
+}
+
+.perfil-publico__actividade {
+  margin-top: 36px;
+}
+
+/* --- PREVIEW DO PRODUTO (LANDING PAGE) --- */
+
+.preview-produto__saudacao {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--publico-texto-titulo);
+}
+
+/* --- TRANSIÇÕES DE ROTA SPA & ESTADOS DE CARREGAMENTO --- */
+
+.app-conteudo--vista {
+  opacity: 1;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.app-conteudo--a-carregar {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.interface-carregando {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.erro-componentes {
+  margin: 20px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--erro);
+  border-radius: var(--raio-pequeno);
+  background: var(--erro-fundo);
+  color: var(--erro-texto);
+  font-size: 0.9rem;
+}
+
+.revelado {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
 }

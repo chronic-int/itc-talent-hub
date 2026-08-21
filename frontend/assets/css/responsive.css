@@ -355,18 +355,31 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .perfil-cabecalho {
+  .perfil-cabecalho,
+  .perfil-publico__cabecalho {
     grid-template-columns: 1fr;
     text-align: center;
   }
 
-  .perfil-cabecalho .avatar {
+  .perfil-cabecalho .avatar,
+  .perfil-publico__cabecalho .avatar {
     margin-inline: auto;
   }
 
   .perfil-cabecalho__meta,
-  .perfil-cabecalho__accoes {
+  .perfil-cabecalho__accoes,
+  .perfil-publico__apreciacao {
+    align-items: center;
     justify-content: center;
+    text-align: center;
+  }
+
+  .perfil-publico__grelha {
+    grid-template-columns: 1fr;
+  }
+
+  .grelha-cartoes--tres {
+    grid-template-columns: 1fr;
   }
 
   .filtros {

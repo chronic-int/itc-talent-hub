@@ -1,0 +1,389 @@
+/* ==========================================================================
+   ITC TALENT HUB — ESTILOS ADMINISTRATIVOS ISOLADOS (admin.css)
+   Aplica-se exclusivamente às páginas e vistas da Administração:
+   - Visão Geral (admin-dashboard)
+   - Moderação de Conteúdo (moderation)
+   - Contas Sinalizadas (suspicious-accounts)
+   - Logs e Auditoria (audit-logs)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Contexto Geral & Tipografia de Acessibilidade
+   -------------------------------------------------------------------------- */
+
+.app-conteudo--admin,
+.pagina-admin .app-conteudo {
+  max-width: 1320px;
+}
+
+/* Remove contorno agressivo do h1 focado programaticamente pela SPA sem prejudicar foco por teclado */
+.app-conteudo--admin h1[tabindex="-1"]:focus,
+.pagina-admin h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Métricas Administrativas & Destaque de Prioridade
+   -------------------------------------------------------------------------- */
+
+.app-conteudo--admin .grelha-metricas {
+  display: grid;
+  margin-bottom: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.app-conteudo--admin .metrica {
+  min-height: 120px;
+  padding: 18px 20px;
+}
+
+.app-conteudo--admin .metrica__icone {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+}
+
+/* Métricas informativas com azul estrutural suave */
+.app-conteudo--admin .metrica:not(.metrica--prioridade) .metrica__icone {
+  border-color: rgba(30, 41, 59, 0.12);
+  background: #F1F5F9;
+  color: #1E293B;
+}
+
+/* Métrica de prioridade operacional com acento semântico */
+.metrica--prioridade,
+.admin-metrica--prioridade {
+  border-color: rgba(255, 94, 20, 0.35);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F5 100%);
+  box-shadow: 0 4px 14px rgba(255, 94, 20, 0.08);
+}
+
+.metrica--prioridade .metrica__icone,
+.admin-metrica--prioridade .metrica__icone {
+  border-color: rgba(255, 94, 20, 0.3);
+  background: var(--laranja-suave);
+  color: var(--laranja-cta);
+}
+
+.metrica--prioridade strong,
+.admin-metrica--prioridade strong {
+  color: var(--laranja-cta);
+}
+
+/* --------------------------------------------------------------------------
+   3. Nota de Limites Administrativos & Governação
+   -------------------------------------------------------------------------- */
+
+.nota-limites {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #0284C7;
+  border-radius: var(--raio-medio);
+  background: #F8FAFC;
+}
+
+.nota-limites strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0F172A;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.nota-limites__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nota-limites__lista li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  font-size: 0.82rem;
+}
+
+.nota-limites__lista li::before {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #0284C7;
+  content: "";
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Moderação de Conteúdo (moderation.html)
+   -------------------------------------------------------------------------- */
+
+.lista-moderacao {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.item-moderacao {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  gap: 14px;
+  border: 1px solid var(--dashboard-borda);
+  border-radius: var(--raio-grande);
+  background: #FFFFFF;
+  box-shadow: var(--sombra-card-light);
+  transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+}
+
+.item-moderacao:hover {
+  border-color: var(--dashboard-borda-hover);
+  box-shadow: var(--sombra-card-light-hover);
+}
+
+.item-moderacao__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.item-moderacao .autor-miniatura {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.item-moderacao .autor-miniatura > span:not(.avatar) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.item-moderacao .autor-miniatura strong {
+  color: var(--dashboard-texto-titulo);
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-moderacao .autor-miniatura small {
+  color: var(--dashboard-texto-suave);
+  font-size: 0.8rem;
+}
+
+.item-moderacao__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-moderacao__corpo h2 {
+  margin: 0;
+  color: var(--dashboard-texto-titulo);
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.item-moderacao__corpo p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.aviso-moderacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--raio-pequeno);
+  background: #FFFBEB;
+  color: #B45309;
+  font-size: 0.82rem;
+  font-weight: 550;
+}
+
+.item-moderacao__accoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #F8FAFC;
+}
+
+/* --------------------------------------------------------------------------
+   5. Contas Sinalizadas & Auditoria (Tabelas e Registos)
+   -------------------------------------------------------------------------- */
+
+.admin-tabela-wrapper {
+  overflow-x: auto;
+}
+
+.admin-log__accao-alvo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-log__accao-alvo strong {
+  color: var(--dashboard-texto-titulo);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.admin-log__accao-alvo small {
+  color: var(--dashboard-texto-suave);
+  font-size: 0.78rem;
+}
+
+.admin-log__alteracao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.admin-log__alteracao small {
+  color: #64748B;
+}
+
+.admin-log__alteracao strong {
+  color: #0F172A;
+  font-weight: 600;
+}
+
+/* Botões semânticos administrativos */
+.botao--perigo,
+.admin-accao--perigo {
+  border: 1px solid rgba(225, 29, 72, 0.25);
+  background: #FFF1F2;
+  color: #E11D48;
+}
+
+.botao--perigo:hover,
+.admin-accao--perigo:hover {
+  border-color: #E11D48;
+  background: #FFE4E6;
+  color: #BE123C;
+}
+
+.admin-accao--precaucao {
+  border: 1px solid rgba(217, 119, 6, 0.25);
+  background: #FFFBEB;
+  color: #D97706;
+}
+
+.admin-accao--precaucao:hover {
+  border-color: #D97706;
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.admin-accao--recuperacao {
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.admin-accao--recuperacao:hover {
+  border-color: #059669;
+  background: #D1FAE5;
+  color: #047857;
+}
+
+/* Filtros activos administrativos */
+.app-conteudo--admin .filtros button,
+.filtros button[data-filtro-moderacao] {
+  border: 1px solid var(--dashboard-borda);
+  background: #FFFFFF;
+  color: var(--dashboard-texto-titulo);
+}
+
+.app-conteudo--admin .filtros button:hover,
+.filtros button[data-filtro-moderacao]:hover {
+  border-color: var(--dashboard-borda-hover);
+  background: #F1F5F9;
+  color: var(--dashboard-texto-titulo);
+}
+
+.app-conteudo--admin .filtros button.activo,
+.app-conteudo--admin .filtros button[aria-pressed="true"],
+.filtros button[data-filtro-moderacao].activo,
+.filtros button[data-filtro-moderacao][aria-pressed="true"] {
+  border-color: var(--azul-noite);
+  background: var(--azul-noite);
+  color: #FFFFFF;
+  font-weight: 650;
+  box-shadow: 0 2px 8px rgba(8, 14, 26, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   6. Responsividade Exclusiva do Dashboard Administrativo
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .app-conteudo--admin .grelha-metricas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .app-conteudo--admin .grelha-metricas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .app-conteudo--admin .metrica {
+    min-height: 100px;
+    padding: 14px 16px;
+  }
+
+  .item-moderacao {
+    padding: 16px;
+  }
+
+  .item-moderacao__cabecalho {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .item-moderacao__accoes {
+    justify-content: stretch;
+  }
+
+  .item-moderacao__accoes .botao {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-conteudo--admin .grelha-metricas {
+    grid-template-columns: 1fr;
+  }
+
+  .nota-limites__lista {
+    grid-template-columns: 1fr;
+  }
+}

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Logs demonstrativos de auditoria do ITC Talent Hub.">
   <title>Logs e auditoria — ITC Talent Hub</title>
-  <link rel="stylesheet" href="../../assets/css/main.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/forms.css"><link rel="stylesheet" href="../../assets/css/responsive.css">
+  <link rel="stylesheet" href="../../assets/css/main.css"><link rel="stylesheet" href="../../assets/css/components.css"><link rel="stylesheet" href="../../assets/css/forms.css"><link rel="stylesheet" href="../../assets/css/responsive.css"><link rel="stylesheet" href="../../assets/css/admin.css">
 </head>
-<body class="pagina-aplicacao" data-raiz="../.." data-pagina="auditoria" data-privada="true" data-perfis="administrador" data-area-autenticada="auditoria">
+<body class="pagina-aplicacao pagina-admin" data-raiz="../.." data-pagina="auditoria" data-privada="true" data-perfis="administrador" data-area-autenticada="auditoria">
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
   <div class="app-shell"><div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
     <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar logs</span><input type="search" maxlength="80" placeholder="Pesquisar acção, alvo ou motivo" data-pesquisa-logs></label></div><div class="app-cabecalho__accoes"><span class="badge badge--estado">Só de leitura</span><span class="avatar avatar--pequeno" data-utilizador-iniciais>AD</span></div></header>
-    <main class="app-conteudo" id="conteudo">
+    <main class="app-conteudo app-conteudo--admin" id="conteudo">
       <header class="pagina-topo"><div><span class="sobretitulo">Rastreabilidade</span><h1>Logs e auditoria</h1><p>Histórico cronológico e imutável das decisões administrativas demonstrativas.</p></div><span class="badge badge--estado">Registos não editáveis</span></header>
       <div class="filtros"><label>Resultado <select data-filtro-logs><option value="todos">Todos</option><option value="Sucesso">Sucesso</option><option value="Bloqueada">Bloqueada</option></select></label></div>
       <section class="painel"><header class="painel__cabecalho"><h2>Histórico de auditoria</h2><span class="badge badge--suave" data-total-logs>0 registos</span></header><div class="painel__corpo painel__corpo--sem-padding"><div class="tabela-responsiva"><table class="tabela tabela--auditoria"><thead><tr><th>Data</th><th>Administrador</th><th>Acção e alvo</th><th>Alteração</th><th>Motivo</th><th>Resultado</th></tr></thead><tbody data-lista-logs></tbody></table></div></div></section>

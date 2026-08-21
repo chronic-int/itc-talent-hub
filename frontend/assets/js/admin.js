@@ -115,9 +115,12 @@
     const accoes = criarElemento("div", "accoes-tabela");
 
     if (["Suspensa temporariamente", "Banida"].includes(estadoActual)) {
-      accoes.append(criarBotaoAdministrativo("Reactivar", "reactivar", "conta", conta.id, "botao--primario"));
+      accoes.append(criarBotaoAdministrativo("Reactivar", "reactivar", "conta", conta.id, "admin-accao--recuperacao botao--primario"));
     } else {
-      accoes.append(criarBotaoAdministrativo("Suspender", "suspender", "conta", conta.id), criarBotaoAdministrativo("Banir", "banir", "conta", conta.id, "botao--perigo"));
+      accoes.append(
+        criarBotaoAdministrativo("Suspender", "suspender", "conta", conta.id, "admin-accao--precaucao botao--secundario"),
+        criarBotaoAdministrativo("Banir", "banir", "conta", conta.id, "admin-accao--perigo botao--perigo")
+      );
     }
 
     const celulas = [criarCelulaCom(identidade), criarCelulaCom(risco), criarElemento("td", "", conta.motivo), criarCelulaCom(estadoVisual), criarCelulaCom(accoes)];
@@ -141,14 +144,20 @@
     return [...obterEstado().logs, ...(window.dadosDemonstracao?.logsAuditoria || [])];
   }
 
+  function formatarDataApresentacao(dataTexto) {
+    if (!dataTexto) return "";
+    return dataTexto.replace(" ", " às ");
+  }
+
   function criarLinhaLog(log) {
     const linha = document.createElement("tr");
-    const accao = criarElemento("span");
+    const accao = criarElemento("span", "admin-log__accao-alvo");
     accao.append(criarElemento("strong", "", log.accao), criarElemento("small", "", log.alvo));
-    const alteracao = criarElemento("span");
+    const alteracao = criarElemento("span", "admin-log__alteracao");
     alteracao.append(criarElemento("small", "", log.estadoAnterior), document.createTextNode(" → "), criarElemento("strong", "", log.estadoNovo));
     const resultado = criarElemento("span", log.resultado === "Sucesso" ? "badge badge--estado" : "badge badge--aviso", log.resultado);
-    const celulas = [criarElemento("td", "", log.data), criarElemento("td", "", log.administrador), criarCelulaCom(accao), criarCelulaCom(alteracao), criarElemento("td", "", log.motivo), criarCelulaCom(resultado)];
+    const dataFormatada = formatarDataApresentacao(log.data);
+    const celulas = [criarElemento("td", "", dataFormatada), criarElemento("td", "", log.administrador), criarCelulaCom(accao), criarCelulaCom(alteracao), criarElemento("td", "", log.motivo), criarCelulaCom(resultado)];
     ["Data", "Administrador", "Acção e alvo", "Alteração", "Motivo", "Resultado"].forEach((rotulo, indice) => { celulas[indice].dataset.rotulo = rotulo; });
     linha.append(...celulas);
     return linha;
@@ -246,7 +255,11 @@
     document.querySelector("[data-pesquisa-logs]")?.addEventListener("input", renderizarLogs);
     document.querySelector("[data-filtro-logs]")?.addEventListener("change", renderizarLogs);
     document.querySelectorAll("[data-filtro-moderacao]").forEach((botao) => botao.addEventListener("click", () => {
-      document.querySelectorAll("[data-filtro-moderacao]").forEach((item) => item.classList.toggle("activo", item === botao));
+      document.querySelectorAll("[data-filtro-moderacao]").forEach((item) => {
+        const activo = item === botao;
+        item.classList.toggle("activo", activo);
+        item.setAttribute("aria-pressed", String(activo));
+      });
       renderizarModeracao();
     }));
   }

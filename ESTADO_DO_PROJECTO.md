@@ -2,13 +2,13 @@
 
 ## Ponto de controlo
 
-- **Data:** 17 de Agosto de 2026
-- **Ramo activo:** `feature/frontend-perfis-feed`
+- **Data:** 21 de Agosto de 2026
+- **Ramo activo:** `main`
 - **Marco estável:** `v0.1` no commit `4e15f1f`
 - **Front-end inicial:** commit `1cb294e`, integrado em `develop` por `5745f12`
-- **Estado:** Fases 2 e 3 e os três planos de modernização premium implementados e verificados; ponto de controlo autorizado para registo local no Git
-- **Publicação remota:** não autorizada e não efectuada
-- **Remoto Git:** inexistente
+- **Estado:** Fases 2 e 3 e os três planos de modernização premium implementados, verificados e integrados em `main`
+- **Publicação remota:** repositório privado publicado no GitHub
+- **Remoto Git:** `origin` em `https://github.com/chronic-int/itc-talent-hub.git`
 
 ## Resultado actual
 
@@ -21,6 +21,22 @@ Login por perfil
   Mentor    -> Dashboard de mentoria -> Feed -> Projectos -> Pedidos recebidos
   Admin     -> Visão geral -> Moderação -> Contas sinalizadas -> Auditoria
 ```
+
+## Trabalho concluído na Melhoria Estrutural e Visual do Dashboard Administrativo
+
+- **Restabelecimento da Grelha Base de Métricas:**
+  - Adicionada a regra base `display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;` a `.grelha-metricas` em `components.css`, corrigindo o empilhamento indevido de cartões em desktop.
+- **Isolamento CSS Administrativo (`admin.css`):**
+  - Criação do ficheiro dedicado `frontend/assets/css/admin.css`, carregado exclusivamente nas quatro páginas administrativas (`admin-dashboard.html`, `moderation.html`, `suspicious-accounts.html` e `audit-logs.html`) sob o escopo `.app-conteudo--admin` e `.pagina-admin`;
+  - Prevenção de regressões ou poluição de cascata nos dashboards de estudante, empresa e mentor.
+- **Harmonização das 4 Áreas Administrativas:**
+  - **Visão Geral:** Quatro colunas compactas, destaque prioritário semântico para "Para rever" (`.metrica--prioridade`), fila de moderação e limites em duas colunas na primeira dobra a 1440px, gráfico semanal com barras proporcionais e dias (Seg-Dom) acessíveis;
+  - **Moderação de Conteúdo:** Cartões sem corte indevido de autor, botões de acção diferenciados ("Ocultar", "Remover", "Restaurar") e sincronização de `aria-pressed` nos filtros;
+  - **Contas Sinalizadas:** Nota de limites administrativos estruturada em lista legível, acções semânticas de precaução, perigo e recuperação;
+  - **Logs e Auditoria:** Células separadas para acção, alvo e alteração de estado (`.admin-log__accao-alvo`, `.admin-log__alteracao`), eliminando texto concatenado, data formatada em PT-PT e imutabilidade assegurada.
+- **Acessibilidade e Foco:**
+  - Eliminação do contorno agressivo no título focado programaticamente pela SPA (`h1[tabindex="-1"]:focus { outline: none; }`), preservando `:focus-visible` em todos os controlos interactivos reais;
+  - Verificação de 100% de conformidade com `tests/verificar_html_css.js`.
 
 ## Trabalho concluído no Redesign dos Dashboards, Alinhamento da Sidebar e Correcção de Cliques
 
@@ -127,13 +143,11 @@ Não existem ainda autenticação no servidor, MySQL, API, upload real ou persis
 
 ## Estado Git
 
-- `main` permanece em `4e15f1f` com a etiqueta `v0.1`;
-- `feature/frontend` contém o commit `1cb294e`;
-- `develop` contém a integração `5745f12`;
-- `feature/frontend-perfis-feed` parte de `develop` e reúne as Fases 2 e 3 e o redesign premium para registo no presente ponto de controlo;
-- não existe remoto configurado;
-- não foi efectuado `push` nem publicação externa.
+- `main` contém o histórico consolidado do marco `v0.1`, do front-end demonstrativo, das Fases 2 e 3 e do redesign premium;
+- os antigos ramos `develop`, `feature/frontend` e `feature/frontend-perfis-feed` foram integrados e removidos;
+- `origin` aponta para o repositório privado `chronic-int/itc-talent-hub`;
+- apenas o ramo `main` está publicado no GitHub.
 
 ## Próximo ponto de controlo
 
-Preparar a integração deste ramo depois da revisão do commit local. A configuração de remoto, a escolha de licença, a integração noutro ramo e a publicação continuam a exigir aprovação separada.
+Preparar a integração do back-end Flask e da persistência MySQL, mantendo `main` estável e seguindo a estratégia de ramos definida em `CONTRIBUTING.md` para novo desenvolvimento.

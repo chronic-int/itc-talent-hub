@@ -2,7 +2,7 @@
 
 ## Estado
 
-Implementado no ramo `feature/frontend-perfis-feed` com dados locais fictícios, controlo demonstrativo por perfil e painel persistente. As rotas Flask continuam propostas para integração futura.
+Implementado e integrado em `main` com dados locais fictícios, controlo demonstrativo por perfil e painel persistente. As rotas Flask continuam propostas para integração futura.
 
 Quando existe sessão, as páginas funcionais são abertas no `<main>` do dashboard correspondente através de `?area=<nome>`. As páginas anteriores permanecem como entradas públicas ou rotas de compatibilidade e encaminham o utilizador autenticado para a vista interna equivalente.
 

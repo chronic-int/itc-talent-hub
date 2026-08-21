@@ -4,7 +4,7 @@ Plataforma profissional interna para a comunidade do Instituto de Transporte e C
 
 ## Estado do projecto
 
-O marco estrutural `v0.1` está concluído e o primeiro front-end foi integrado em `develop`. As Fases 2 e 3 encontram-se implementadas localmente em `feature/frontend-perfis-feed`, com quatro perfis demonstrativos, painel persistente por perfil, feed profissional, perfis públicos, áreas próprias de empresa e mentor, moderação e auditoria. A autenticação e as permissões continuam a ser simulações do cliente; a persistência, base de dados e autorização real ainda não foram implementadas.
+O marco estrutural `v0.1` está concluído e o front-end demonstrativo, incluindo as Fases 2 e 3, encontra-se integrado em `main`. A versão actual inclui quatro perfis demonstrativos, painel persistente por perfil, feed profissional, perfis públicos, áreas próprias de empresa e mentor, moderação e auditoria. A autenticação e as permissões continuam a ser simulações do cliente; a persistência, base de dados e autorização real ainda não foram implementadas.
 
 Consulte:
 
@@ -118,4 +118,4 @@ Não é necessária instalação para o front-end. A futura aplicação Flask ut
 
 ## Publicação
 
-O repositório está a ser preparado para futura publicação, mas ainda não possui remoto nem licença seleccionada. A escolha da licença e do destino remoto deverá ser aprovada antes da publicação.
+O repositório está publicado de forma privada no GitHub em [`chronic-int/itc-talent-hub`](https://github.com/chronic-int/itc-talent-hub), com `main` como único ramo publicado. Ainda não foi seleccionada uma licença.
