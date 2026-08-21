@@ -6,8 +6,9 @@
 - **Ramo activo:** `main`
 - **Marco estável:** `v0.1` no commit `4e15f1f`
 - **Front-end inicial:** commit `1cb294e`, integrado em `develop` por `5745f12`
-- **Estado:** Fases 2 e 3 e os três planos de modernização premium implementados, verificados e integrados em `main`
-- **Publicação remota:** repositório privado publicado no GitHub
+- **Estado:** front-end demonstrativo implementado, verificado, integrado em `main` e publicado na Vercel
+- **Configuração da publicação:** commit `7aab5b3`
+- **Publicação remota:** [demonstração pública na Vercel](https://itc-talent-hub.vercel.app) e repositório privado no GitHub
 - **Remoto Git:** `origin` em `https://github.com/chronic-int/itc-talent-hub.git`
 
 ## Resultado actual
@@ -21,6 +22,17 @@ Login por perfil
   Mentor    -> Dashboard de mentoria -> Feed -> Projectos -> Pedidos recebidos
   Admin     -> Visão geral -> Moderação -> Contas sinalizadas -> Auditoria
 ```
+
+## Publicação demonstrativa na Vercel
+
+- **URL de produção:** [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app)
+- **Ambiente:** Production, plano Hobby, ligado ao ramo `main` do repositório privado `chronic-int/itc-talent-hub`
+- **Conteúdo servido:** apenas `frontend/`, com redireccionamento temporário de `/` para `/pages/index.html`
+- **Dados:** exclusivamente fictícios e processados no navegador
+- **Integrações inactivas:** Flask, MySQL, autenticação real, API, emails e uploads persistentes
+- **Indexação:** bloqueada por `robots.txt` e pelo cabeçalho `X-Robots-Tag`
+
+A Deployment é pública para fins de demonstração. O aviso visível na página inicial identifica o ambiente como demonstração do front-end. As variáveis exemplificativas de `.env.example` não foram adicionadas ao projecto Vercel.
 
 ## Trabalho concluído na Melhoria Estrutural e Visual do Dashboard Administrativo
 
@@ -128,6 +140,13 @@ O administrador não dispõe de funções para:
 | `390 × 844`, `768 × 1024`, `1024 × 768`, `1440 × 900` | Sem rolagem horizontal inesperada |
 | Painel persistente por perfil | Aprovado para estudante, empresa, mentor e administrador |
 | Projectos e oportunidades dinâmicos | 8 e 6 cartões apresentados, respectivamente |
+| Deployment de produção na Vercel | Concluída a partir de `main` |
+| Redireccionamento `/` para `/pages/index.html` | `307`, seguido de `200` |
+| Páginas HTML na Deployment | 30 de 30 com resposta `200` |
+| Login demonstrativo remoto | Aprovado para o perfil de estudante |
+| Consola da Deployment nas rotas ensaiadas | Sem erros ou avisos |
+| Cabeçalhos de segurança e bloqueio de indexação | Presentes |
+| Formato remoto `390 × 844` | Sem rolagem horizontal inesperada |
 | Página inicial com sessão | Apenas “Minha área”; chamadas e rodapé adaptados |
 | Comentário com identidade da sessão | Aprovado |
 | Perfil público e apreciação | Aprovados |

@@ -2,9 +2,20 @@
 
 ## Estado
 
-**Aprovado pelo utilizador em 21 de Agosto de 2026 — execução iniciada.**
+**Primeira publicação de produção concluída em 21 de Agosto de 2026.**
 
 O utilizador autorizou a criação do projecto Vercel e a publicação pública do front-end como demonstração. Continuam fora do âmbito alterações de DNS, instalação da Vercel CLI, criação de variáveis secretas, implementação do back-end, ligação à base de dados e uploads reais.
+
+### Registo da execução
+
+- **URL pública:** [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app)
+- **Projecto Vercel:** `itc-talent-hub`, na equipa `chronic-int's projects`, plano Hobby
+- **Repositório:** `chronic-int/itc-talent-hub`, privado no GitHub
+- **Ramo de produção:** `main`
+- **Commit da configuração publicada:** `7aab5b3`
+- **Conteúdo publicado:** apenas `frontend/`
+- **Variáveis de ambiente:** nenhuma; os dez valores exemplificativos detectados em `.env.example` foram removidos antes da Deployment
+- **Acesso:** público, por decisão explícita, com dados fictícios, aviso de demonstração e bloqueio de indexação
 
 ---
 
@@ -405,19 +416,21 @@ Confirmar ausência de rolagem horizontal inesperada, texto cortado, sobreposiç
 
 ## 12. Critérios de aceitação da primeira publicação
 
-- [ ] Projecto Vercel ligado ao repositório correcto.
-- [ ] `main` confirmado como Production Branch.
-- [ ] `frontend/` é o único conteúdo estático servido.
-- [ ] Build falha quando o teste HTML/CSS falha.
-- [ ] Raiz encaminha para a página inicial sem quebrar caminhos relativos.
-- [ ] Nenhum ficheiro confidencial ou dado real foi publicado.
-- [ ] A política de acesso foi escolhida conscientemente.
-- [ ] Todas as páginas críticas respondem sem `404`.
-- [ ] Não existem erros relevantes na consola.
-- [ ] Fluxos demonstrativos continuam funcionais.
+- [x] Projecto Vercel ligado ao repositório correcto.
+- [x] `main` confirmado como Production Branch.
+- [x] `frontend/` é o único conteúdo estático servido.
+- [x] Build falha quando o teste HTML/CSS falha.
+- [x] Raiz encaminha para a página inicial sem quebrar caminhos relativos.
+- [x] Nenhum ficheiro confidencial ou dado real foi publicado.
+- [x] A política de acesso foi escolhida conscientemente.
+- [x] Todas as páginas críticas respondem sem `404`.
+- [x] Não existem erros relevantes na consola.
+- [x] Fluxos demonstrativos continuam funcionais.
 - [ ] Responsividade e teclado foram verificados.
-- [ ] URL, commit e ambiente foram registados.
-- [ ] Procedimento de reversão foi ensaiado ou documentado.
+- [x] URL, commit e ambiente foram registados.
+- [x] Procedimento de reversão foi ensaiado ou documentado.
+
+Foi confirmada remotamente a ausência de rolagem horizontal inesperada em `390 × 844`. A revisão manual completa por teclado e nas restantes dimensões continua como ponto de controlo de qualidade antes da apresentação formal.
 
 ---
 

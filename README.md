@@ -4,7 +4,7 @@ Plataforma profissional interna para a comunidade do Instituto de Transporte e C
 
 ## Estado do projecto
 
-O marco estrutural `v0.1` está concluído e o front-end demonstrativo, incluindo as Fases 2 e 3, encontra-se integrado em `main`. A versão actual inclui quatro perfis demonstrativos, painel persistente por perfil, feed profissional, perfis públicos, áreas próprias de empresa e mentor, moderação e auditoria. A autenticação e as permissões continuam a ser simulações do cliente; a persistência, base de dados e autorização real ainda não foram implementadas.
+O marco estrutural `v0.1` está concluído e o front-end demonstrativo, incluindo as Fases 2 e 3, encontra-se integrado em `main` e publicado na Vercel. A versão actual inclui quatro perfis demonstrativos, painel persistente por perfil, feed profissional, perfis públicos, áreas próprias de empresa e mentor, moderação e auditoria. A autenticação e as permissões continuam a ser simulações do cliente; a persistência, base de dados e autorização real ainda não foram implementadas.
 
 Consulte:
 
@@ -86,9 +86,8 @@ As pastas vazias contêm `.gitkeep` apenas para poderem ser acompanhadas pelo Gi
 
 ## Estratégia Git
 
-- `main`: versão estável e publicável;
-- `develop`: integração do trabalho da equipa;
-- `feature/*`: desenvolvimento isolado de cada funcionalidade.
+- `main`: único ramo permanente, estável e publicado automaticamente na Vercel;
+- `feature/*`, `fix/*` e `docs/*`: ramos temporários para alterações isoladas, eliminados depois da integração.
 
 Não se deve desenvolver directamente em `main`. As regras completas encontram-se em [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -119,4 +118,6 @@ Não é necessária instalação para o front-end. A futura aplicação Flask ut
 
 ## Publicação
 
-O repositório está publicado de forma privada no GitHub em [`chronic-int/itc-talent-hub`](https://github.com/chronic-int/itc-talent-hub), com `main` como único ramo publicado. Ainda não foi seleccionada uma licença.
+A demonstração pública está disponível em [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app). A Vercel publica exclusivamente o conteúdo estático de `frontend/` a partir de `main` e executa `node tests/verificar_html_css.js` antes de cada Deployment.
+
+O repositório permanece privado no GitHub em [`chronic-int/itc-talent-hub`](https://github.com/chronic-int/itc-talent-hub), com `main` como único ramo permanente. O endereço da Vercel é público e contém apenas dados fictícios. O back-end Flask, a base de dados MySQL, a autenticação real, os uploads persistentes e o processamento de formulários no servidor continuam inactivos. Ainda não foi seleccionada uma licença.
