@@ -3,13 +3,33 @@
 ## Ponto de controlo
 
 - **Data:** 21 de Agosto de 2026
-- **Ramo activo:** `main`
+- **Ramo estável e publicado:** `main`
+- **Ramo em revisão:** `feature/analytics-site`
+- **Pull Request em draft:** [#1 — analytics, privacidade e regra obrigatória de PR](https://github.com/chronic-int/itc-talent-hub/pull/1)
+- **Deployment Preview:** [versão do ramo em revisão](https://itc-talent-hub-git-feature-analytics-site-chronic-ints-projects.vercel.app)
 - **Marco estável:** `v0.1` no commit `4e15f1f`
 - **Front-end inicial:** commit `1cb294e`, integrado em `develop` por `5745f12`
 - **Estado:** front-end demonstrativo implementado, verificado, integrado em `main` e publicado na Vercel
 - **Configuração da publicação:** commit `7aab5b3`
 - **Publicação remota:** [demonstração pública na Vercel](https://itc-talent-hub.vercel.app) e repositório privado no GitHub
 - **Remoto Git:** `origin` em `https://github.com/chronic-int/itc-talent-hub.git`
+
+## Trabalho em revisão — analytics e regra de Pull Request
+
+O ramo `feature/analytics-site` contém Vercel Web Analytics limitado ao domínio de Production, normalização de URLs, uma página pública de privacidade, testes próprios e documentação de operação e reversão. A Preview está `Ready`, os dois checks remotos passaram e o perfil demonstrativo de estudante foi ensaiado sem recolha no domínio Preview.
+
+As regras de colaboração passam a exigir:
+
+- ramo temporário para qualquer alteração;
+- Pull Request para toda a integração em `main`;
+- verificações concluídas e conversas resolvidas;
+- aprovação de pelo menos um colaborador diferente do autor;
+- autorização explícita antes do merge;
+- eliminação do ramo temporário depois da integração.
+
+O revisor `keke705` foi solicitado no Pull Request. A produção permanece inalterada e o merge não foi efectuado.
+
+O painel GitHub informa que protecções automáticas não são aplicadas a este repositório privado no plano actual sem migração para GitHub Team ou Enterprise. Não foi efectuado qualquer upgrade. A regra fica registada em `AGENTS.md`, `CONTRIBUTING.md` e no template `.github/pull_request_template.md`; a equipa deve aplicá-la manualmente até decidir uma alteração de plano.
 
 ## Resultado actual
 

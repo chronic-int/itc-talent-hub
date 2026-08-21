@@ -13,6 +13,7 @@ Quando existe sessão, as páginas funcionais são abertas no `<main>` do dashbo
 | `pages/index.html` | Todos | Conhecer a plataforma |
 | `pages/login.html` | Todos | Escolher um dos quatro perfis de entrada rápida ou utilizar credenciais demonstrativas |
 | `pages/register.html` | Estudante, empresa e mentor | Criar um perfil temporário |
+| `pages/privacy.html` | Todos | Consultar a política de privacidade e analytics da demonstração |
 | `pages/feed.html` | Quatro perfis autenticados | Acompanhar e publicar actividade profissional |
 | `pages/projects/projects.html` | Comunidade | Explorar projectos |
 | `pages/projects/project-details.html` | Comunidade | Consultar um projecto |
@@ -86,6 +87,7 @@ As permissões no cliente melhoram a demonstração, mas não substituem autoriz
 - `mentorship.js`: directório, perfil, dashboard e pedidos de mentoria;
 - `admin.js`: moderação, contas sinalizadas e auditoria;
 - `main.js`: componentes, cartões, mensagens e comportamento transversal.
+- `analytics.js`: activação de visualizações agregadas apenas no domínio de Production, com normalização da URL.
 
 ## Responsividade
 

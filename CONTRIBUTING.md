@@ -22,8 +22,7 @@ Os conceitos de domínio devem usar identificadores em português, sem acentos. 
 
 ## Estratégia de ramos
 
-- `main`: versões estáveis e marcos aprovados;
-- `develop`: integração contínua do trabalho aprovado;
+- `main`: único ramo permanente, reservado a versões estáveis e marcos aprovados;
 - `feature/<nome-curto>`: nova funcionalidade;
 - `fix/<nome-curto>`: correcção de defeito;
 - `docs/<nome-curto>`: alteração exclusivamente documental.
@@ -37,18 +36,30 @@ fix/application-duplicate
 docs/database-model
 ```
 
-Não efectuar desenvolvimento directo em `main`.
+Não efectuar desenvolvimento, commits, pushes ou merges directos em `main`. Todo o trabalho deve ser integrado através de Pull Request a partir de um ramo temporário.
 
 ## Fluxo de trabalho
 
-1. Actualizar o ramo `develop` local.
-2. Criar um ramo curto e descritivo a partir de `develop`.
+1. Actualizar `main` local sem introduzir alterações.
+2. Criar um ramo curto e descritivo a partir de `main`.
 3. Implementar uma alteração coerente de cada vez.
 4. Executar as verificações relevantes.
 5. Rever os ficheiros alterados e confirmar que não existem segredos.
 6. Criar commits pequenos e claros.
-7. Pedir revisão antes de integrar em `develop`.
-8. Integrar em `main` apenas marcos estáveis e aprovados.
+7. Publicar o ramo temporário e abrir um Pull Request para `main`.
+8. Registar no Pull Request o âmbito, os riscos, as verificações executadas e o impacto em segurança ou privacidade, quando aplicável.
+9. Resolver todas as conversas de revisão e obter a aprovação de pelo menos um colaborador diferente do autor.
+10. Integrar apenas depois de todas as verificações obrigatórias passarem e de existir autorização explícita para o merge.
+11. Eliminar o ramo temporário depois do merge, mantendo `main` como único ramo permanente.
+
+## Regra obrigatória de Pull Request
+
+- nenhum colaborador ou agente pode aprovar o próprio Pull Request;
+- o template `.github/pull_request_template.md` é obrigatório e deve reflectir verificações realmente executadas;
+- um Pull Request com verificações falhadas ou conversas por resolver não pode ser integrado;
+- não é permitido contornar protecções de `main`, mesmo quando a plataforma conceda essa permissão;
+- alterações urgentes seguem o mesmo fluxo de ramo, Pull Request, verificação e revisão;
+- qualquer excepção exige uma decisão explícita e registada do responsável pelo projecto antes da integração.
 
 ## Mensagens de commit
 
@@ -65,7 +76,7 @@ chore: preparar estrutura inicial
 
 A primeira linha deve ser curta, específica e escrita no infinitivo.
 
-## Revisão
+## Revisão de Pull Request
 
 Antes de integrar uma alteração:
 

@@ -25,6 +25,18 @@
     return (await resposta.text()).replaceAll("{{ROOT}}", raiz);
   }
 
+  function carregarAnalytics() {
+    if (seleccionar("script[data-itc-analytics-modulo]")) {
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = `${raiz}/assets/js/analytics.js`;
+    script.defer = true;
+    script.dataset.itcAnalyticsModulo = "true";
+    document.head.append(script);
+  }
+
   async function carregarComponentes() {
     const destinos = seleccionarTodos("[data-componente]");
 
@@ -388,6 +400,7 @@
 
   async function iniciar() {
     corpo.classList.add("interface-carregando");
+    carregarAnalytics();
 
     try {
       await Promise.all([carregarComponentes(), carregarModelosCartoes()]);
