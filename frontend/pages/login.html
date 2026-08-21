@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../assets/css/responsive.css">
 </head>
 <body class="pagina-autenticacao" data-raiz=".." data-pagina="login">
-  <a class="saltar-conteudo" href="#formulario-login">Saltar para o formulário</a>
+  <a class="saltar-conteudo" href="#conteudo-login">Saltar para as opções de entrada</a>
   <main class="auth-pagina">
     <section class="auth-visual" aria-labelledby="titulo-auth">
       <a class="marca" href="index.html" aria-label="ITC Talent Hub - Início">
@@ -30,13 +30,58 @@
       </div>
     </section>
 
-    <section class="auth-formulario-area" aria-labelledby="titulo-login">
+    <section class="auth-formulario-area" id="conteudo-login" aria-labelledby="titulo-login">
       <div class="auth-formulario">
         <div class="auth-formulario__topo">
           <span class="badge badge--suave">Bem-vindo de volta</span>
-          <h2 id="titulo-login">Entrar na conta</h2>
-          <p>Utiliza uma das contas demonstrativas disponibilizadas para cada perfil.</p>
+          <h2 id="titulo-login">Explora o sistema</h2>
+          <p>Escolhe um perfil para entrar imediatamente ou utiliza o formulário de acesso.</p>
         </div>
+
+        <section class="auth-acessos-demo" aria-labelledby="titulo-acessos-demo" aria-describedby="nota-acessos-demo">
+          <div class="auth-acessos-demo__topo">
+            <span class="auth-acessos-demo__etiqueta">Entrada rápida</span>
+            <h3 id="titulo-acessos-demo">Entrar como</h3>
+          </div>
+          <ul class="auth-acessos-demo__grelha">
+            <li>
+              <button class="auth-acesso-demo" type="button" data-perfil-demo="estudante" data-rotulo-perfil="Estudante" aria-label="Entrar como Estudante — Projectos e candidaturas">
+                <span class="auth-acesso-demo__avatar" aria-hidden="true">E</span>
+                <span class="auth-acesso-demo__tipo">Estudante</span>
+                <small class="auth-acesso-demo__descricao">Projectos e candidaturas</small>
+                <span class="auth-acesso-demo__estado" data-estado-acesso aria-hidden="true">→</span>
+              </button>
+            </li>
+            <li>
+              <button class="auth-acesso-demo" type="button" data-perfil-demo="empresa" data-rotulo-perfil="Empresa" aria-label="Entrar como Empresa — Oportunidades e candidatos">
+                <span class="auth-acesso-demo__avatar" aria-hidden="true">EM</span>
+                <span class="auth-acesso-demo__tipo">Empresa</span>
+                <small class="auth-acesso-demo__descricao">Oportunidades e candidatos</small>
+                <span class="auth-acesso-demo__estado" data-estado-acesso aria-hidden="true">→</span>
+              </button>
+            </li>
+            <li>
+              <button class="auth-acesso-demo" type="button" data-perfil-demo="mentor" data-rotulo-perfil="Mentor" aria-label="Entrar como Mentor — Mentoria e pedidos">
+                <span class="auth-acesso-demo__avatar" aria-hidden="true">M</span>
+                <span class="auth-acesso-demo__tipo">Mentor</span>
+                <small class="auth-acesso-demo__descricao">Mentoria e pedidos</small>
+                <span class="auth-acesso-demo__estado" data-estado-acesso aria-hidden="true">→</span>
+              </button>
+            </li>
+            <li>
+              <button class="auth-acesso-demo" type="button" data-perfil-demo="administrador" data-rotulo-perfil="Administrador" aria-label="Entrar como Administrador — Moderação e auditoria">
+                <span class="auth-acesso-demo__avatar" aria-hidden="true">A</span>
+                <span class="auth-acesso-demo__tipo">Administrador</span>
+                <small class="auth-acesso-demo__descricao">Moderação e auditoria</small>
+                <span class="auth-acesso-demo__estado" data-estado-acesso aria-hidden="true">→</span>
+              </button>
+            </li>
+          </ul>
+          <p class="auth-acessos-demo__nota" id="nota-acessos-demo">Acesso demonstrativo com dados fictícios. Nenhuma informação real será guardada.</p>
+        </section>
+
+        <div class="auth-separador" aria-hidden="true"><span>ou entra com credenciais</span></div>
+
         <form class="formulario" id="formulario-login" novalidate data-formulario="login">
           <div class="formulario__grupo">
             <label for="email-login">Email</label>

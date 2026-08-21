@@ -24,7 +24,11 @@
   }
 
   .auth-pagina {
-    grid-template-columns: 1fr minmax(430px, 0.8fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(500px, 1fr);
+  }
+
+  .auth-formulario-area {
+    padding-inline: 40px;
   }
 }
 
@@ -547,6 +551,16 @@
 
   .seleccao-perfil {
     grid-template-columns: 1fr;
+  }
+
+  .auth-acessos-demo__grelha {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-acessos-demo__topo {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 4px;
   }
 
   .detalhe-hero-visual {

@@ -38,6 +38,8 @@ Entregar um MVP pequeno, integrado, estável e visualmente profissional para a f
 - **Mentor ou antigo estudante:** apresenta experiência, competências, disponibilidade e contacto profissional.
 - **Administrador:** acompanha a plataforma, modera conteúdo público, controla o acesso de contas suspeitas e consulta auditoria, sem alterar credenciais ou dados privados.
 
+Na demonstração pública, a página de login apresenta quatro opções de entrada rápida. Um convidado pode explorar imediatamente o sistema como Estudante, Empresa, Mentor ou Administrador, sem introduzir credenciais. Estas opções criam apenas uma sessão demonstrativa no navegador e não enviam dados a um servidor.
+
 ## Núcleo obrigatório do MVP
 
 - registo, login e logout;

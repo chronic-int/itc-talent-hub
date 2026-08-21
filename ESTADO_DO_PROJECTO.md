@@ -29,10 +29,20 @@ Login por perfil
 - **Ambiente:** Production, plano Hobby, ligado ao ramo `main` do repositório privado `chronic-int/itc-talent-hub`
 - **Conteúdo servido:** apenas `frontend/`, com redireccionamento temporário de `/` para `/pages/index.html`
 - **Dados:** exclusivamente fictícios e processados no navegador
+- **Acesso convidado:** quatro opções de entrada rápida para Estudante, Empresa, Mentor e Administrador
 - **Integrações inactivas:** Flask, MySQL, autenticação real, API, emails e uploads persistentes
 - **Indexação:** bloqueada por `robots.txt` e pelo cabeçalho `X-Robots-Tag`
 
 A Deployment é pública para fins de demonstração. O aviso visível na página inicial identifica o ambiente como demonstração do front-end. As variáveis exemplificativas de `.env.example` não foram adicionadas ao projecto Vercel.
+
+## Trabalho concluído no acesso rápido à demonstração
+
+- quatro cartões de entrada no lado direito da página de login, sem apresentação de emails ou palavras-passe;
+- criação imediata da sessão fictícia correspondente, com encaminhamento para o painel próprio de cada perfil;
+- manutenção do formulário de credenciais como alternativa;
+- nomes acessíveis, foco visível, estado de carregamento e mensagens de falha;
+- grelha de duas colunas em tablet e computador e uma coluna em smartphone;
+- aviso explícito de que os dados são fictícios e não são guardados num servidor.
 
 ## Trabalho concluído na Melhoria Estrutural e Visual do Dashboard Administrativo
 
@@ -147,6 +157,8 @@ O administrador não dispõe de funções para:
 | Consola da Deployment nas rotas ensaiadas | Sem erros ou avisos |
 | Cabeçalhos de segurança e bloqueio de indexação | Presentes |
 | Formato remoto `390 × 844` | Sem rolagem horizontal inesperada |
+| Quatro entradas rápidas da página de login | Estudante, Empresa, Mentor e Administrador encaminhados correctamente |
+| Login rápido em `390 × 844`, `768 × 1024`, `1024 × 768` e `1440 × 900` | Sem corte ou rolagem horizontal inesperada |
 | Página inicial com sessão | Apenas “Minha área”; chamadas e rodapé adaptados |
 | Comentário com identidade da sessão | Aprovado |
 | Perfil público e apreciação | Aprovados |

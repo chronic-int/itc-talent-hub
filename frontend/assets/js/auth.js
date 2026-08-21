@@ -21,6 +21,12 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
   }
 
+  function obterMensagemAutenticacaoFalhada(resultado) {
+    return resultado?.motivo === "acesso"
+      ? `O acesso desta conta está ${resultado.estado.toLocaleLowerCase("pt-PT")}. Contacta a administração do ITC.`
+      : "Email ou palavra-passe incorrectos.";
+  }
+
   function validarFormulario(formulario) {
     let valido = true;
     const campos = Array.from(formulario.elements).filter((campo) => campo.name);
@@ -86,9 +92,7 @@
         );
 
         if (!resultado?.sucesso) {
-          const mensagem = resultado?.motivo === "acesso"
-            ? `O acesso desta conta está ${resultado.estado.toLocaleLowerCase("pt-PT")}. Contacta a administração do ITC.`
-            : "Email ou palavra-passe incorrectos.";
+          const mensagem = obterMensagemAutenticacaoFalhada(resultado);
 
           definirErro(formulario.elements.email, mensagem);
           definirErro(formulario.elements.palavraPasse, mensagem);
@@ -113,7 +117,55 @@
     }, 700);
   }
 
+  function definirEstadoAcessosDemonstrativos(botaoActivo, activo) {
+    document.querySelectorAll("[data-perfil-demo]").forEach((botao) => {
+      botao.disabled = activo;
+      botao.removeAttribute("aria-busy");
+      const estado = botao.querySelector("[data-estado-acesso]");
+      if (estado) estado.textContent = "→";
+    });
+
+    if (!activo || !botaoActivo) return;
+
+    botaoActivo.setAttribute("aria-busy", "true");
+    const estado = botaoActivo.querySelector("[data-estado-acesso]");
+    if (estado) estado.textContent = "•••";
+  }
+
+  function entrarComoPerfilDemonstrativo(botao) {
+    const tipo = botao.dataset.perfilDemo;
+    const conta = (window.dadosDemonstracao?.contasDemo || []).find((item) => item.tipo === tipo);
+    const sessaoDemo = window.ITCSessaoDemo;
+
+    if (!conta || !sessaoDemo) {
+      window.ITCTalentHub?.mostrarToast("Este perfil demonstrativo não está disponível.", "erro");
+      return;
+    }
+
+    definirEstadoAcessosDemonstrativos(botao, true);
+    const resultado = sessaoDemo.autenticar(conta.email, conta.palavraPasseDemo);
+
+    if (!resultado?.sucesso) {
+      const mensagem = obterMensagemAutenticacaoFalhada(resultado);
+      definirEstadoAcessosDemonstrativos(botao, false);
+      window.ITCTalentHub?.mostrarToast(mensagem, "erro");
+      botao.focus();
+      return;
+    }
+
+    const perfil = botao.dataset.rotuloPerfil || "utilizador";
+    window.ITCTalentHub?.mostrarToast(`A entrar como ${perfil}.`);
+
+    window.setTimeout(() => {
+      window.location.href = sessaoDemo.obterDestinoDepoisLogin(resultado.sessao) || "dashboard.html";
+    }, 350);
+  }
+
   function iniciar() {
+    document.querySelectorAll("[data-perfil-demo]").forEach((botao) => {
+      botao.addEventListener("click", () => entrarComoPerfilDemonstrativo(botao));
+    });
+
     document.querySelectorAll("[data-mostrar-palavra-passe]").forEach((botao) => {
       botao.addEventListener("click", () => {
         const campo = botao.parentElement.querySelector("input");

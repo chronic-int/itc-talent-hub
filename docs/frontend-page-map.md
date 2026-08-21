@@ -11,7 +11,7 @@ Quando existe sessão, as páginas funcionais são abertas no `<main>` do dashbo
 | Página | Público | Acção principal |
 |---|---|---|
 | `pages/index.html` | Todos | Conhecer a plataforma |
-| `pages/login.html` | Todos | Iniciar uma sessão demonstrativa |
+| `pages/login.html` | Todos | Escolher um dos quatro perfis de entrada rápida ou utilizar credenciais demonstrativas |
 | `pages/register.html` | Estudante, empresa e mentor | Criar um perfil temporário |
 | `pages/feed.html` | Quatro perfis autenticados | Acompanhar e publicar actividade profissional |
 | `pages/projects/projects.html` | Comunidade | Explorar projectos |
