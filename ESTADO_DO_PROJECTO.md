@@ -3,10 +3,10 @@
 ## Ponto de controlo
 
 - **Data:** 21 de Agosto de 2026
-- **Ramo activo:** `main`
+- **Ramo estável publicado:** `main`
 - **Marco estável:** `v0.1` no commit `4e15f1f`
 - **Front-end inicial:** commit `1cb294e`, integrado em `develop` por `5745f12`
-- **Estado:** front-end demonstrativo implementado, verificado, integrado em `main` e publicado na Vercel
+- **Estado:** front-end demonstrativo, refinamento mobile e nova landing implementados, verificados e publicados na Vercel
 - **Configuração da publicação:** commit `7aab5b3`
 - **Publicação remota:** [demonstração pública na Vercel](https://itc-talent-hub.vercel.app) e repositório privado no GitHub
 - **Remoto Git:** `origin` em `https://github.com/chronic-int/itc-talent-hub.git`
@@ -22,6 +22,22 @@ Login por perfil
   Mentor    -> Dashboard de mentoria -> Feed -> Projectos -> Pedidos recebidos
   Admin     -> Visão geral -> Moderação -> Contas sinalizadas -> Auditoria
 ```
+
+## Trabalho concluído no ramo de refinamento mobile
+
+- nova landing premium com conceito artístico próprio, «Mapa de Trajectos do Talento», sem imagens de banco nem aspecto genérico de template;
+- hero editorial assimétrico, percurso visual, faixa de movimento e hierarquia distinta para cada grupo de destaques;
+- componente comum `mobile-navigation.html`, montado automaticamente nas páginas públicas e autenticadas, excepto autenticação focada;
+- barra inferior pública e quatro matrizes autenticadas para Estudante, Empresa, Mentor e Administrador;
+- folha «Mais» com destinos secundários, identidade da sessão, término da sessão, `Escape`, controlo e retorno de foco;
+- topbar móvel reduzida a título contextual e avatar, aproximando o painel de uma aplicação profissional;
+- áreas seguras, espaço inferior, toasts e alvos tácteis adaptados;
+- filtros de feed e tabs com deslocamento horizontal controlado;
+- eliminação das referências CSS indefinidas `--azul-noite`, `--linha` e `--texto-suave`;
+- correcção do excesso horizontal de painéis do dashboard em smartphone;
+- novos testes `verificar_css_componentes.js` e `verificar_navegacao_movel.js`.
+
+Estas alterações são publicadas pela Vercel a partir de `main`, depois das verificações obrigatórias configuradas em `vercel.json`.
 
 ## Publicação demonstrativa na Vercel
 
@@ -135,6 +151,14 @@ O administrador não dispõe de funções para:
 
 | Verificação | Resultado |
 |---|---|
+| HTML e classes CSS desta entrega | 31 ficheiros, 507 classes, sem falhas |
+| Integridade dos componentes CSS | 6 ficheiros, 70 variáveis, sem referências indefinidas |
+| Contrato da navegação móvel | Quatro perfis e estado público aprovados |
+| Sintaxe JavaScript desta entrega | 15 ficheiros aprovados por `node --check` |
+| Referências locais desta entrega | 323 referências, nenhuma em falta |
+| Dashboard a `320px` e `390px` | Sem excesso horizontal inesperado |
+| Folha «Mais» do Estudante | Abertura, conteúdo, estado expandido e identidade aprovados |
+| Nova landing em desktop e `390px` | Hierarquia, CTA e composição visual aprovadas localmente |
 | Sintaxe dos ficheiros JavaScript | Aprovada |
 | Ligações e recursos locais das 26 páginas | Aprovados |
 | Identificadores HTML duplicados | Nenhum |

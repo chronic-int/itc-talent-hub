@@ -2,7 +2,7 @@
 
 ## Estado
 
-Implementado e integrado em `main` com dados locais fictícios, controlo demonstrativo por perfil e painel persistente. As rotas Flask continuam propostas para integração futura.
+O front-end funcional, o refinamento mobile e o redesign artístico da landing estão integrados em `main`. As rotas Flask continuam propostas para integração futura.
 
 Quando existe sessão, as páginas funcionais são abertas no `<main>` do dashboard correspondente através de `?area=<nome>`. As páginas anteriores permanecem como entradas públicas ou rotas de compatibilidade e encaminham o utilizador autenticado para a vista interna equivalente.
 
@@ -77,6 +77,8 @@ As permissões no cliente melhoram a demonstração, mas não substituem autoriz
 
 - `components/navbar.html`: navegação pública e acesso à área da sessão activa;
 - `components/sidebar.html`: estrutura comum preenchida por `navigation.js`;
+- `components/mobile-navigation.html`: barra inferior pública, barra por perfil e folha móvel «Mais»;
+- `landing.css`: composição editorial «Mapa de Trajectos do Talento», isolada das restantes páginas públicas;
 - `session-demo.js`: autenticação local, sessão, perfil e protecção visual de rotas;
 - `rotas-internas.js`: matriz de áreas partilhadas e áreas específicas por perfil;
 - `area-autenticada.js`: troca do conteúdo central, histórico, foco e compatibilidade das ligações;
@@ -85,12 +87,16 @@ As permissões no cliente melhoram a demonstração, mas não substituem autoriz
 - `company.js`: dashboard e candidatos da empresa;
 - `mentorship.js`: directório, perfil, dashboard e pedidos de mentoria;
 - `admin.js`: moderação, contas sinalizadas e auditoria;
-- `main.js`: componentes, cartões, mensagens e comportamento transversal.
+- `main.js`: componentes, cartões, mensagens, montagem da navegação móvel e controlo acessível das folhas;
+- `navigation.js`: configuração única dos destinos da sidebar, barra inferior, folha «Mais» e título contextual.
 
 ## Responsividade
 
-- até `900px`, a sidebar passa a painel lateral;
-- até `720px`, grelhas e painéis passam a uma coluna;
+- entre `721px` e `900px`, a sidebar passa a painel lateral;
+- até `720px`, a sidebar deixa de ser a navegação principal e surge uma barra inferior com cinco destinos;
+- nas áreas autenticadas, o cabeçalho móvel apresenta o contexto actual e o avatar;
+- os destinos secundários abrem numa folha «Mais» com controlo de foco e `Escape`;
 - em telemóvel, tabelas recebem rótulos de campo e o feed mantém uma única coluna;
 - a coluna contextual do feed passa para depois das publicações;
-- foram ensaiadas as dimensões `390 × 844`, `768 × 1024`, `1024 × 768` e `1440 × 900`.
+- a landing usa uma composição própria em desktop e reorganiza o mapa de trajectos em leitura vertical no telemóvel;
+- esta entrega foi ensaiada a `320px` e `390px`, sem rolagem horizontal inesperada; a matriz histórica conserva os ensaios de tablet e desktop.

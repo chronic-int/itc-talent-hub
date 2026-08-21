@@ -4,133 +4,191 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ITC Talent Hub — projectos, oportunidades e mentoria para a comunidade do ITC.">
-  <title>ITC Talent Hub — Mostra o teu talento</title>
+  <title>ITC Talent Hub — Talento em movimento</title>
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/forms.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/landing.css">
 </head>
-<body class="pagina-publica" data-raiz=".." data-pagina="inicio">
+<body class="pagina-publica pagina-inicio" data-raiz=".." data-pagina="inicio">
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
   <header class="pagina-publica__cabecalho" data-componente="navbar"></header>
 
   <main id="conteudo">
-    <section class="hero" aria-labelledby="titulo-hero">
-      <div class="contentor hero__conteudo">
-        <span class="hero__badge"><span aria-hidden="true"></span> Demonstração do front-end · dados fictícios</span>
-        <h1 id="titulo-hero">Mostra o teu talento.<br><span class="texto-destaque">Constrói o teu futuro.</span></h1>
-        <p class="hero__descricao">Um espaço profissional para transformar projectos académicos em oportunidades, candidaturas e ligações com quem já percorreu o caminho.</p>
-        <div class="hero__accoes">
-          <a class="botao botao--primario" href="register.html" data-destino-sessao data-rotulo-sessao="Abrir a minha área">Explorar o Talent Hub <span aria-hidden="true">→</span></a>
-          <a class="botao botao--secundario" href="projects/projects.html">Ver projectos</a>
-        </div>
-      </div>
-      <div class="hero__tecnologias" aria-hidden="true">
-        <span>&lt;/&gt; Desenvolvimento</span>
-        <span>Python</span>
-        <span>UI/UX</span>
-        <span>Redes</span>
-        <span>MySQL</span>
-      </div>
-    </section>
-
-    <section class="preview-produto" aria-label="Pré-visualização do dashboard do estudante" data-revelar>
-      <div class="preview-produto__janela">
-        <div class="preview-produto__barra">
-          <span class="marca marca--compacta">
-            <span class="marca__simbolo" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-            <span class="marca__texto">ITC <strong>Talent Hub</strong></span>
-          </span>
-          <span class="preview-produto__pesquisa" aria-hidden="true"></span>
-          <span class="preview-produto__pontos" aria-hidden="true"><span></span><span></span><span></span></span>
-        </div>
-        <div class="preview-produto__corpo">
-          <div class="preview-produto__menu" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
+    <section class="hero-editorial" aria-labelledby="titulo-hero">
+      <div class="contentor hero-editorial__grelha">
+        <div class="hero-editorial__conteudo">
+          <div class="indice-editorial">
+            <span>01</span>
+            <p>Talento em movimento</p>
           </div>
-          <div class="preview-produto__principal">
-            <div class="preview-produto__saudacao" aria-hidden="true"><div></div><div></div></div>
-            <div class="preview-produto__metricas">
-              <div class="preview-metrica"><small>Perfil completo</small><strong>84%</strong></div>
-              <div class="preview-metrica"><small>Projectos</small><strong>08</strong></div>
-              <div class="preview-metrica"><small>Candidaturas</small><strong>04</strong></div>
+          <span class="selo-demonstracao"><span aria-hidden="true"></span> Front-end demonstrativo · dados fictícios</span>
+          <h1 id="titulo-hero">O teu talento não pára <em>na sala de aula.</em></h1>
+          <p class="hero-editorial__descricao">Mostra projectos, encontra oportunidades e recebe orientação de quem já conhece o caminho.</p>
+          <div class="hero-editorial__accoes">
+            <a class="botao botao--primario" href="register.html" data-destino-sessao data-rotulo-sessao="Abrir a minha área">Começar a explorar <span aria-hidden="true">→</span></a>
+            <a class="ligacao-editorial" href="#como-funciona">Perceber como funciona <span aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="hero-editorial__provas" aria-label="Vantagens principais">
+            <li><span aria-hidden="true">01</span> Portefólio com contexto</li>
+            <li><span aria-hidden="true">02</span> Ligações dentro do ITC</li>
+            <li><span aria-hidden="true">03</span> Próximos passos claros</li>
+          </ul>
+        </div>
+
+        <figure class="mapa-talento" data-revelar aria-labelledby="titulo-mapa-talento">
+          <figcaption class="mapa-talento__cabecalho">
+            <span><i aria-hidden="true"></i> Percurso activo</span>
+            <strong id="titulo-mapa-talento">Do primeiro projecto à oportunidade certa</strong>
+          </figcaption>
+          <div class="mapa-talento__superficie">
+            <svg class="mapa-talento__linhas" viewBox="0 0 560 500" aria-hidden="true">
+              <path class="mapa-talento__linha mapa-talento__linha--base" d="M66 78 C216 32 200 198 320 180 S454 92 503 142 C555 196 416 248 438 342 S284 452 204 390 S105 284 70 326"/>
+              <path class="mapa-talento__linha mapa-talento__linha--activa" d="M66 78 C216 32 200 198 320 180 S454 92 503 142 C555 196 416 248 438 342"/>
+              <circle cx="66" cy="78" r="5"/>
+              <circle cx="320" cy="180" r="5"/>
+              <circle cx="503" cy="142" r="5"/>
+              <circle cx="438" cy="342" r="7"/>
+              <circle cx="204" cy="390" r="5"/>
+              <circle cx="70" cy="326" r="5"/>
+            </svg>
+
+            <article class="no-percurso no-percurso--talento">
+              <span class="no-percurso__numero">01</span>
+              <span class="avatar avatar--pequeno" aria-hidden="true">AM</span>
+              <span><small>Talento</small><strong>Amélia M.</strong></span>
+            </article>
+            <article class="no-percurso no-percurso--projecto">
+              <span class="no-percurso__numero">02</span>
+              <span><small>Projecto publicado</small><strong>Gestão de frota</strong></span>
+              <span class="no-percurso__estado">Visível</span>
+            </article>
+            <article class="no-percurso no-percurso--mentoria">
+              <span class="no-percurso__numero">03</span>
+              <span><small>Mentoria</small><strong>Revisão marcada</strong></span>
+              <span class="no-percurso__pulso" aria-hidden="true"></span>
+            </article>
+            <article class="no-percurso no-percurso--oportunidade">
+              <span class="no-percurso__numero">04</span>
+              <span><small>Oportunidade</small><strong>Estágio Web</strong></span>
+              <span class="no-percurso__seta" aria-hidden="true">↗</span>
+            </article>
+
+            <div class="mapa-talento__legenda" aria-hidden="true">
+              <span>MAPUTO</span><span>25°58′S</span><span>32°35′E</span>
             </div>
-            <div class="preview-produto__grelha">
-              <div class="preview-grafico">
-                <small>Actividade do perfil</small>
-                <div class="preview-grafico__barras" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-              </div>
-              <div class="preview-lista">
-                <small>Oportunidades recentes</small>
-                <div class="preview-lista__item"><span></span><span></span></div>
-                <div class="preview-lista__item"><span></span><span></span></div>
-                <div class="preview-lista__item"><span></span><span></span></div>
-              </div>
-            </div>
           </div>
+        </figure>
+      </div>
+
+      <div class="faixa-movimento" aria-hidden="true">
+        <div>
+          <span>PROJECTAR</span><i>◆</i><span>PARTILHAR</span><i>◆</i><span>LIGAR</span><i>◆</i><span>CANDIDATAR</span><i>◆</i><span>CRESCER</span><i>◆</i>
+          <span>PROJECTAR</span><i>◆</i><span>PARTILHAR</span><i>◆</i><span>LIGAR</span><i>◆</i><span>CANDIDATAR</span><i>◆</i><span>CRESCER</span><i>◆</i>
         </div>
       </div>
     </section>
 
-    <section class="seccao seccao--compacta">
-      <div class="contentor faixa-impacto" data-revelar>
-        <p>Uma comunidade profissional criada para dar visibilidade ao que os estudantes do ITC sabem fazer.</p>
-        <div class="faixa-impacto__numero"><strong>6</strong><small>talentos activos</small></div>
-        <div class="faixa-impacto__numero"><strong>8</strong><small>projectos</small></div>
-        <div class="faixa-impacto__numero"><strong>6</strong><small>oportunidades</small></div>
+    <section class="percurso-hub" id="como-funciona" aria-labelledby="titulo-percurso">
+      <div class="contentor">
+        <header class="cabecalho-editorial" data-revelar>
+          <div class="indice-editorial indice-editorial--escuro"><span>02</span><p>Como funciona</p></div>
+          <div>
+            <h2 id="titulo-percurso">Um percurso simples.<br>Resultados que se conseguem ver.</h2>
+            <p>O sistema organiza o essencial para que cada utilizador saiba onde está e qual é o próximo passo.</p>
+          </div>
+        </header>
+
+        <ol class="percurso-hub__passos">
+          <li data-revelar>
+            <span class="percurso-hub__numero">01</span>
+            <div><h3>Cria a tua presença</h3><p>Apresenta competências, percurso e objectivos num perfil profissional.</p></div>
+            <span class="percurso-hub__icone" aria-hidden="true">◎</span>
+          </li>
+          <li data-revelar>
+            <span class="percurso-hub__numero">02</span>
+            <div><h3>Publica provas reais</h3><p>Transforma trabalhos académicos em projectos que outras pessoas podem compreender.</p></div>
+            <span class="percurso-hub__icone" aria-hidden="true">◇</span>
+          </li>
+          <li data-revelar>
+            <span class="percurso-hub__numero">03</span>
+            <div><h3>Entra na rede</h3><p>Descobre mentores, empresas e talento ligados à comunidade do ITC.</p></div>
+            <span class="percurso-hub__icone" aria-hidden="true">⌁</span>
+          </li>
+          <li data-revelar>
+            <span class="percurso-hub__numero">04</span>
+            <div><h3>Avança com clareza</h3><p>Compara requisitos, acompanha candidaturas e prepara o próximo passo.</p></div>
+            <span class="percurso-hub__icone" aria-hidden="true">↗</span>
+          </li>
+        </ol>
+
+        <div class="pulso-comunidade" data-revelar>
+          <p><span aria-hidden="true"></span> Pulso da demonstração</p>
+          <dl>
+            <div><dt>Talentos activos</dt><dd>06</dd></div>
+            <div><dt>Projectos visíveis</dt><dd>08</dd></div>
+            <div><dt>Oportunidades abertas</dt><dd>06</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <section class="seccao" aria-labelledby="titulo-projectos">
+    <section class="seccao landing-seccao landing-seccao--projectos" aria-labelledby="titulo-projectos">
       <div class="contentor">
-        <header class="seccao__cabecalho">
+        <header class="seccao__cabecalho seccao__cabecalho--editorial">
+          <div class="indice-editorial"><span>03</span><p>Trabalho que fala</p></div>
           <div>
-            <span class="sobretitulo">Talento em acção</span>
-            <h2 id="titulo-projectos">Projectos que resolvem problemas reais.</h2>
-            <p>Descobre soluções criadas por estudantes, as tecnologias utilizadas e as pessoas por trás de cada ideia.</p>
+            <h2 id="titulo-projectos">Projectos que tornam o talento impossível de ignorar.</h2>
+            <p>Problemas concretos, decisões técnicas e pessoas por trás de cada solução.</p>
           </div>
-          <a class="botao botao--secundario" href="projects/projects.html">Explorar projectos <span aria-hidden="true">→</span></a>
+          <a class="ligacao-seccao" href="projects/projects.html">Explorar todos <span aria-hidden="true">↗</span></a>
         </header>
-        <div class="grelha-cartoes" data-lista="projectos-destaque"></div>
+        <div class="grelha-cartoes grelha-destaques-projectos" data-lista="projectos-destaque"></div>
       </div>
     </section>
 
-    <section class="seccao seccao--contraste" aria-labelledby="titulo-oportunidades">
+    <section class="seccao landing-seccao landing-seccao--oportunidades" aria-labelledby="titulo-oportunidades">
       <div class="contentor">
-        <header class="seccao__cabecalho">
+        <header class="seccao__cabecalho seccao__cabecalho--editorial">
+          <div class="indice-editorial"><span>04</span><p>Próxima estação</p></div>
           <div>
-            <span class="sobretitulo">Próximo passo</span>
-            <h2 id="titulo-oportunidades">Oportunidades feitas para começar.</h2>
-            <p>Estágios, programas e primeiros empregos apresentados com requisitos claros e prazos visíveis.</p>
+            <h2 id="titulo-oportunidades">Oportunidades com destino, requisitos e prazo.</h2>
+            <p>Menos ruído. Mais informação para decidir onde vale a pena avançar.</p>
           </div>
-          <a class="botao botao--secundario" href="opportunities/opportunities.html">Ver oportunidades <span aria-hidden="true">→</span></a>
+          <a class="ligacao-seccao" href="opportunities/opportunities.html">Ver oportunidades <span aria-hidden="true">↗</span></a>
         </header>
-        <div class="grelha-cartoes" data-lista="oportunidades-destaque"></div>
+        <div class="grelha-cartoes grelha-destaques-oportunidades" data-lista="oportunidades-destaque"></div>
       </div>
     </section>
 
-    <section class="seccao" aria-labelledby="titulo-mentores">
+    <section class="seccao landing-seccao landing-seccao--mentores" aria-labelledby="titulo-mentores">
       <div class="contentor">
-        <header class="seccao__cabecalho">
+        <header class="seccao__cabecalho seccao__cabecalho--editorial">
+          <div class="indice-editorial"><span>05</span><p>Experiência próxima</p></div>
           <div>
-            <span class="sobretitulo">Experiência que aproxima</span>
-            <h2 id="titulo-mentores">Encontra orientação com quem já esteve aqui.</h2>
-            <p>Antigos estudantes disponíveis para conversar sobre carreira, portfólio, tecnologia e entrada no mercado.</p>
+            <h2 id="titulo-mentores">Uma boa conversa pode mudar a trajectória.</h2>
+            <p>Encontra orientação em carreira, portefólio e tecnologia com quem já percorreu este caminho.</p>
           </div>
-          <a class="botao botao--secundario" href="mentorship/mentors.html">Conhecer mentores <span aria-hidden="true">→</span></a>
+          <a class="ligacao-seccao" href="mentorship/mentors.html">Conhecer mentores <span aria-hidden="true">↗</span></a>
         </header>
-        <div class="grelha-cartoes" data-lista="mentores-destaque"></div>
+        <div class="grelha-cartoes grelha-destaques-mentores" data-lista="mentores-destaque"></div>
       </div>
     </section>
 
     <section class="seccao seccao--compacta" id="sobre" aria-labelledby="titulo-sobre">
-      <div class="contentor chamada-final" data-revelar>
-        <div class="chamada-final__conteudo">
-          <span class="sobretitulo">ITC Talent Hub</span>
-          <h2 id="titulo-sobre">O teu próximo passo pode começar com o projecto que já tens.</h2>
-          <p>Cria um perfil profissional, apresenta o teu trabalho e aproxima-te de empresas e mentores da comunidade do ITC.</p>
-          <a class="botao botao--primario" href="register.html" data-destino-sessao data-rotulo-sessao="Abrir a minha área">Criar a minha conta <span aria-hidden="true">→</span></a>
+      <div class="contentor chamada-final-premium" data-revelar>
+        <span class="chamada-final-premium__marca" aria-hidden="true">ITC / HUB / 01</span>
+        <div class="chamada-final-premium__conteudo">
+          <span class="sobretitulo">O teu lugar na rede</span>
+          <h2 id="titulo-sobre">Não esperes que descubram o que ainda não mostraste.</h2>
+          <p>Entra na demonstração, escolhe um perfil e explora o sistema como estudante, empresa, mentor ou administrador.</p>
+          <div class="chamada-final-premium__accoes">
+            <a class="botao botao--primario" href="register.html" data-destino-sessao data-rotulo-sessao="Abrir a minha área">Entrar no Talent Hub <span aria-hidden="true">→</span></a>
+            <small>Sem dados reais · acesso demonstrativo</small>
+          </div>
         </div>
+        <span class="chamada-final-premium__orbita" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
     </section>
   </main>
