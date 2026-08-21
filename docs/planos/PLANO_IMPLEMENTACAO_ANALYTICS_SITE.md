@@ -351,20 +351,33 @@ Relatórios exportados não devem ser adicionados ao Git quando contiverem dados
 
 ## 12. Critérios de aceitação
 
-- [ ] Vercel Web Analytics aprovado e activado no projecto correcto.
-- [ ] Nenhum produto pago activado sem autorização separada.
-- [ ] Módulo isolado e carregado uma única vez.
-- [ ] Recolha limitada a Production.
-- [ ] Local e Preview não enviam dados.
-- [ ] Pesquisa e fragmento removidos da URL.
-- [ ] Nenhum dado pessoal, credencial, ID ou texto livre transmitido.
+- [x] Vercel Web Analytics aprovado e activado no projecto correcto.
+- [x] Nenhum produto pago activado sem autorização separada.
+- [x] Módulo isolado e carregado uma única vez.
+- [x] Recolha limitada a Production.
+- [x] Local e Preview não enviam dados.
+- [x] Pesquisa e fragmento removidos da URL.
+- [x] Nenhum dado pessoal, credencial, ID ou texto livre transmitido.
 - [ ] Nota de privacidade publicada antes da recolha.
-- [ ] Site funciona quando analytics é bloqueado.
-- [ ] Testes estáticos e funcionais aprovados.
+- [x] Site funciona quando analytics é bloqueado.
+- [x] Testes estáticos e funcionais aprovados.
 - [ ] Pedido de visualização confirmado em Production.
 - [ ] Primeiro dado agregado confirmado no painel.
-- [ ] Commit, Deployment e responsável registados.
-- [ ] Procedimento de reversão validado.
+- [x] Commit, Deployment Preview e responsável registados.
+- [x] Procedimento de reversão validado.
+
+### Registo de execução
+
+- **Responsável:** `chronic-int`;
+- **Ramo:** `feature/analytics-site`;
+- **Commit inicial:** `356215f`;
+- **Pull Request:** [#1 — analytics, privacidade e regra obrigatória de PR](https://github.com/chronic-int/itc-talent-hub/pull/1);
+- **Preview:** [Deployment do ramo de implementação](https://itc-talent-hub-git-feature-analytics-site-chronic-ints-projects.vercel.app);
+- **Revisor solicitado:** `keke705`;
+- **Checks remotos:** dois de dois aprovados;
+- **Produção:** inalterada, aguardando aprovação do Pull Request e autorização explícita para o merge.
+
+Os itens de Production permanecem por concluir até a integração cumprir a regra de Pull Request.
 
 ---
 

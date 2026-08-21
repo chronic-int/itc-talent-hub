@@ -55,6 +55,7 @@ Não efectuar desenvolvimento, commits, pushes ou merges directos em `main`. Tod
 ## Regra obrigatória de Pull Request
 
 - nenhum colaborador ou agente pode aprovar o próprio Pull Request;
+- o template `.github/pull_request_template.md` é obrigatório e deve reflectir verificações realmente executadas;
 - um Pull Request com verificações falhadas ou conversas por resolver não pode ser integrado;
 - não é permitido contornar protecções de `main`, mesmo quando a plataforma conceda essa permissão;
 - alterações urgentes seguem o mesmo fluxo de ramo, Pull Request, verificação e revisão;

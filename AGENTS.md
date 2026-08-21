@@ -36,6 +36,7 @@ Não resolver conflitos silenciosamente. Se a decisão alterar materialmente o �
 - É proibido criar alterações não acompanhadas, preparadas ou confirmadas directamente em `main`.
 - Toda a integração em `main` deve ser feita através de um Pull Request; são proibidos commits, pushes e merges directos em `main`.
 - O Pull Request deve indicar âmbito, riscos, verificações executadas e impacto em segurança ou privacidade, quando aplicável.
+- O agente deve preencher integralmente `.github/pull_request_template.md` e não assinalar itens que não tenham sido verificados.
 - Um Pull Request só pode ser integrado depois de todas as verificações obrigatórias passarem, todas as conversas de revisão serem resolvidas e pelo menos um colaborador diferente do autor o aprovar.
 - Um agente não pode aprovar o seu próprio Pull Request nem contornar revisões, protecções do ramo ou verificações obrigatórias.
 - `main` destina-se apenas à integração de trabalho aprovado por Pull Request e mediante autorização explícita para o merge.
