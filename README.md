@@ -17,6 +17,7 @@ Consulte:
 - [Plano de balanceamento de cores e design premium](docs/planos/PLANO_BALANCEAMENTO_CORES_DESIGN_PREMIUM.md)
 - [Plano de redesign premium dos dashboards e da sidebar](docs/planos/PLANO_REDESIGN_PREMIUM_DASHBOARDS_E_SIDEBAR.md)
 - [Plano de publicação do front-end na Vercel e integração futura do back-end](docs/planos/PLANO_PUBLICACAO_VERCEL_FRONTEND_E_INTEGRACAO_BACKEND.md)
+- [Plano de implementação de analytics no site](docs/planos/PLANO_IMPLEMENTACAO_ANALYTICS_SITE.md)
 - [Estado actual do projecto](ESTADO_DO_PROJECTO.md)
 - [Regras para agentes](AGENTS.md)
 - [Regras de design, código, segurança e qualidade](docs/rules/README.md)
@@ -91,7 +92,7 @@ As pastas vazias contêm `.gitkeep` apenas para poderem ser acompanhadas pelo Gi
 - `main`: único ramo permanente, estável e publicado automaticamente na Vercel;
 - `feature/*`, `fix/*` e `docs/*`: ramos temporários para alterações isoladas, eliminados depois da integração.
 
-Não se deve desenvolver directamente em `main`. As regras completas encontram-se em [CONTRIBUTING.md](CONTRIBUTING.md).
+Não se deve desenvolver directamente em `main`. Toda a integração deve passar por Pull Request, verificações obrigatórias e aprovação de pelo menos um colaborador diferente do autor. As regras completas encontram-se em [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Execução local do front-end
 

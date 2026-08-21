@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node tests/verificar_html_css.js",
+  "buildCommand": "node tests/verificar_html_css.js && node tests/verificar_analytics.js",
   "outputDirectory": "frontend",
   "redirects": [
     {

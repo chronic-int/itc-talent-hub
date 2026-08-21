@@ -1895,6 +1895,26 @@
   color: var(--publico-texto-corpo);
 }
 
+.texto-artigo ul {
+  display: grid;
+  margin: 0;
+  padding-left: 22px;
+  gap: 8px;
+  color: var(--publico-texto-corpo);
+}
+
+.texto-artigo a {
+  color: var(--laranja-cta-hover);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.texto-artigo a:hover {
+  color: #FFFFFF;
+}
+
 .pagina-aplicacao .texto-artigo p {
   color: var(--dashboard-texto-corpo);
 }

@@ -22,17 +22,27 @@ Não resolver conflitos silenciosamente. Se a decisão alterar materialmente o �
 
 - Ler os documentos relevantes em `docs/rules/`.
 - Rever o estado do Git e preservar alterações existentes.
+- Confirmar o ramo activo com `git branch --show-current` antes da primeira escrita.
 - Confirmar o âmbito autorizado e os critérios de aceitação.
 - Inspeccionar primeiro os ficheiros que serão alterados.
 - Evitar reorganizações não solicitadas.
 
 ## Autorização e Git
 
-- Não criar commits, etiquetas, ramos, remotos ou publicações sem autorização explícita.
+- Não criar commits, etiquetas, remotos, integrações ou publicações sem autorização explícita.
+- Qualquer alteração ao repositório deve ser feita obrigatoriamente num ramo temporário diferente de `main`. Esta regra aplica-se a código, documentação, configuração, testes e recursos.
+- Um pedido explícito para alterar o repositório autoriza apenas a criação ou selecção do ramo temporário necessário para essa tarefa; não autoriza commit, push, merge ou publicação.
+- Se a tarefa começar em `main`, o agente pode efectuar inspecções de leitura, mas deve criar ou seleccionar o ramo temporário antes de modificar qualquer ficheiro.
+- É proibido criar alterações não acompanhadas, preparadas ou confirmadas directamente em `main`.
+- Toda a integração em `main` deve ser feita através de um Pull Request; são proibidos commits, pushes e merges directos em `main`.
+- O Pull Request deve indicar âmbito, riscos, verificações executadas e impacto em segurança ou privacidade, quando aplicável.
+- Um Pull Request só pode ser integrado depois de todas as verificações obrigatórias passarem, todas as conversas de revisão serem resolvidas e pelo menos um colaborador diferente do autor o aprovar.
+- Um agente não pode aprovar o seu próprio Pull Request nem contornar revisões, protecções do ramo ou verificações obrigatórias.
+- `main` destina-se apenas à integração de trabalho aprovado por Pull Request e mediante autorização explícita para o merge.
 - Não modificar configuração Git global.
 - Não reescrever histórico nem eliminar alterações do utilizador.
 - Não acrescentar funcionalidades fora do MVP apenas por parecerem úteis.
-- Manter `main` estável e usar a estratégia de ramos aprovada quando esta estiver activa.
+- Eliminar o ramo temporário depois do merge aprovado, preservando `main` como único ramo permanente.
 
 ## Código
 
