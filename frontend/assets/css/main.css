@@ -83,6 +83,28 @@
   --transicao: 190ms cubic-bezier(0.16, 1, 0.3, 1);
   --contentor: 1240px;
   --altura-navegacao-movel: 72px;
+
+  /* --- 9. SISTEMA «MAPA DE TRAJECTOS» --- */
+  --trajecto-linha-publica: rgba(148, 163, 184, 0.16);
+  --trajecto-linha-publica-activa: rgba(255, 94, 20, 0.56);
+  --trajecto-linha-dashboard: rgba(71, 85, 105, 0.16);
+  --trajecto-linha-dashboard-activa: rgba(255, 94, 20, 0.42);
+  --trajecto-grelha-publica: rgba(148, 163, 184, 0.035);
+  --trajecto-grelha-dashboard: rgba(15, 23, 42, 0.028);
+  --trajecto-ponto: 8px;
+  --trajecto-indice: 42px;
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --espaco-7: 48px;
+  --camada-cabecalho: 100;
+  --camada-navegacao-movel: 450;
+  --camada-folha: 500;
+  --camada-dialogo: 600;
+  --camada-toast: 650;
 }
 
 /* ==========================================================================

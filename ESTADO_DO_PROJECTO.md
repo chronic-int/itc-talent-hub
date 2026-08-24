@@ -23,6 +23,14 @@ Login por perfil
   Admin     -> Visão geral -> Moderação -> Contas sinalizadas -> Auditoria
 ```
 
+## Trabalho preparado para revisão em 22 de Agosto de 2026
+
+O ramo `codex/plano-identidade-premium-global` expande a identidade «Mapa de Trajectos» da landing para as 26 páginas, preservando o contexto público escuro, o espaço autenticado claro, os quatro perfis e a navegação móvel inferior. A entrega acrescenta contexto numerado por rota, cabeçalhos editoriais e operacionais, continuidade visual em métricas e painéis, detalhes em duas colunas, formulários harmonizados, tabelas móveis e uma folha móvel comum para filtros.
+
+A matriz visual foi ensaiada nas 26 páginas a `320 × 568`, `390 × 844` e `1440 × 900`, sem rolagem horizontal inesperada. Foi também corrigida a apresentação das candidaturas dentro do painel persistente quando o cabeçalho não contém o campo de pesquisa específico. O novo teste `tests/verificar_identidade_global.js` protege esta cobertura e integra o comando de construção da Vercel.
+
+Este trabalho ainda não pertence ao ramo `main` e não está publicado. Aguarda revisão, Pull Request e validação da pré-visualização antes da integração.
+
 ## Trabalho concluído no ramo de refinamento mobile
 
 - nova landing premium com conceito artístico próprio, «Mapa de Trajectos do Talento», sem imagens de banco nem aspecto genérico de template;

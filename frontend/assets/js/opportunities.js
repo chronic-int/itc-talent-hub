@@ -184,7 +184,7 @@
     }
 
     function filtrar() {
-      const termo = pesquisa.value.trim().toLocaleLowerCase("pt-PT");
+      const termo = pesquisa?.value.trim().toLocaleLowerCase("pt-PT") || "";
       const resultados = aplicacao.dados.candidaturas.filter((candidatura) => {
         const activa = candidatura.estado !== "Não seleccionada";
         const correspondeEstado = !filtroEstado || (filtroEstado === "activas" ? activa : !activa);
@@ -195,7 +195,7 @@
       vazio.hidden = resultados.length > 0;
     }
 
-    pesquisa.addEventListener("input", filtrar);
+    pesquisa?.addEventListener("input", filtrar);
     document.querySelectorAll("[data-estado-candidaturas]").forEach((tab) => {
       tab.addEventListener("click", () => {
         document.querySelectorAll("[data-estado-candidaturas]").forEach((item) => item.setAttribute("aria-selected", String(item === tab)));

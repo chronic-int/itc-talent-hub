@@ -18,6 +18,7 @@ Consulte:
 - [Plano de redesign premium dos dashboards e da sidebar](docs/planos/PLANO_REDESIGN_PREMIUM_DASHBOARDS_E_SIDEBAR.md)
 - [Plano de publicação do front-end na Vercel e integração futura do back-end](docs/planos/PLANO_PUBLICACAO_VERCEL_FRONTEND_E_INTEGRACAO_BACKEND.md)
 - [Plano de refinamento do design, componentes e experiência mobile app](docs/planos/PLANO_REFINAMENTO_DESIGN_COMPONENTES_E_EXPERIENCIA_MOBILE_APP.md)
+- [Plano de expansão da identidade «Mapa de Trajectos» para todo o site](docs/planos/PLANO_EXPANSAO_IDENTIDADE_MAPA_TRAJECTOS_TODO_SITE.md)
 - [Estado actual do projecto](ESTADO_DO_PROJECTO.md)
 - [Regras para agentes](AGENTS.md)
 - [Regras de design, código, segurança e qualidade](docs/rules/README.md)
@@ -114,11 +115,12 @@ Antes de abrir um Pull Request, executar:
 node tests/verificar_html_css.js
 node tests/verificar_css_componentes.js
 node tests/verificar_navegacao_movel.js
+node tests/verificar_identidade_global.js
 Get-ChildItem frontend/assets/js -Filter *.js | ForEach-Object { node --check $_.FullName }
 git diff --check
 ```
 
-Os dois testes adicionais verificam a integridade das variáveis e blocos CSS, as fundações responsivas, a matriz dos quatro perfis e os contratos de acessibilidade da navegação móvel.
+Os testes adicionais verificam a integridade das variáveis e blocos CSS, as fundações responsivas, a matriz dos quatro perfis, os contratos de acessibilidade da navegação móvel e a aplicação da identidade «Mapa de Trajectos» às 26 páginas.
 
 ## Configuração local futura
 
@@ -135,6 +137,6 @@ Não é necessária instalação para o front-end. A futura aplicação Flask ut
 
 ## Publicação
 
-A demonstração pública está disponível em [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app). A Vercel publica exclusivamente o conteúdo estático de `frontend/` a partir de `main` e executa os três testes estáticos de HTML/CSS, integridade dos componentes e navegação móvel antes de cada Deployment.
+A demonstração pública está disponível em [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app). A Vercel publica exclusivamente o conteúdo estático de `frontend/` a partir de `main` e executa quatro testes estáticos de HTML/CSS, integridade dos componentes, navegação móvel e identidade global antes de cada Deployment.
 
 O repositório permanece privado no GitHub em [`chronic-int/itc-talent-hub`](https://github.com/chronic-int/itc-talent-hub), com `main` como único ramo permanente. O endereço da Vercel é público e contém apenas dados fictícios. O back-end Flask, a base de dados MySQL, a autenticação real, os uploads persistentes e o processamento de formulários no servidor continuam inactivos. Ainda não foi seleccionada uma licença.

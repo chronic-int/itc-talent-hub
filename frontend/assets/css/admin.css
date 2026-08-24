@@ -387,3 +387,62 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* --------------------------------------------------------------------------
+   7. Identidade «Mapa de Trajectos» aplicada a decisões administrativas
+   -------------------------------------------------------------------------- */
+
+.pagina-admin.sistema-trajectos .item-moderacao {
+  position: relative;
+  overflow: hidden;
+  padding-left: 30px;
+}
+
+.pagina-admin.sistema-trajectos .item-moderacao::before {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 14px;
+  width: 1px;
+  background: linear-gradient(var(--trajecto-linha-dashboard-activa), var(--trajecto-linha-dashboard));
+  content: "";
+}
+
+.pagina-admin.sistema-trajectos .item-moderacao::after {
+  position: absolute;
+  top: 26px;
+  left: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--laranja-cta);
+  box-shadow: 0 0 0 4px var(--laranja-suave);
+  content: "";
+}
+
+.pagina-admin.sistema-trajectos .nota-limites {
+  position: relative;
+  overflow: hidden;
+  border-left-color: var(--azul-noite-medio);
+  background:
+    linear-gradient(90deg, rgba(14, 27, 46, 0.035), transparent 36%),
+    #F8FAFC;
+}
+
+.pagina-admin.sistema-trajectos .tabela--auditoria tbody tr:hover {
+  box-shadow: inset 3px 0 0 var(--azul-noite-profundo);
+}
+
+@media (max-width: 720px) {
+  .pagina-admin.sistema-trajectos .item-moderacao {
+    padding-left: 26px;
+  }
+
+  .pagina-admin.sistema-trajectos .item-moderacao::before {
+    left: 11px;
+  }
+
+  .pagina-admin.sistema-trajectos .item-moderacao::after {
+    left: 8px;
+  }
+}

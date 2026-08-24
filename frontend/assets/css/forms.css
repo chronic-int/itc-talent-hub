@@ -557,3 +557,105 @@
   outline: 3px solid var(--laranja-cta);
   outline-offset: 3px;
 }
+
+/* ===========================================================================
+   FORMULÁRIOS NO SISTEMA «MAPA DE TRAJECTOS»
+   ========================================================================== */
+
+.sistema-trajectos .formulario-pagina {
+  position: relative;
+}
+
+.sistema-trajectos .formulario-pagina::before {
+  position: absolute;
+  top: 24px;
+  bottom: 72px;
+  left: -28px;
+  width: 1px;
+  background: linear-gradient(var(--trajecto-linha-dashboard-activa), var(--trajecto-linha-dashboard), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.sistema-trajectos .formulario-seccao {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.sistema-trajectos .formulario-seccao::before {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  color: #94A3B8;
+  content: attr(data-ordem-formulario);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+}
+
+.sistema-trajectos .formulario-seccao::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--azul-noite-profundo), rgba(14, 27, 46, 0.14), transparent);
+  content: "";
+}
+
+.sistema-trajectos .formulario-seccao__titulo {
+  max-width: calc(100% - 50px);
+}
+
+.sistema-trajectos .formulario__grupo input:hover,
+.sistema-trajectos .formulario__grupo select:hover,
+.sistema-trajectos .formulario__grupo textarea:hover {
+  border-color: var(--dashboard-borda-hover);
+}
+
+.sistema-trajectos .auth-acessos-demo {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(var(--trajecto-grelha-publica) 1px, transparent 1px),
+    linear-gradient(90deg, var(--trajecto-grelha-publica) 1px, transparent 1px),
+    rgba(255, 255, 255, 0.035);
+  background-size: 40px 40px;
+}
+
+.sistema-trajectos .auth-acessos-demo::before {
+  position: absolute;
+  top: 61px;
+  right: 12%;
+  left: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--trajecto-linha-publica-activa), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.sistema-trajectos .auth-acesso-demo {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 720px) {
+  .sistema-trajectos .formulario-pagina::before {
+    display: none;
+  }
+
+  .sistema-trajectos .formulario-seccao {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .sistema-trajectos .formulario-seccao__titulo {
+    max-width: calc(100% - 34px);
+  }
+
+  .sistema-trajectos .auth-acessos-demo::before {
+    display: none;
+  }
+}
