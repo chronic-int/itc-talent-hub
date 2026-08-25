@@ -6,6 +6,8 @@ Plataforma profissional interna para a comunidade do Instituto de Transporte e C
 
 O marco estrutural `v0.1` está concluído e o front-end demonstrativo, incluindo as Fases 2 e 3, encontra-se integrado em `main` e publicado na Vercel. A versão actual inclui quatro perfis demonstrativos, painel persistente por perfil, feed profissional, perfis públicos, áreas próprias de empresa e mentor, moderação e auditoria. A autenticação e as permissões continuam a ser simulações do cliente; a persistência, base de dados e autorização real ainda não foram implementadas.
 
+O P0 de conclusão funcional dos dashboards está implementado e validado localmente no ramo `codex/dashboard-p0`, ainda sem Pull Request, integração em `main` ou publicação. Os testes automáticos, HTTP e interactivos passam. A pré-visualização Vercel permanece para revisão no Pull Request e o P1 foi autorizado para desenvolvimento num ramo separado.
+
 Consulte:
 
 - [Plano de execução inicial](docs/planos/PLANO_DE_EXECUCAO_INICIAL.md)
@@ -19,6 +21,7 @@ Consulte:
 - [Plano de publicação do front-end na Vercel e integração futura do back-end](docs/planos/PLANO_PUBLICACAO_VERCEL_FRONTEND_E_INTEGRACAO_BACKEND.md)
 - [Plano de refinamento do design, componentes e experiência mobile app](docs/planos/PLANO_REFINAMENTO_DESIGN_COMPONENTES_E_EXPERIENCIA_MOBILE_APP.md)
 - [Plano de expansão da identidade «Mapa de Trajectos» para todo o site](docs/planos/PLANO_EXPANSAO_IDENTIDADE_MAPA_TRAJECTOS_TODO_SITE.md)
+- [Plano de conclusão dos dashboards funcionais e preparação para Aiven](docs/planos/PLANO_CONCLUSAO_DASHBOARDS_FUNCIONAIS_PROTEGIDOS_E_PREPARACAO_AIVEN.md)
 - [Estado actual do projecto](ESTADO_DO_PROJECTO.md)
 - [Regras para agentes](AGENTS.md)
 - [Regras de design, código, segurança e qualidade](docs/rules/README.md)
@@ -116,11 +119,12 @@ node tests/verificar_html_css.js
 node tests/verificar_css_componentes.js
 node tests/verificar_navegacao_movel.js
 node tests/verificar_identidade_global.js
+node tests/verificar_dashboards_p0.js
 Get-ChildItem frontend/assets/js -Filter *.js | ForEach-Object { node --check $_.FullName }
 git diff --check
 ```
 
-Os testes adicionais verificam a integridade das variáveis e blocos CSS, as fundações responsivas, a matriz dos quatro perfis, os contratos de acessibilidade da navegação móvel e a aplicação da identidade «Mapa de Trajectos» às 26 páginas.
+Os testes adicionais verificam a integridade das variáveis e blocos CSS, as fundações responsivas, a matriz dos quatro perfis, os contratos de acessibilidade da navegação móvel, a identidade «Mapa de Trajectos» e os resumos funcionais P0 dos quatro dashboards.
 
 ## Configuração local futura
 
@@ -137,6 +141,6 @@ Não é necessária instalação para o front-end. A futura aplicação Flask ut
 
 ## Publicação
 
-A demonstração pública está disponível em [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app). A Vercel publica exclusivamente o conteúdo estático de `frontend/` a partir de `main` e executa quatro testes estáticos de HTML/CSS, integridade dos componentes, navegação móvel e identidade global antes de cada Deployment.
+A demonstração pública está disponível em [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app). A Vercel publica exclusivamente o conteúdo estático de `frontend/` a partir de `main` e executa cinco testes estáticos de HTML/CSS, integridade dos componentes, navegação móvel, identidade global e dashboards P0 antes de cada Deployment.
 
 O repositório permanece privado no GitHub em [`chronic-int/itc-talent-hub`](https://github.com/chronic-int/itc-talent-hub), com `main` como único ramo permanente. O endereço da Vercel é público e contém apenas dados fictícios. O back-end Flask, a base de dados MySQL, a autenticação real, os uploads persistentes e o processamento de formulários no servidor continuam inactivos. Ainda não foi seleccionada uma licença.

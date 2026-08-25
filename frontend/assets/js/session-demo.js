@@ -7,6 +7,7 @@
   const chaveModeracao = "itcTalentHubModeracaoDemo";
   const chaveUltimaArea = "itcTalentHubUltimaArea";
   const prefixosAplicacao = ["itcTalentHub", "itc-"];
+  const DURACAO_SESSAO_DEMO_MS = 2 * 60 * 60 * 1000;
   const areasIniciais = {
     estudante: "dashboard",
     empresa: "empresa-dashboard",
@@ -31,13 +32,25 @@
   }
 
   function sessaoValida(sessao) {
-    return Boolean(sessao && sessao.id && sessao.tipo && sessao.nome && sessao.rotaInicial && Object.hasOwn(areasIniciais, sessao.tipo));
+    const expiraEm = Number(sessao?.expiraEm);
+    return Boolean(
+      sessao
+      && sessao.id
+      && sessao.tipo
+      && sessao.nome
+      && sessao.rotaInicial
+      && Object.hasOwn(areasIniciais, sessao.tipo)
+      && Number.isFinite(expiraEm)
+      && Date.now() < expiraEm
+    );
   }
 
   function obterSessao() {
     const sessao = lerJson(chaveSessao, null);
     if (!sessaoValida(sessao)) {
+      const expirou = Number.isFinite(Number(sessao?.expiraEm)) && Date.now() >= Number(sessao.expiraEm);
       sessionStorage.removeItem(chaveSessao);
+      if (expirou) definirFeedback("A sessão demonstrativa expirou. Entra novamente para continuar.");
       return null;
     }
     return sessao;
@@ -56,6 +69,7 @@
   }
 
   function criarSessao(conta) {
+    const criadaEm = Date.now();
     const sessao = {
       id: conta.id,
       tipo: conta.tipo,
@@ -64,7 +78,9 @@
       funcao: conta.funcao,
       rotaInicial: conta.rotaInicial,
       perfilPublicoId: conta.perfilPublicoId || conta.id,
-      demonstrativa: true
+      demonstrativa: true,
+      criadaEm,
+      expiraEm: criadaEm + DURACAO_SESSAO_DEMO_MS
     };
 
     sessionStorage.setItem(chaveSessao, JSON.stringify(sessao));

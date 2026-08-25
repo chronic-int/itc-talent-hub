@@ -77,11 +77,7 @@
     }
   }
 
-  const pedidosMentoria = [
-    { id: 1, nome: "Amélia Mucavele", iniciais: "AM", curso: "Programação de Sistemas", objectivo: "Quero organizar o caso de estudo do MoveMaputo e preparar uma apresentação curta.", tema: "Portfólio", estado: "Pendente" },
-    { id: 2, nome: "Celso Mbanze", iniciais: "CM", curso: "Programação de Sistemas", objectivo: "Preciso de orientação sobre acessibilidade e prioridades para a segunda versão do Campus Link.", tema: "Projecto", estado: "Pendente" },
-    { id: 3, nome: "Nádia Bila", iniciais: "NB", curso: "Gestão de Sistemas", objectivo: "Gostaria de ensaiar a apresentação do StockFlow e receber comentários sobre a narrativa.", tema: "Carreira", estado: "Aceite" }
-  ];
+  const pedidosMentoria = window.dadosDemonstracao?.pedidosMentoria || [];
 
   function renderizarProjectosMentor() {
     const aplicacao = window.ITCTalentHub;
@@ -146,15 +142,38 @@
       const correspondeEstado = filtro === "todos" || pedido.estado.toLocaleLowerCase("pt-PT") === filtro;
       return correspondeTermo && correspondeEstado;
     });
-    lista.replaceChildren(...visiveis.map(criarCartaoPedido));
+    if (visiveis.length) {
+      lista.replaceChildren(...visiveis.map(criarCartaoPedido));
+      return;
+    }
+    const vazio = document.createElement("div");
+    vazio.className = "estado-vazio";
+    const titulo = document.createElement("h2");
+    titulo.textContent = "Nenhum pedido neste filtro";
+    const descricao = document.createElement("p");
+    descricao.textContent = "Altera a pesquisa ou o estado para consultar outros pedidos.";
+    vazio.append(titulo, descricao);
+    lista.replaceChildren(vazio);
   }
 
   function configurarPedidos() {
-    document.querySelector("[data-pesquisa-pedidos]")?.addEventListener("input", renderizarPedidos);
-    document.querySelectorAll("[data-filtro-pedido]").forEach((botao) => botao.addEventListener("click", () => {
-      document.querySelectorAll("[data-filtro-pedido]").forEach((item) => item.classList.toggle("activo", item === botao));
-      renderizarPedidos();
-    }));
+    const pesquisa = document.querySelector("[data-pesquisa-pedidos]");
+    if (pesquisa && pesquisa.dataset.eventoPedidos !== "true") {
+      pesquisa.addEventListener("input", renderizarPedidos);
+      pesquisa.dataset.eventoPedidos = "true";
+    }
+    document.querySelectorAll("[data-filtro-pedido]").forEach((botao) => {
+      if (botao.dataset.eventoPedidos === "true") return;
+      botao.dataset.eventoPedidos = "true";
+      botao.addEventListener("click", () => {
+        document.querySelectorAll("[data-filtro-pedido]").forEach((item) => {
+          const activo = item === botao;
+          item.classList.toggle("activo", activo);
+          item.setAttribute("aria-pressed", String(activo));
+        });
+        renderizarPedidos();
+      });
+    });
     renderizarPedidos();
   }
 

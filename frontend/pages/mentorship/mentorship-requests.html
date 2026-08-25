@@ -8,10 +8,10 @@
 <body class="pagina-aplicacao" data-raiz="../.." data-pagina="mentor-pedidos" data-privada="true" data-perfis="mentor" data-area-autenticada="mentor-pedidos">
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
   <div class="app-shell"><div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
-    <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar pedidos</span><input type="search" maxlength="80" placeholder="Pesquisar pedido" data-pesquisa-pedidos></label></div><div class="app-cabecalho__accoes"><span class="avatar avatar--pequeno" data-utilizador-iniciais>SN</span></div></header>
+    <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button></div><div class="app-cabecalho__accoes"><span class="avatar avatar--pequeno" data-utilizador-iniciais>SN</span></div></header>
     <main class="app-conteudo" id="conteudo">
       <header class="pagina-topo"><div><span class="sobretitulo">Mentoria</span><h1>Pedidos recebidos</h1><p>Aceita apenas pedidos com objectivos claros e dentro da tua disponibilidade.</p></div><a class="botao botao--secundario" href="mentor-dashboard.html">Voltar ao dashboard</a></header>
-      <div class="filtros"><button class="activo" type="button" data-filtro-pedido="todos">Todos</button><button type="button" data-filtro-pedido="pendente">Pendentes</button><button type="button" data-filtro-pedido="aceite">Aceites</button></div>
+      <div class="filtros" aria-label="Filtrar pedidos"><label>Pesquisar <input type="search" maxlength="80" placeholder="Pesquisar pedido" data-pesquisa-pedidos></label><button class="activo" type="button" data-filtro-pedido="todos" aria-pressed="true">Todos</button><button type="button" data-filtro-pedido="pendente" aria-pressed="false">Pendentes</button><button type="button" data-filtro-pedido="aceite" aria-pressed="false">Aceites</button></div>
       <section class="grelha-cartoes" data-lista-pedidos aria-live="polite"></section>
     </main>
   </div>

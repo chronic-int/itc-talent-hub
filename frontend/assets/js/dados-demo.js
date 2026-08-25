@@ -339,9 +339,34 @@ window.dadosDemonstracao = Object.freeze({
     iniciais: "SN",
     area: "Engenharia de Software",
     disponibilidade: "Disponível",
-    pedidosPendentes: 3,
-    sessoesRealizadas: 12
+    pedidosPendentes: 2,
+    sessoesRealizadas: 12,
+    projectosAcompanhados: 7
   },
+  candidatosEmpresa: [
+    { id: 1, nome: "Amélia Mucavele", iniciais: "AM", curso: "Programação de Sistemas", oportunidade: "Desenvolvimento Web", chave: "web", compatibilidade: 92, estado: "Em análise", filtro: "analise" },
+    { id: 3, nome: "Nádia Bila", iniciais: "NB", curso: "Gestão de Sistemas", oportunidade: "Análise de Dados", chave: "dados", compatibilidade: 88, estado: "Entrevista", filtro: "entrevista" },
+    { id: 4, nome: "Celso Mbanze", iniciais: "CM", curso: "Programação de Sistemas", oportunidade: "Desenvolvimento Web", chave: "web", compatibilidade: 84, estado: "Novo", filtro: "novo" },
+    { id: 5, nome: "Lídia Matola", iniciais: "LM", curso: "Telecomunicações", oportunidade: "Análise de Dados", chave: "dados", compatibilidade: 73, estado: "Novo", filtro: "novo" }
+  ],
+  pedidosMentoria: [
+    { id: 1, estudanteId: 1, nome: "Amélia Mucavele", iniciais: "AM", curso: "Programação de Sistemas", objectivo: "Quero organizar o caso de estudo do MoveMaputo e preparar uma apresentação curta.", tema: "Portfólio", estado: "Pendente" },
+    { id: 2, estudanteId: 4, nome: "Celso Mbanze", iniciais: "CM", curso: "Programação de Sistemas", objectivo: "Preciso de orientação sobre acessibilidade e prioridades para a segunda versão do Campus Link.", tema: "Projecto", estado: "Pendente" },
+    { id: 3, estudanteId: 3, nome: "Nádia Bila", iniciais: "NB", curso: "Gestão de Sistemas", objectivo: "Gostaria de ensaiar a apresentação do StockFlow e receber comentários sobre a narrativa.", tema: "Carreira", estado: "Aceite" }
+  ],
+  sessoesMentoria: [
+    { id: 1, estudanteId: 1, nome: "Amélia Mucavele", iniciais: "AM", tema: "Revisão do projecto MoveMaputo", data: "2026-08-27T14:00:00+02:00", estado: "Confirmada" },
+    { id: 2, estudanteId: 3, nome: "Nádia Bila", iniciais: "NB", tema: "Preparação de portfólio", data: "2026-08-29T10:30:00+02:00", estado: "Confirmada" }
+  ],
+  actividadeSemanal: [
+    { dia: "Seg", total: 42 },
+    { dia: "Ter", total: 58 },
+    { dia: "Qua", total: 51 },
+    { dia: "Qui", total: 73 },
+    { dia: "Sex", total: 67 },
+    { dia: "Sáb", total: 84 },
+    { dia: "Dom", total: 62 }
+  ],
   perfisPublicos: [
     { id: 1, tipo: "estudante", nome: "Amélia Mucavele", iniciais: "AM", funcao: "Estudante · Programação de Sistemas", titulo: "Programação de Sistemas · 3.º ano", localizacao: "Maputo, Moçambique", bio: "Construo produtos digitais úteis, orientados para problemas locais e experiências acessíveis.", competencias: ["Python", "JavaScript", "MySQL", "UI/UX"], apreciacoes: 34 },
     { id: 2, tipo: "estudante", nome: "Edson Cossa", iniciais: "EC", funcao: "Estudante · Redes de Computadores", titulo: "Redes de Computadores · 3.º ano", localizacao: "Maputo, Moçambique", bio: "Interesso-me por infra-estrutura, Linux e monitorização de redes em ambientes de aprendizagem.", competencias: ["Redes", "Linux", "Python"], apreciacoes: 19 },

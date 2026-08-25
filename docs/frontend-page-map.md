@@ -2,7 +2,7 @@
 
 ## Estado
 
-O front-end funcional, o refinamento mobile e o redesign artístico da landing estão integrados em `main`. As rotas Flask continuam propostas para integração futura.
+O front-end funcional, o refinamento mobile e o redesign artístico da landing estão integrados em `main`. O P0 de conclusão dos dashboards está implementado no ramo `codex/dashboard-p0`, ainda sem integração ou publicação. As rotas Flask continuam propostas para integração futura.
 
 Quando existe sessão, as páginas funcionais são abertas no `<main>` do dashboard correspondente através de `?area=<nome>`. As páginas anteriores permanecem como entradas públicas ou rotas de compatibilidade e encaminham o utilizador autenticado para a vista interna equivalente.
 
@@ -79,13 +79,14 @@ As permissões no cliente melhoram a demonstração, mas não substituem autoriz
 - `components/sidebar.html`: estrutura comum preenchida por `navigation.js`;
 - `components/mobile-navigation.html`: barra inferior pública, barra por perfil e folha móvel «Mais»;
 - `landing.css`: composição editorial «Mapa de Trajectos do Talento», isolada das restantes páginas públicas;
-- `session-demo.js`: autenticação local, sessão, perfil e protecção visual de rotas;
+- `session-demo.js`: autenticação local, sessão demonstrativa com expiração, perfil e protecção visual de rotas;
+- `dashboard.js`: contrato comum de métricas, actividade, prioridades e estados para os quatro dashboards;
 - `rotas-internas.js`: matriz de áreas partilhadas e áreas específicas por perfil;
 - `area-autenticada.js`: troca do conteúdo central, histórico, foco e compatibilidade das ligações;
 - `feed.js`: renderização e interacções locais do feed;
 - `perfil-publico.js`: campos públicos permitidos, contribuições e apreciação demonstrativa;
-- `company.js`: dashboard e candidatos da empresa;
-- `mentorship.js`: directório, perfil, dashboard e pedidos de mentoria;
+- `company.js`: perfil e pesquisa de candidatos da empresa;
+- `mentorship.js`: directório, perfil e pedidos de mentoria;
 - `admin.js`: moderação, contas sinalizadas e auditoria;
 - `main.js`: componentes, cartões, mensagens, montagem da navegação móvel e controlo acessível das folhas;
 - `navigation.js`: configuração única dos destinos da sidebar, barra inferior, folha «Mais» e título contextual.

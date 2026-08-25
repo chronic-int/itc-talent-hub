@@ -1,12 +1,7 @@
 "use strict";
 
 (function configurarAreaEmpresa() {
-  const candidatos = [
-    { nome: "Amélia Mucavele", iniciais: "AM", curso: "Programação de Sistemas", oportunidade: "Desenvolvimento Web", chave: "web", compatibilidade: 92, estado: "Em análise", filtro: "analise" },
-    { nome: "Nádia Bila", iniciais: "NB", curso: "Gestão de Sistemas", oportunidade: "Análise de Dados", chave: "dados", compatibilidade: 88, estado: "Entrevista", filtro: "entrevista" },
-    { nome: "Celso Mbanze", iniciais: "CM", curso: "Programação de Sistemas", oportunidade: "Desenvolvimento Web", chave: "web", compatibilidade: 84, estado: "Novo", filtro: "novo" },
-    { nome: "Lídia Matola", iniciais: "LM", curso: "Telecomunicações", oportunidade: "Análise de Dados", chave: "dados", compatibilidade: 73, estado: "Novo", filtro: "novo" }
-  ];
+  const candidatos = window.dadosDemonstracao?.candidatosEmpresa || [];
 
   function criarElemento(etiqueta, classe, texto) {
     const elemento = document.createElement(etiqueta);
@@ -70,15 +65,35 @@
     const estado = document.querySelector("[data-filtro-candidato]")?.value || "todos";
     const visiveis = candidatos.filter((item) => (!pesquisa || `${item.nome} ${item.curso}`.toLocaleLowerCase("pt-PT").includes(pesquisa)) && (oportunidade === "todas" || item.chave === oportunidade) && (estado === "todos" || item.filtro === estado));
     lista.replaceChildren(...visiveis.map(criarLinha));
+    const tabela = document.querySelector("[data-tabela-candidatos]");
+    const vazio = document.querySelector("[data-estado-vazio-candidatos]");
+    if (tabela) tabela.hidden = visiveis.length === 0;
+    if (vazio) vazio.hidden = visiveis.length > 0;
     const total = document.querySelector("[data-total-candidatos]");
     if (total) total.textContent = `${visiveis.length} candidato${visiveis.length === 1 ? "" : "s"}`;
   }
 
+  function aplicarPesquisaInicial() {
+    const campo = document.querySelector("[data-pesquisa-candidatos]");
+    if (!campo || campo.dataset.pesquisaInicialAplicada === "true") return;
+    const pesquisa = new URL(window.location.href).searchParams.get("pesquisa");
+    if (pesquisa) campo.value = pesquisa.slice(0, 80);
+    campo.dataset.pesquisaInicialAplicada = "true";
+  }
+
   function iniciar() {
+    aplicarPesquisaInicial();
     renderizarResumo();
     renderizarOportunidades();
     renderizarCandidatos();
-    ["[data-pesquisa-candidatos]", "[data-filtro-oportunidade]", "[data-filtro-candidato]"].forEach((selector) => document.querySelector(selector)?.addEventListener("input", renderizarCandidatos));
+    ["[data-pesquisa-candidatos]", "[data-filtro-oportunidade]", "[data-filtro-candidato]"].forEach((selector) => {
+      const controlo = document.querySelector(selector);
+      if (controlo && controlo.dataset.dashboardEvento !== "true") {
+        controlo.addEventListener("input", renderizarCandidatos);
+        controlo.addEventListener("change", renderizarCandidatos);
+        controlo.dataset.dashboardEvento = "true";
+      }
+    });
     document.querySelector("[data-editar-empresa]")?.addEventListener("click", () => window.ITCTalentHub?.mostrarToast("A edição do perfil será ligada ao back-end; os dados públicos ficam inalterados nesta demonstração."));
   }
 

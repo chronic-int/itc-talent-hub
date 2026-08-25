@@ -1159,3 +1159,25 @@
     transition: none !important;
   }
 }
+
+@media (max-width: 480px) {
+  .metrica__ligacao {
+    padding: 16px;
+  }
+
+  .metrica__ligacao strong {
+    overflow-wrap: anywhere;
+  }
+
+  .item-actividade {
+    flex-wrap: wrap;
+  }
+
+  .item-actividade > span:not(.item-actividade__icone):not(.avatar):not(.estado-candidatura) {
+    min-width: calc(100% - 58px);
+  }
+
+  .item-actividade > .estado-candidatura {
+    margin-left: 54px;
+  }
+}

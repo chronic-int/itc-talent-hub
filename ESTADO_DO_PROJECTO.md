@@ -1,6 +1,18 @@
 # Estado do Projecto — ITC Talent Hub
 
-## Ponto de controlo
+## Ponto de controlo do P0 dos dashboards — 25 de Agosto de 2026
+
+- **Ramo de trabalho:** `codex/dashboard-p0`
+- **Estado:** implementação e validação local concluídas; testes automáticos, sintaxe JavaScript, respostas HTTP e quatro perfis interactivos aprovados
+- **Por validar no Pull Request:** pré-visualização Vercel
+- **P1:** autorizado pelo utilizador depois da validação local do P0
+- **Publicação:** estas alterações ainda não pertencem a `main` nem estão publicadas
+
+O P0 introduz um serviço comum de resumos para Estudante, Empresa, Mentor e Administrador, métricas derivadas, actividade e prioridades accionáveis, estados de carregamento, vazio e erro recuperável, pesquisa específica funcional e identificação honesta da pesquisa global indisponível. A sessão demonstrativa expira ao fim de duas horas e os testes executam a matriz de acesso por perfil. Não foram adicionados back-end, base de dados, credenciais ou ligações à Aiven.
+
+A validação interactiva confirmou as métricas dos quatro perfis, atalhos essenciais, pesquisas e estados vazios, restrição de acesso entre perfis, ausência de erros na consola e ausência de excesso horizontal a `320px`, `421px` e `1440px`. Foram corrigidas as pesquisas de candidatos e pedidos para funcionarem dentro do painel persistente. O código permanece no ramo temporário até ao respectivo Pull Request.
+
+## Ponto de controlo anterior
 
 - **Data:** 21 de Agosto de 2026
 - **Ramo estável publicado:** `main`

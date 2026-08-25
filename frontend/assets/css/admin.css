@@ -38,6 +38,14 @@
   padding: 18px 20px;
 }
 
+.app-conteudo--admin .metrica[data-metrica-dashboard] {
+  padding: 0;
+}
+
+.app-conteudo--admin .metrica__ligacao {
+  padding: 18px 20px;
+}
+
 .app-conteudo--admin .metrica__icone {
   width: 36px;
   height: 36px;
@@ -355,6 +363,14 @@
 
   .app-conteudo--admin .metrica {
     min-height: 100px;
+    padding: 14px 16px;
+  }
+
+  .app-conteudo--admin .metrica[data-metrica-dashboard] {
+    padding: 0;
+  }
+
+  .app-conteudo--admin .metrica__ligacao {
     padding: 14px 16px;
   }
 
