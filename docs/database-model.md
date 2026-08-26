@@ -2,127 +2,164 @@
 
 ## Estado
 
-Este documento descreve o modelo conceptual previsto. Ainda não existe um esquema SQL implementado e as decisões indicadas como pendentes deverão ser confirmadas antes da criação de `database/schema.sql`.
+As decisões estruturais do marco B0 foram fechadas em 26 de Agosto de 2026. Este documento continua conceptual: ainda não existe esquema SQL nem migração. A primeira migração será criada no B1 e deverá corresponder a estas decisões, poder avançar e recuar numa base descartável e receber revisão em Pull Request.
 
-## Entidades principais
+## Convenções aprovadas
 
-### `users`
+- tabelas, colunas, restrições e conceitos de domínio em português, sem acentos, no formato `snake_case`;
+- identificadores internos numéricos, sem confiar no seu carácter previsível para autorizar acesso;
+- datas em UTC, através de `criado_em`, `actualizado_em` e, quando aplicável, `eliminado_em`;
+- texto em `utf8mb4`;
+- estados guardados como valores curtos validados no serviço e por restrições da base de dados;
+- chaves estrangeiras, índices e unicidade definidos na migração, sem cascatas destrutivas implícitas;
+- palavras-passe guardadas apenas como `palavra_passe_hash` produzido por uma biblioteca reconhecida.
+
+## Entidades do primeiro núcleo
+
+### `utilizadores`
 
 Campos previstos:
 
 - `id`;
 - `nome`;
-- `email`;
-- `password_hash`;
-- `role`;
-- `created_at`.
+- `email_normalizado`;
+- `palavra_passe_hash`;
+- `papel`;
+- `estado`;
+- `criado_em`;
+- `actualizado_em`.
 
-Responsabilidade: identidade, autenticação e tipo de acesso comum a todos os utilizadores.
+Valores de `papel`: `estudante`, `empresa`, `mentor` e `administrador`.
 
-### `student_profiles`
+Valores iniciais de `estado`: `activo`, `suspenso` e `banido`. A interface não poderá eliminar fisicamente um utilizador; uma futura anonimização será uma operação administrativa separada e auditada.
 
-Campos previstos:
+### `perfis_estudante`
 
 - `id`;
-- `user_id`;
+- `utilizador_id`;
 - `curso`;
 - `ano`;
-- `bio`;
-- `skills`;
-- `contacto`;
+- `biografia`;
+- `contacto_profissional`;
+- `contacto_publico`;
 - `github_url`;
 - `portfolio_url`;
-- `profile_image`.
+- `imagem_perfil`;
+- `criado_em`;
+- `actualizado_em`.
 
-### `company_profiles`
-
-Campos previstos:
+### `perfis_empresa`
 
 - `id`;
-- `user_id`;
+- `utilizador_id`;
 - `nome_empresa`;
 - `descricao`;
-- `contacto`;
-- `website`.
+- `contacto_profissional`;
+- `contacto_publico`;
+- `website_url`;
+- `criado_em`;
+- `actualizado_em`.
 
-### `mentor_profiles`
-
-Campos previstos:
+### `perfis_mentor`
 
 - `id`;
-- `user_id`;
+- `utilizador_id`;
 - `area`;
 - `experiencia`;
-- `skills`;
-- `bio`;
+- `biografia`;
 - `disponibilidade`;
-- `contacto`.
+- `contacto_profissional`;
+- `contacto_publico`;
+- `criado_em`;
+- `actualizado_em`.
 
-### `projects`
+### `competencias` e associações
 
-Campos previstos:
+As competências serão normalizadas em `competencias`. As relações muitos-para-muitos usarão tabelas como `estudantes_competencias`, `mentores_competencias` e `projectos_competencias`, introduzidas apenas quando o respectivo módulo for implementado. Não serão guardadas listas livres ou JSON sem validação nas entidades principais.
+
+### `projectos`
 
 - `id`;
-- `student_id`;
+- `estudante_id`;
 - `titulo`;
 - `descricao`;
-- `tecnologias`;
-- `repository_url`;
-- `demo_url`;
+- `repositorio_url`;
+- `demonstracao_url`;
 - `imagem`;
-- `created_at`.
+- `estado`;
+- `criado_em`;
+- `actualizado_em`;
+- `eliminado_em`.
 
-### `opportunities`
+Valores iniciais de `estado`: `rascunho`, `publicado` e `arquivado`.
 
-Campos previstos:
+### `oportunidades`
 
 - `id`;
-- `company_id`;
+- `empresa_id`;
 - `titulo`;
 - `descricao`;
 - `tipo`;
 - `requisitos`;
 - `prazo`;
-- `created_at`.
+- `estado`;
+- `criado_em`;
+- `actualizado_em`;
+- `eliminado_em`.
 
-### `applications`
+Valores iniciais de `estado`: `rascunho`, `publicada`, `encerrada` e `arquivada`.
 
-Campos previstos:
+### `candidaturas`
 
 - `id`;
-- `opportunity_id`;
-- `student_id`;
+- `oportunidade_id`;
+- `estudante_id`;
 - `mensagem`;
-- `status`;
-- `created_at`.
+- `estado`;
+- `criado_em`;
+- `actualizado_em`.
+
+Valores de `estado`: `submetida`, `em_analise`, `aceite`, `recusada` e `retirada`. O par `oportunidade_id` e `estudante_id` será único.
+
+### `pedidos_mentoria`
+
+- `id`;
+- `mentor_id`;
+- `estudante_id`;
+- `objectivo`;
+- `estado`;
+- `criado_em`;
+- `actualizado_em`.
+
+Valores de `estado`: `pendente`, `aceite`, `recusado`, `cancelado` e `concluido`. Não poderá existir mais de um pedido activo para o mesmo mentor, estudante e objectivo normalizado.
+
+### `sessoes_utilizador`
+
+A autenticação usará uma sessão persistida no servidor. O navegador receberá apenas um identificador opaco, aleatório e protegido por cookie. A tabela guardará o hash desse identificador, o utilizador, criação, expiração, revogação e os metadados mínimos necessários para segurança. O logout e a suspensão de uma conta deverão invalidar sessões no servidor.
+
+### `registos_auditoria`
+
+Os eventos administrativos e de segurança serão acrescentados, nunca editados pela interface. A retenção mínima será de 180 dias no ambiente de demonstração, sujeita a arquivo ou remoção controlada por uma rotina futura. Não serão registadas palavras-passe, identificadores de sessão, contactos privados ou corpos completos de pedidos.
 
 ## Relações previstas
 
 ```text
-users 1---1 student_profiles 1---N projects
-users 1---1 company_profiles 1---N opportunities
-users 1---1 mentor_profiles
-student_profiles 1---N applications N---1 opportunities
+utilizadores 1---1 perfis_estudante 1---N projectos
+utilizadores 1---1 perfis_empresa   1---N oportunidades
+utilizadores 1---1 perfis_mentor
+perfis_estudante 1---N candidaturas N---1 oportunidades
+perfis_estudante 1---N pedidos_mentoria N---1 perfis_mentor
+utilizadores 1---N sessoes_utilizador
 ```
 
-## Regras mínimas previstas
+## Privacidade, remoção e ficheiros
 
-- `users.email` deve ser único;
-- cada perfil especializado deve pertencer a um único utilizador;
-- cada projecto deve pertencer a um estudante;
-- cada oportunidade deve pertencer a uma empresa;
-- o par `opportunity_id` e `student_id` deve ser único em `applications`;
-- as chaves estrangeiras devem impedir referências inválidas;
-- palavras-passe nunca devem ser guardadas em texto simples;
-- as consultas da aplicação devem ser parametrizadas.
+- contactos profissionais são privados por omissão e apenas aparecem publicamente quando `contacto_publico` estiver activo;
+- a API selecciona explicitamente os campos públicos e nunca devolve o modelo persistente completo;
+- projectos e oportunidades usam remoção lógica; operações administrativas não apagam conteúdo relacionado em cascata;
+- limites, tipos e armazenamento de imagens ficam adiados até existir armazenamento de objectos aprovado; a base de dados guardará apenas referências;
+- dados de demonstração serão fictícios, mínimos e criados por uma rotina idempotente separada.
 
-## Decisões pendentes
+## Decisões que pertencem ao B1
 
-- formato e valores permitidos para `role`;
-- formato e estados permitidos para candidaturas;
-- armazenamento de competências como texto ou através de tabelas normalizadas;
-- política de remoção para utilizadores e conteúdo relacionado;
-- regras de visibilidade de contactos;
-- limites e formatos de imagens;
-- campos `updated_at` e outros elementos de auditoria;
-- convenção final dos nomes em português ou inglês na base de dados.
+O B1 ainda terá de transformar este modelo em tipos, comprimentos, índices, restrições e transições exactas. Qualquer alteração conceptual exige actualizar primeiro este documento e obter revisão, antes de gerar uma nova migração.

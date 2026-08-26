@@ -1,5 +1,16 @@
 # Estado do Projecto — ITC Talent Hub
 
+## Ponto de controlo B0 do back-end — 26 de Agosto de 2026
+
+- **Ramo de trabalho:** `codex/backend-foundation`
+- **Estado:** implementação local concluída; 12 testes Python, dependências, compilação, browser e verificações do front-end aprovados
+- **Âmbito:** fábrica Flask, configuração por ambiente, MySQL preparado, erros seguros, saúde, prontidão, testes e decisões do modelo
+- **Aiven:** nenhum serviço, credencial ou tabela criado
+- **Publicação:** sem alteração à Vercel e sem integração com o front-end público
+- **P1 do dashboard:** trabalho isolado e preservado para retoma posterior
+
+O contrato futuro usa `/api/v1/*` sob a mesma origem do front-end, com encaminhamento para um serviço Flask separado. A escolha e criação desse alojamento continuam sujeitas a decisão externa própria. O endpoint de saúde respondeu com `200`; a prontidão devolveu o `503` público esperado sem MySQL local. O B0 não implementa utilizadores, autenticação, permissões, migrações ou dados reais; esses elementos pertencem ao B1.
+
 ## Ponto de controlo do P0 dos dashboards — 25 de Agosto de 2026
 
 - **Ramo de trabalho:** `codex/dashboard-p0`

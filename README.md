@@ -8,6 +8,8 @@ O marco estrutural `v0.1` está concluído e o front-end demonstrativo, incluind
 
 O P0 de conclusão funcional dos dashboards está implementado e validado localmente no ramo `codex/dashboard-p0`, ainda sem Pull Request, integração em `main` ou publicação. Os testes automáticos, HTTP e interactivos passam. A pré-visualização Vercel permanece para revisão no Pull Request e o P1 foi autorizado para desenvolvimento num ramo separado.
 
+O marco B0 do back-end está concluído e validado localmente no ramo `codex/backend-foundation`. Esta fundação acrescenta a fábrica Flask, configuração por ambiente, ligação MySQL preparada, respostas de erro seguras, testes e endpoints operacionais. Ainda não activa autenticação, tabelas, Aiven ou comunicação do front-end publicado com a API.
+
 Consulte:
 
 - [Plano de execução inicial](docs/planos/PLANO_DE_EXECUCAO_INICIAL.md)
@@ -22,6 +24,8 @@ Consulte:
 - [Plano de refinamento do design, componentes e experiência mobile app](docs/planos/PLANO_REFINAMENTO_DESIGN_COMPONENTES_E_EXPERIENCIA_MOBILE_APP.md)
 - [Plano de expansão da identidade «Mapa de Trajectos» para todo o site](docs/planos/PLANO_EXPANSAO_IDENTIDADE_MAPA_TRAJECTOS_TODO_SITE.md)
 - [Plano de conclusão dos dashboards funcionais e preparação para Aiven](docs/planos/PLANO_CONCLUSAO_DASHBOARDS_FUNCIONAIS_PROTEGIDOS_E_PREPARACAO_AIVEN.md)
+- [Plano de desenvolvimento do back-end Flask e integração com Aiven MySQL](docs/planos/PLANO_DESENVOLVIMENTO_BACKEND_FLASK_AIVEN.md)
+- [Arquitectura do back-end](docs/arquitectura-backend.md)
 - [Estado actual do projecto](ESTADO_DO_PROJECTO.md)
 - [Regras para agentes](AGENTS.md)
 - [Regras de design, código, segurança e qualidade](docs/rules/README.md)
@@ -70,7 +74,7 @@ Perfil -> Projectos -> Oportunidades -> Candidaturas -> Mentoria
 - **Base de dados:** MySQL Server;
 - **Administração da base de dados:** MySQL Workbench.
 
-O front-end utiliza actualmente apenas HTML, CSS e JavaScript, sem dependências externas. Flask e MySQL continuam planeados para a fase de integração.
+O front-end utiliza actualmente apenas HTML, CSS e JavaScript, sem dependências externas. Flask possui agora uma fundação local isolada; MySQL, autenticação e integração funcional com o front-end entram nos marcos seguintes.
 
 ## Regras do projecto
 
@@ -110,6 +114,10 @@ Depois, abrir `http://127.0.0.1:8765/pages/index.html` ou `http://127.0.0.1:8765
 
 As quatro contas utilizam identidades e credenciais exclusivamente demonstrativas. As palavras-passe não são registadas na documentação do repositório; devem ser partilhadas directamente no ponto de controlo de testes.
 
+## Execução local do back-end
+
+As instruções de criação do ambiente, configuração, arranque e testes encontram-se em [`backend/README.md`](backend/README.md). A rota `/api/v1/saude` não depende da base de dados; `/api/v1/pronto` confirma a ligação MySQL sem expor detalhes da falha.
+
 ## Verificação local
 
 Antes de abrir um Pull Request, executar:
@@ -130,7 +138,7 @@ Os testes adicionais verificam a integridade das variáveis e blocos CSS, as fun
 
 O ficheiro `.env.example` documenta variáveis previstas, sem conter credenciais reais. Quando a aplicação for criada, cada membro deverá copiar esse modelo para `.env` e preencher apenas valores locais. O ficheiro `.env` está excluído do Git.
 
-Não é necessária instalação para o front-end. A futura aplicação Flask utilizará as variáveis documentadas em `.env.example`.
+Não é necessária instalação para o front-end. A aplicação Flask utiliza as variáveis documentadas em `.env.example`; os testes do B0 não exigem MySQL nem Aiven.
 
 ## Segurança e privacidade
 
