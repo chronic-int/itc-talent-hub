@@ -1,0 +1,14 @@
+.env
+.env.*
+secrets/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+docs/
+backend/tests/
+uploads/
+migrations/

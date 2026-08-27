@@ -1,5 +1,30 @@
 # Estado do Projecto — ITC Talent Hub
 
+## Ponto de controlo B1 e endurecimento — 27 de Agosto de 2026
+
+- **Ramo de trabalho:** `codex/backend-database`
+- **Base do trabalho:** B0 fechado no commit `a24caa1`
+- **Estado:** esquema, autenticação e endurecimento implementados; alterações ainda sem commit, Pull Request ou Preview
+- **Aiven:** MySQL 8.4.8 gratuito, base lógica `itc_talent_hub`, utilizador de aplicação `itc_app` e ligação TLS com CA local ignorado pelo Git
+- **Esquema:** 15 tabelas de domínio e `alembic_version`, na revisão `95f677cb87f3`
+- **Administrador:** uma conta activa, com hash `scrypt` e troca de palavra-passe obrigatória; o segredo temporário local já não corresponde ao hash remoto e não será reutilizado
+- **Autenticação:** registo, login, sessão actual, troca de palavra-passe e logout implementados no servidor
+- **Integração Vercel:** entrada WSGI, encaminhamento `/api/v1/*` e exclusão de segredos preparados somente para Preview; Production não foi alterada
+
+O esquema cobre utilizadores, três perfis, competências, projectos, oportunidades, candidaturas, pedidos de mentoria, sessões opacas, limites de autenticação e auditoria. As chaves estrangeiras usam `RESTRICT`, projectos e oportunidades possuem remoção lógica, contactos são privados por omissão e tokens de sessão e CSRF são persistidos apenas como hash.
+
+As duas migrações foram validadas em avanço e recuo numa base SQLite descartável, compiladas para o dialecto MySQL e aplicadas ao Aiven. A revisão remota `95f677cb87f3`, a ausência de diferenças de esquema e a prontidão `200` foram confirmadas. A autenticação usa consultas parametrizadas, hash `scrypt`, sessão opaca com 120 minutos, CSRF de dupla submissão, cookies seguros em produção, limite persistente de cinco falhas e auditoria sem segredos.
+
+Foram aprovados 44 testes Python, os cinco contratos estáticos do front-end, a compilação Python, o JSON da Vercel, `pip check` e a auditoria OSV das dependências fixadas, sem vulnerabilidades conhecidas.
+
+Limitações antes de produção:
+
+- a instância gratuita apresenta latência e timeouts intermitentes no handshake TLS;
+- o Aiven mantém a lista de IP aberta e concede privilégios de serviço com âmbito global ao `itc_app`; é necessário restringir rede e privilégios quando o alojamento do back-end possuir saída estável;
+- a nova palavra-passe administrativa ainda deve ser confirmada através de um login válido; não se farão novas tentativas com a credencial temporária obsoleta;
+- os ficheiros locais de credenciais devem ser removidos somente depois de a rotação da conta administrativa e do utilizador `itc_app` estar confirmada;
+- o commit, o push e a Preview Vercel dependem de autorização explícita e das variáveis secretas configuradas apenas no ambiente Preview.
+
 ## Ponto de controlo B0 do back-end — 26 de Agosto de 2026
 
 - **Ramo de trabalho:** `codex/backend-foundation`

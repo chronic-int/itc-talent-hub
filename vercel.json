@@ -2,6 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "node tests/verificar_html_css.js && node tests/verificar_css_componentes.js && node tests/verificar_navegacao_movel.js && node tests/verificar_identidade_global.js && node tests/verificar_dashboards_p0.js",
   "outputDirectory": "frontend",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/v1/:path*",
+      "destination": "/api/index"
+    }
+  ],
   "redirects": [
     {
       "source": "/",

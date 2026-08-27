@@ -8,7 +8,7 @@ O marco estrutural `v0.1` está concluído e o front-end demonstrativo, incluind
 
 O P0 de conclusão funcional dos dashboards está implementado e validado localmente no ramo `codex/dashboard-p0`, ainda sem Pull Request, integração em `main` ou publicação. Os testes automáticos, HTTP e interactivos passam. A pré-visualização Vercel permanece para revisão no Pull Request e o P1 foi autorizado para desenvolvimento num ramo separado.
 
-O marco B0 do back-end está concluído e validado localmente no ramo `codex/backend-foundation`. Esta fundação acrescenta a fábrica Flask, configuração por ambiente, ligação MySQL preparada, respostas de erro seguras, testes e endpoints operacionais. Ainda não activa autenticação, tabelas, Aiven ou comunicação do front-end publicado com a API.
+O marco B0 do back-end foi fechado no commit `a24caa1`. O B1 e o endurecimento estão implementados no ramo `codex/backend-database`, com 15 tabelas de domínio, duas migrações reversíveis aplicadas ao Aiven e autenticação HTTP protegida por sessão opaca, CSRF e limitação persistente. A entrada da API para uma Preview Vercel está preparada, mas estas alterações ainda aguardam commit, Pull Request e configuração segura das variáveis Preview. O front-end publicado continua demonstrativo e não consome a API real.
 
 Consulte:
 
@@ -74,7 +74,7 @@ Perfil -> Projectos -> Oportunidades -> Candidaturas -> Mentoria
 - **Base de dados:** MySQL Server;
 - **Administração da base de dados:** MySQL Workbench.
 
-O front-end utiliza actualmente apenas HTML, CSS e JavaScript, sem dependências externas. Flask possui agora uma fundação local isolada; MySQL, autenticação e integração funcional com o front-end entram nos marcos seguintes.
+O front-end utiliza actualmente apenas HTML, CSS e JavaScript, sem dependências externas. Flask possui modelos, migrações e o núcleo real de autenticação; a integração funcional das vistas e dos quatro perfis com a API entra no B2.
 
 ## Regras do projecto
 
@@ -138,7 +138,7 @@ Os testes adicionais verificam a integridade das variáveis e blocos CSS, as fun
 
 O ficheiro `.env.example` documenta variáveis previstas, sem conter credenciais reais. Quando a aplicação for criada, cada membro deverá copiar esse modelo para `.env` e preencher apenas valores locais. O ficheiro `.env` está excluído do Git.
 
-Não é necessária instalação para o front-end. A aplicação Flask utiliza as variáveis documentadas em `.env.example`; os testes do B0 não exigem MySQL nem Aiven.
+Não é necessária instalação para o front-end. A aplicação Flask utiliza as variáveis documentadas em `.env.example`; os testes do back-end usam SQLite descartável e não exigem MySQL nem Aiven.
 
 ## Segurança e privacidade
 
@@ -149,6 +149,6 @@ Não é necessária instalação para o front-end. A aplicação Flask utiliza a
 
 ## Publicação
 
-A demonstração pública está disponível em [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app). A Vercel publica exclusivamente o conteúdo estático de `frontend/` a partir de `main` e executa cinco testes estáticos de HTML/CSS, integridade dos componentes, navegação móvel, identidade global e dashboards P0 antes de cada Deployment.
+A demonstração pública está disponível em [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app). A Vercel publica o conteúdo estático de `frontend/` a partir de `main` e executa cinco testes estáticos antes de cada Deployment. No ramo de back-end, a configuração prepara adicionalmente `/api/v1/*` como Flask Function para validação isolada em Preview.
 
-O repositório permanece privado no GitHub em [`chronic-int/itc-talent-hub`](https://github.com/chronic-int/itc-talent-hub), com `main` como único ramo permanente. O endereço da Vercel é público e contém apenas dados fictícios. O back-end Flask, a base de dados MySQL, a autenticação real, os uploads persistentes e o processamento de formulários no servidor continuam inactivos. Ainda não foi seleccionada uma licença.
+O repositório permanece privado no GitHub em [`chronic-int/itc-talent-hub`](https://github.com/chronic-int/itc-talent-hub), com `main` como único ramo permanente. O endereço de Production continua público e contém apenas dados fictícios. A API Flask e a base Aiven permanecem fora da Production até a Preview, as variáveis secretas e os fluxos B2 serem aprovados. Uploads persistentes ainda não estão implementados. Ainda não foi seleccionada uma licença.

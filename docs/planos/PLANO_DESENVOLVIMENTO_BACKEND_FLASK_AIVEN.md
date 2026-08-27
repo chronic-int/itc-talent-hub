@@ -415,6 +415,8 @@ Produção deverá falhar no arranque se faltar um segredo ou configuração obr
 
 **Saída:** sessão real e autorização mínima no servidor.
 
+**Resultado em 27 de Agosto de 2026:** concluído no ramo `codex/backend-database`. As revisões `fbcb20d67bdd` e `95f677cb87f3` estão aplicadas ao Aiven; registo, login, sessão actual, troca de palavra-passe e logout possuem testes positivos e negativos. O commit, o Pull Request e a Preview continuam pendentes de autorização e configuração externa.
+
 ### B2 — Perfis
 
 - consultar e editar o perfil autenticado;
