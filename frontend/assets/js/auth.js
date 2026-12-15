@@ -105,7 +105,7 @@
 
         sessao = resultado.sessao;
       } else {
-        const perfil = formulario.elements.perfil?.value || "estudante";
+        const perfil = formulario.elements.perfil?.value || "talento";
         sessao = sessaoDemo?.criarSessaoTemporaria(formulario.elements.nome.value.trim(), perfil);
       }
 

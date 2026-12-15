@@ -1,5 +1,7 @@
 # ITC Talent Hub — Guia de Design UI/UX
 
+> **Referência histórica — não usar como especificação actual.** Este guia antecede o alinhamento dos perfis e a identidade institucional aprovada. Exemplos de mentoria, feed/comunidade, tecnologias ou paletas antigas não pertencem ao âmbito actual. Os perfis, funcionalidades e estado vigentes estão em `ESTADO_DO_PROJECTO.md` e `docs/features.md`; a identidade visual vigente está em `docs/rules/DESIGN.md`. O conteúdo original é preservado apenas como registo histórico.
+
 ## 1. Objetivo Visual
 
 O **ITC Talent Hub** deve ter uma identidade moderna, tecnológica e profissional, inspirada no estilo visual da referência fornecida.

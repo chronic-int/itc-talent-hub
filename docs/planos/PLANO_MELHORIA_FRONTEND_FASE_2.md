@@ -1,5 +1,9 @@
 # Plano de Melhoria do Front-end - Fase 2
 
+> **Registo histórico — não é especificação vigente.** Este plano preserva o âmbito e as decisões da Fase 2 histórica. As referências a quatro perfis, Mentor, feed, mentoria e Flask estão suplantadas pelas decisões actuais. Consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md), [o âmbito funcional](../features.md) e [a preparação de integração PHP/MySQL](../frontend-handoff.md). A sua “Fase 2” não define a Fase 2B actual.
+
+> **Nota de estado — Fase 1:** este plano é histórico. As referências a Flask abaixo descrevem a proposta anterior e estão ultrapassadas; a decisão actual para o backend futuro é PHP + MySQL. Nenhuma integração é implementada nesta fase.
+
 ## Estado
 
 **Aprovado e executado em 14 de Agosto de 2026.** A regularização Git foi autorizada e concluída: o front-end inicial foi registado em `feature/frontend`, integrado em `develop` e a Fase 2 foi desenvolvida em `feature/frontend-perfis-feed`. A implementação desta fase permanece sem commit para revisão do ponto de controlo.

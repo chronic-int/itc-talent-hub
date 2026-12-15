@@ -1,5 +1,9 @@
 # Plano de Execução do Front-end - ITC Talent Hub
 
+> **Registo histórico — não é especificação vigente.** Este plano preserva o âmbito e as decisões da altura; referências a perfis, funcionalidades ou tecnologia que divirjam do estado actual estão suplantadas. Consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md), [o âmbito funcional](../features.md) e [a preparação de integração PHP/MySQL](../frontend-handoff.md). O estado de aprovação abaixo é também um registo histórico; este plano não autoriza novo trabalho.
+
+> **Nota de estado — Fase 1:** este plano é histórico. As referências a Flask abaixo descrevem a proposta anterior e estão ultrapassadas; a decisão actual para o backend futuro é PHP + MySQL. Nenhuma integração é implementada nesta fase.
+
 ## Estado
 
 **Executado e a aguardar aprovação do ponto de controlo final.** O desenvolvimento prioritário do front-end foi autorizado e executado em 14 de Agosto de 2026 no ramo `feature/frontend`. O código permanece sem commit próprio até à revisão do resultado.

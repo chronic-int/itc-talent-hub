@@ -101,7 +101,7 @@ Validar no servidor:
 - tipo de utilizador;
 - propriedade do recurso;
 - estado da operação;
-- relação entre estudante, empresa, oportunidade e candidatura.
+- relação entre TALENTO, EMPRESA, oportunidade e candidatura.
 
 Esconder um botão não substitui autorização. Cada rota deve impedir acesso indevido directamente.
 

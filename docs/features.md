@@ -2,7 +2,7 @@
 
 ## Objectivo
 
-Manter o projecto concentrado num fluxo completo e demonstrável, evitando funcionalidades que aumentem o risco sem reforçar o valor principal da apresentação.
+Manter o projecto concentrado no fluxo de empregabilidade e portfólios digitais do ITC, alinhado aos perfis TALENTO, EMPRESA e ADMINISTRADOR. Os visitantes continuam a poder consultar páginas públicas sem autenticação.
 
 ## Núcleo obrigatório
 
@@ -11,19 +11,19 @@ Manter o projecto concentrado num fluxo completo e demonstrável, evitando funci
 - registo de utilizador;
 - login e logout;
 - sessão autenticada;
-- controlo de acesso por tipo de utilizador;
+- controlo demonstrativo de acesso por perfil;
 - protecção das páginas privadas.
 
 ### Perfis
 
 - visualização e edição do perfil;
-- informação específica para estudante, empresa e mentor;
+- informação específica para TALENTO e EMPRESA;
 - competências, biografia e ligações profissionais;
 - imagem de perfil, se o tempo e a estabilidade permitirem.
 
 ### Projectos
 
-- publicação por estudantes;
+- publicação por TALENTO;
 - listagem e página individual;
 - edição e remoção pelo proprietário;
 - título, resumo, descrição, tecnologias e ligações relevantes.
@@ -37,60 +37,43 @@ Manter o projecto concentrado num fluxo completo e demonstrável, evitando funci
 
 ### Candidaturas
 
-- candidatura de estudante a uma oportunidade;
-- prevenção de candidaturas duplicadas;
-- área de candidaturas do estudante;
+- candidatura de TALENTO a uma oportunidade;
+- área de candidaturas de TALENTO;
 - área de candidatos da empresa;
 - actualização do estado da candidatura.
 
-### Mentoria
+### Administração
 
-- directório de mentores;
-- perfil individual;
-- área, experiência, competências e disponibilidade;
-- contacto ou pedido simples, sem chat em tempo real.
+- painel geral de administração;
+- moderação demonstrativa de projectos e oportunidades;
+- gestão de contas sinalizadas;
+- consulta de auditoria.
 
 ### Experiência de utilização
 
-- navegação coerente;
+- navegação responsiva;
 - mensagens de sucesso e erro;
 - estados vazios;
 - formulários validados;
 - apresentação responsiva em computador, tablet e smartphone.
 
-## Funcionalidades secundárias
+## Limites desta fase
 
-Só deverão avançar depois de o núcleo estar integrado, testado e estável:
+- sessão, dados e acções são simulados no navegador;
+- não existe integração PHP, MySQL ou API;
+- não existe persistência definitiva;
+- as permissões do cliente não substituem autorização no servidor;
+- não está incluída alteração à estrutura da base de dados.
 
-- pesquisa de projectos e oportunidades;
-- filtros por curso, área ou competência;
-- favoritos;
-- uploads melhorados;
-- painel administrativo mais completo.
-
-## Fora do MVP
-
-- chat em tempo real;
-- seguidores, likes e comentários avançados;
-- feed inteligente e notificações em tempo real;
-- Inteligência Artificial, recomendações ou correspondência automática;
-- videoconferência;
-- aplicação móvel nativa;
-- integração com sistemas académicos do ITC.
+Feed/comunidade, mentoria, chat, notificações em tempo real, recomendações automáticas, videoconferência, aplicação móvel nativa e integração com sistemas académicos do ITC ficam fora do âmbito actual.
 
 ## Fluxo de aceitação principal
 
 O MVP deve permitir demonstrar, sem interrupções:
 
-1. registar um utilizador;
-2. iniciar sessão;
-3. criar ou editar um perfil;
-4. publicar e consultar um projecto;
-5. publicar e consultar uma oportunidade;
-6. apresentar uma candidatura;
-7. permitir que a empresa consulte a candidatura;
-8. consultar um mentor.
-
-## Regra de contingência
-
-Se o prazo estiver em risco, cortar primeiro favoritos, uploads avançados, pesquisa, filtros e administração avançada. Nunca cortar autenticação, perfis, projectos, oportunidades, candidaturas ou directório de mentores.
+1. Consultar projectos e oportunidades públicas.
+2. Registar ou iniciar sessão como TALENTO.
+3. Completar o perfil e publicar um projecto.
+4. Consultar uma oportunidade e apresentar candidatura.
+5. Iniciar sessão como EMPRESA e acompanhar candidatos.
+6. Iniciar sessão como ADMINISTRADOR e rever conteúdo ou consultar auditoria.

@@ -6,7 +6,7 @@ O ITC Talent Hub deve ser moderno, profissional, tecnológico, intuitivo e visua
 
 Regra principal:
 
-> Design de Assinatura Única: Coeso, limpo, tecnológico, com Preto refinado, Azul-escuro estrutural, Laranja vibrante como acento de destaque e Branco anti-fadiga nos dashboards.
+> Identidade institucional: usar o azul e o preto amostrados do logótipo oficial, com superfícies claras, texto legível e estados interactivos consistentes. As variantes de hover, foco e superfície são tons derivados para a interface, não cores oficiais.
 
 Quando houver dúvida entre acrescentar um efeito e simplificar, simplificar.
 
@@ -14,48 +14,42 @@ Quando houver dúvida entre acrescentar um efeito e simplificar, simplificar.
 
 ## Identidade Própria e Coesão por Contexto
 
-A plataforma divide-se em **dois contextos intencionais e 100% coesos**:
+A plataforma divide-se em **dois contextos intencionais e coesos**, ambos de base clara:
 
-1. **Contexto Público (Landing Page, Projectos, Oportunidades, Mentoria, Detalhes, Login e Registo):**
-   * Tema escuro contínuo de prestígio (*Obsidian Tech Dark* — `#060913` a `#0C1222`).
-   * A navbar, o cabeçalho, a barra de pesquisa/filtros, os cartões e o rodapé pertencem ao mesmo fluxo escuro, fluido e tecnológico.
-   * **PROIBIDO o efeito "zebra" (faixas brancas intercaladas com blocos escuros na mesma página).**
+1. **Contexto Público (Landing Page, Projectos, Oportunidades, Detalhes, Login e Registo):**
+   * Fundo branco ou neutro claro, com cartões e formulários de superfície branca.
+   * Azul institucional nos CTAs, destaques, links activos e indicadores de foco.
+   * Preto institucional nos títulos e texto principal; texto secundário em cinza acessível.
 
-2. **Contexto Autenticado (Dashboards de Estudante, Empresa, Mentor e Administrador):**
-   * Espaço de trabalho ergonómico e anti-fadiga (*Clean Professional Workspace* — Fundo `#F8FAFC`).
-   * Sidebar estrutural fixa em Azul-Noite (`#080E1A`) com indicador activo em Laranja (`#FF5E14`).
-   * Cartões de métricas, tabelas e feed em branco puro (`#FFFFFF`) com elevação suave e bordas sutis (`#E2E8F0`).
+2. **Contexto Autenticado (Dashboards de TALENTO, EMPRESA e ADMINISTRADOR):**
+   * Espaço de trabalho ergonómico (*Clean Professional Workspace* — fundo `#F7F8FC`).
+   * Sidebar institucional em azul `#364C93`, com texto claro e estado activo distinguível.
+   * Cartões de métricas e tabelas em branco (`#FFFFFF`) com elevação suave e bordas subtis.
+
+O logótipo oficial deve ser apresentado sem alterações, mantendo a proporção original. Em superfícies azuis, usar uma base branca atrás do ficheiro para preservar a leitura do símbolo e da identificação preta.
 
 Evitar totalmente o aspecto de template SaaS genérico, blocos desconectados, portal escolar antigo ou cópia do LinkedIn.
 
 ---
 
-## Paleta de Cores e Proporção 60-30-10
+## Paleta de Cores
 
-| Família | Token / Cor | Proporção | Utilização Principal |
-|---|---|---|---|
-| **Pretos & Obsidian** | `#060913`, `#0C1222` | 60% (Público) | Fundo contínuo de páginas públicas, hero, cartões escuros e rodapé |
-| **Branco & Off-White** | `#FFFFFF`, `#F8FAFC` | 60% (Dashboards) | Fundo de trabalho dos dashboards, cartões brancos e painéis de dados |
-| **Azul-Escuro (Navy)** | `#080E1A`, `#0E1B2E` | 30% (Estrutura) | Sidebar lateral fixa, arcos de profundidade e contraste estrutural |
-| **Laranja Vibrante** | `#FF5E14`, `#FF7533` | 10% (Acento) | **Exclusivo:** CTAs principais, item activo da sidebar, glow de foco e badges de alta prioridade |
-| **Neutros de Suporte** | `#F1F5F9`, `#475569` | Neutros | Fundo e texto de tags de tecnologias e botões secundários |
-
-```text
-REGRA DOS 10% DE LARANJA:
-O Laranja é a cor mais quente e potente do sistema.
-DEVE ser reservado estritamente para acções de conversão (Criar conta, Publicar, Candidatar, Salvar)
-e indicadores de foco/activo. NUNCA espalhar laranja por todas as tags e ícones secundários.
-```
+| Família | Cor | Origem / utilização |
+|---|---|---|
+| Azul institucional | `#364C93` | Amostrado do logótipo; CTAs, links activos, indicadores e sidebar |
+| Preto institucional | `#221E1E` | Amostrado do logótipo; títulos e texto principal |
+| Superfícies | `#FFFFFF`, `#F7F8FC` | Base clara das páginas, cartões e áreas de trabalho |
+| Neutros | `#475569`, `#64748B`, `#E2E6F0` | Texto secundário, metadados e limites |
+| Estados | tokens semânticos de sucesso, aviso e erro | Reservados para comunicar estados, sem competir com a marca |
 
 ---
 
 ## Gradientes, Sombras e Brilho
 
 - Utilizar gradientes apenas como apoio à hierarquia e profundidade.
-- Reservar o arco luminoso e o glow principal para o hero e para o botão CTA primário.
+- Manter gradientes e sombras discretos; reservar o azul para hierarquia e estados interactivos.
 - Manter sombras discretas e coerentes com a elevação:
-  - Modo escuro: bordas sutis `rgba(255, 255, 255, 0.08)` e fundos translúcidos com `backdrop-filter`.
-  - Modo claro: sombras suaves `0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(15,23,42,0.04)`.
+  - Usar sombras suaves e limites neutros sobre superfícies claras.
 - Não aplicar brilho nem neon excessivo a todos os componentes.
 
 ---
@@ -65,8 +59,7 @@ e indicadores de foco/activo. NUNCA espalhar laranja por todas as tags e ícones
 - Família principal: Inter, com alternativas sans-serif do sistema.
 - Títulos fortes, curtos e com entrelinha controlada.
 - Corpo entre 14 e 16 px, conforme contexto e dispositivo.
-- No modo público escuro: Títulos em branco puro (`#FFFFFF`), texto secundário em `#94A3B8`.
-- No modo dashboard claro: Títulos em preto-ardósia (`#0F172A`), texto secundário em `#334155`, metadados em `#64748B`.
+- Em todas as áreas: títulos em preto institucional, texto secundário em `#475569` e metadados em `#64748B`.
 
 Escala orientadora:
 
@@ -96,18 +89,17 @@ Avatares: circulares
 
 ## Navegação e Cabeçalhos
 
-- **Navbar Pública:** Vidro escuro translúcido com blur. O item activo não é um botão tosco solto, mas sim um link refinado com texto branco e traço/fundo sutil.
-- **Cabeçalhos Internos Públicos (`cabecalho-interno`):** Devem integrar-se suavemente no fundo escuro público, com subtítulo em traço laranja e tipografia clara.
-- **Sidebar dos Dashboards:** Fundo Azul-Noite (`#080E1A`), item activo com indicador vertical em Laranja (`#FF5E14`).
+- **Navbar Pública:** Superfície clara, com links activos destacados em azul institucional.
+- **Cabeçalhos Internos Públicos (`cabecalho-interno`):** Fundo claro, título preto e subtítulo em azul.
+- **Sidebar dos Dashboards:** Azul institucional (`#364C93`), texto claro e estado activo com contraste visível.
 
 ---
 
 ## Elementos Proibidos (Directrizes Estritas)
 
-- **Efeito "zebra" (alternância de faixas brancas e pretas numa mesma página);**
-- **Cabeçalhos brancos em páginas públicas de tema escuro;**
-- **Barras de pesquisa brancas soltas sobre fundos escuros;**
-- **Excesso de Laranja:** tags, ícones decorativos ou fundos de tabelas a laranja;
+- **Códigos de cores apresentados como oficiais sem terem sido amostrados do logótipo;**
+- **Uso de azul institucional como texto pequeno sobre fundo azul;**
+- **Excesso de azul:** tags, ícones decorativos ou fundos de tabelas sem função hierárquica;
 - Roxo, verde ou gradientes arco-íris como estrutura visual;
 - Neon excessivo ou sombras exageradas;
 - Glassmorphism aplicado indiscriminadamente em toda a interface;
@@ -119,8 +111,8 @@ Avatares: circulares
 
 ## Lista de Revisão Visual
 
-1. O ecrã pertence a um contexto coeso (totalmente escuro na área pública ou perfeitamente limpo e ergonómico no dashboard)?
-2. Foi evitado qualquer efeito "zebra" ou corte abrupto de contraste?
-3. O Laranja está a agir como o ponto focal (10%), sem poluir a interface?
+1. O ecrã mantém a base clara e a mesma hierarquia institucional nas áreas pública e autenticada?
+2. O azul e o preto da marca são usados com contraste adequado?
+3. As variantes derivadas e as cores semânticas mantêm-se discretas e consistentes?
 4. A tipografia possui contraste nítido e hierarquia clara?
 5. Todos os estados interactivos (hover, foco, activo, disabled) estão calibrados?

@@ -1,5 +1,7 @@
 # Plano de Redesign Premium dos Dashboards, Alinhamento da Sidebar e Correção de Navegação — ITC Talent Hub
 
+> **Registo histórico — não é especificação vigente.** Este plano preserva o redesign aprovado na altura. As referências à quantidade de perfis, a funcionalidades removidas e à identidade visual anterior estão suplantadas. Consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md) e [as regras de design actuais](../rules/DESIGN.md).
+
 ## Estado
 
 **Implementado em 16 de Agosto de 2026, após aprovação do utilizador.**

@@ -1,5 +1,7 @@
 # Plano de Melhoria do CSS e da Experiência do Dashboard Administrativo — ITC Talent Hub
 
+> **Registo histórico de trabalho concluído.** O estado de implementação e as instruções operacionais abaixo descrevem a tarefa aprovada na altura; não são uma autorização para alterar a aplicação agora. O âmbito e os perfis administrativos actuais constam de [ESTADO_DO_PROJECTO.md](../../ESTADO_DO_PROJECTO.md) e [docs/features.md](../features.md).
+
 ## Estado
 
 **Implementado em 17 de Agosto de 2026 após aprovação explícita do utilizador e verificação técnica completa.**

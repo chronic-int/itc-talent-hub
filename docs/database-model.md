@@ -1,27 +1,37 @@
-# Modelo de Dados Previsto
+# Modelo de Dados Conceptual Futuro
 
-## Estado
+## Estado e limites
 
-Este documento descreve o modelo conceptual previsto. Ainda não existe um esquema SQL implementado e as decisões indicadas como pendentes deverão ser confirmadas antes da criação de `database/schema.sql`.
+Este documento descreve um modelo conceptual para a futura integração com PHP e MySQL. Não existe esquema SQL nem persistência definitiva implementados. A presente actualização documental não cria nem altera uma base de dados.
 
-## Entidades principais
+O modelo deve apoiar os perfis e funcionalidades actuais do ITC Talent Hub. Os nomes de tabelas e campos abaixo são propostas conceptuais; a aprovação de um esquema SQL requer uma decisão e uma etapa próprias.
+
+## Perfis e acesso
+
+Os únicos papéis autenticados previstos são:
+
+- `TALENTO`;
+- `EMPRESA`;
+- `ADMINISTRADOR`.
+
+Visitante é uma pessoa sem sessão autenticada, não uma conta ou valor de `role`. Não existem papéis `MENTOR`, `AUDITOR`, `SUPER_ADMIN` ou `ADMIN_OPERACIONAL`.
+
+## Entidades conceptuais
 
 ### `users`
 
-Campos previstos:
+Identidade e autenticação comuns:
 
 - `id`;
 - `nome`;
 - `email`;
 - `password_hash`;
-- `role`;
+- `role` — um dos três papéis oficiais;
 - `created_at`.
 
-Responsabilidade: identidade, autenticação e tipo de acesso comum a todos os utilizadores.
+### `talent_profiles`
 
-### `student_profiles`
-
-Campos previstos:
+Perfil e portfólio de uma pessoa TALENTO, incluindo estudantes finalistas e antigos alunos:
 
 - `id`;
 - `user_id`;
@@ -36,7 +46,7 @@ Campos previstos:
 
 ### `company_profiles`
 
-Campos previstos:
+Perfil de uma EMPRESA:
 
 - `id`;
 - `user_id`;
@@ -45,25 +55,12 @@ Campos previstos:
 - `contacto`;
 - `website`.
 
-### `mentor_profiles`
-
-Campos previstos:
-
-- `id`;
-- `user_id`;
-- `area`;
-- `experiencia`;
-- `skills`;
-- `bio`;
-- `disponibilidade`;
-- `contacto`.
-
 ### `projects`
 
-Campos previstos:
+Projectos publicados por TALENTO:
 
 - `id`;
-- `student_id`;
+- `talent_id`;
 - `titulo`;
 - `descricao`;
 - `tecnologias`;
@@ -74,7 +71,7 @@ Campos previstos:
 
 ### `opportunities`
 
-Campos previstos:
+Oportunidades publicadas por EMPRESA:
 
 - `id`;
 - `company_id`;
@@ -87,42 +84,47 @@ Campos previstos:
 
 ### `applications`
 
-Campos previstos:
+Candidaturas de TALENTO a oportunidades:
 
 - `id`;
 - `opportunity_id`;
-- `student_id`;
+- `talent_id`;
 - `mensagem`;
 - `status`;
 - `created_at`.
 
-## Relações previstas
+O papel ADMINISTRADOR dá acesso às funções administrativas do âmbito actual. Não está decidido se o modelo futuro precisará de uma entidade de perfil administrativo própria. A representação persistente da auditoria também fica pendente do desenho do esquema.
+
+## Relações conceptuais
 
 ```text
-users 1---1 student_profiles 1---N projects
+users 1---1 talent_profiles 1---N projects
 users 1---1 company_profiles 1---N opportunities
-users 1---1 mentor_profiles
-student_profiles 1---N applications N---1 opportunities
+talent_profiles 1---N applications N---1 opportunities
 ```
 
-## Regras mínimas previstas
+## Regras a validar no desenho futuro
 
 - `users.email` deve ser único;
-- cada perfil especializado deve pertencer a um único utilizador;
-- cada projecto deve pertencer a um estudante;
-- cada oportunidade deve pertencer a uma empresa;
-- o par `opportunity_id` e `student_id` deve ser único em `applications`;
+- cada perfil especializado deve pertencer a um único utilizador com o papel correspondente;
+- cada projecto deve pertencer a TALENTO;
+- cada oportunidade deve pertencer a EMPRESA;
+- o par `opportunity_id` e `talent_id` deve ser único em `applications`;
 - as chaves estrangeiras devem impedir referências inválidas;
 - palavras-passe nunca devem ser guardadas em texto simples;
-- as consultas da aplicação devem ser parametrizadas.
+- as consultas da aplicação devem ser parametrizadas;
+- a autorização deve ser aplicada no servidor PHP, não apenas na interface.
 
-## Decisões pendentes
+## Decisões pendentes antes de criar o esquema
 
-- formato e valores permitidos para `role`;
+- nomes físicos finais das tabelas e campos;
 - formato e estados permitidos para candidaturas;
-- armazenamento de competências como texto ou através de tabelas normalizadas;
-- política de remoção para utilizadores e conteúdo relacionado;
+- armazenamento de competências;
+- política de remoção de utilizadores e conteúdo;
 - regras de visibilidade de contactos;
 - limites e formatos de imagens;
-- campos `updated_at` e outros elementos de auditoria;
-- convenção final dos nomes em português ou inglês na base de dados.
+- campos de actualização e auditoria persistente.
+
+## Nota histórica
+
+A proposta anterior usava `student_profiles`, `student_id` e `mentor_profiles`. A terminologia conceptual de estudante foi alinhada com TALENTO; a entidade de mentor foi excluída por não pertencer ao âmbito actual. Nenhuma tabela existente foi alterada ou removida por esta documentação.

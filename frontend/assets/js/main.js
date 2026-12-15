@@ -143,7 +143,7 @@
     definirLigacao(cartao, "[data-campo='link']", caminho);
     definirLigacao(cartao, "[data-campo='titulo-link']", caminho);
     definirLigacao(cartao, "[data-campo='ver-link']", caminho);
-    definirLigacao(cartao, "[data-campo='autor-link']", criarUrlPerfilPublico(projecto.autorTipo || "estudante", projecto.autorId));
+    definirLigacao(cartao, "[data-campo='autor-link']", criarUrlPerfilPublico(projecto.autorTipo || "talento", projecto.autorId));
     return cartao;
   }
 
@@ -163,23 +163,6 @@
     definirLigacao(cartao, "[data-campo='ver-link']", caminho);
     const empresa = obterPerfilEmpresa(oportunidade.empresa);
     if (empresa) definirLigacao(cartao, "[data-campo='empresa-link']", criarUrlPerfilPublico("empresa", empresa.id));
-    return cartao;
-  }
-
-  function criarCartaoMentor(mentor) {
-    const cartao = clonarModelo("modelo-mentor");
-    const caminho = `${raiz}/pages/mentorship/mentor-profile.html?id=${mentor.id}`;
-
-    preencherTexto(cartao, "[data-campo='iniciais']", mentor.iniciais);
-    preencherTexto(cartao, "[data-campo='disponibilidade']", mentor.disponibilidade);
-    preencherTexto(cartao, "[data-campo='nome']", mentor.nome);
-    preencherTexto(cartao, "[data-campo='area']", mentor.area);
-    preencherTexto(cartao, "[data-campo='resumo']", mentor.resumo);
-    preencherTexto(cartao, "[data-campo='experiencia']", mentor.experiencia);
-    preencherTags(cartao, "[data-campo='competencias']", mentor.competencias);
-    const perfil = criarUrlPerfilPublico("mentor", mentor.id);
-    definirLigacao(cartao, "[data-campo='nome-link']", perfil);
-    definirLigacao(cartao, "[data-campo='ver-link']", perfil || caminho);
     return cartao;
   }
 
@@ -407,7 +390,7 @@
       seleccionarTodos("[data-utilizador-iniciais]").forEach((elemento) => { elemento.textContent = sessao.iniciais; });
       seleccionarTodos("[data-utilizador-nome]").forEach((elemento) => { elemento.textContent = sessao.nome; });
       seleccionarTodos("[data-utilizador-funcao]").forEach((elemento) => { elemento.textContent = sessao.funcao; });
-      const areasPublicas = { projectos: "projectos", oportunidades: "oportunidades", mentoria: "mentoria" };
+      const areasPublicas = { projectos: "projectos", oportunidades: "oportunidades" };
       Object.entries(areasPublicas).forEach(([pagina, area]) => {
         const ligacao = seleccionar(`[data-nav='${pagina}']`);
         if (ligacao) ligacao.href = moduloSessao.criarUrlArea(sessao, area);
@@ -445,8 +428,6 @@
   function preencherDestaquesLanding() {
     const projectos = seleccionar("[data-lista='projectos-destaque']");
     const oportunidades = seleccionar("[data-lista='oportunidades-destaque']");
-    const mentores = seleccionar("[data-lista='mentores-destaque']");
-
     if (projectos) {
       projectos.replaceChildren(...dados.projectos.filter((item) => item.destaque).slice(0, 3).map(criarCartaoProjecto));
     }
@@ -455,32 +436,25 @@
       oportunidades.replaceChildren(...dados.oportunidades.slice(0, 3).map(criarCartaoOportunidade));
     }
 
-    if (mentores) {
-      mentores.replaceChildren(...dados.mentores.slice(0, 3).map(criarCartaoMentor));
-    }
   }
 
   function preencherDashboard() {
-    const nome = seleccionar("[data-estudante='nome']");
+    const nome = seleccionar("[data-talento='nome']");
     const listaProjectos = seleccionar("[data-lista='dashboard-projectos']");
     const listaOportunidades = seleccionar("[data-lista='dashboard-oportunidades']");
-    const listaMentores = seleccionar("[data-lista='dashboard-mentores']");
 
     if (nome) {
-      nome.textContent = dados.estudanteActual.nome.split(" ")[0];
+      nome.textContent = dados.talentoActual.nome.split(" ")[0];
     }
 
     if (listaProjectos) {
-      listaProjectos.replaceChildren(...dados.projectos.filter((item) => item.autor === dados.estudanteActual.nome).slice(0, 2).map(criarCartaoProjecto));
+      listaProjectos.replaceChildren(...dados.projectos.filter((item) => item.autor === dados.talentoActual.nome).slice(0, 2).map(criarCartaoProjecto));
     }
 
     if (listaOportunidades) {
       listaOportunidades.replaceChildren(...dados.oportunidades.slice(0, 2).map(criarCartaoOportunidade));
     }
 
-    if (listaMentores) {
-      listaMentores.replaceChildren(...dados.mentores.slice(0, 2).map(criarCartaoMentor));
-    }
   }
 
   async function iniciar() {
@@ -515,7 +489,6 @@
     criarTag,
     criarCartaoProjecto,
     criarCartaoOportunidade,
-    criarCartaoMentor,
     preencherDashboard,
     revelarElementos,
     mostrarToast

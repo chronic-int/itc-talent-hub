@@ -1,5 +1,7 @@
 # Plano de Implementação Completa de CSS e Verificação em Todas as Páginas HTML — ITC Talent Hub
 
+> **Registo histórico — não é especificação vigente.** Este plano preserva a implementação visual e as decisões da altura. Referências a perfis ou identidade visual que divirjam das regras actuais estão suplantadas; consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md) e [as regras de design actuais](../rules/DESIGN.md). Não reactivar instruções deste plano sem aprovação específica.
+
 ## Estado
 
 **Implementado em 17 de Agosto de 2026, após aprovação do utilizador**

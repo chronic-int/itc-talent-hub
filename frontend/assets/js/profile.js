@@ -8,7 +8,7 @@
       return;
     }
 
-    const perfil = aplicacao.dados.estudanteActual;
+    const perfil = aplicacao.dados.talentoActual;
     const campos = {
       iniciais: perfil.iniciais,
       nome: perfil.nome,

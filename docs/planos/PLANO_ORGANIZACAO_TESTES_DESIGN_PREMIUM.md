@@ -1,5 +1,7 @@
 # Plano de Organização, Verificação e Modernização de Design Premium
 
+> **Registo histórico — não é especificação vigente.** Os casos de uso, perfis e critérios visuais abaixo registam a proposta da altura; os que divergirem do estado actual estão suplantados. Consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md), [o âmbito funcional](../features.md) e [as regras de design actuais](../rules/DESIGN.md). Não reactivar este plano sem aprovação específica.
+
 ## Estado
 
 **Implementado em 16 de Agosto de 2026, após aprovação do utilizador.**

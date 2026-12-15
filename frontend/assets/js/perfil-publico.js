@@ -1,26 +1,13 @@
 "use strict";
 
 (function configurarPerfilPublico() {
-  const chaveApreciacoes = "itcTalentHubApreciacoesPerfis";
-  const tiposPermitidos = new Set(["estudante", "empresa", "mentor", "instituicao"]);
+  const tiposPermitidos = new Set(["talento", "empresa"]);
 
   function criarElemento(etiqueta, classe, texto) {
     const elemento = document.createElement(etiqueta);
     if (classe) elemento.className = classe;
     if (texto !== undefined) elemento.textContent = texto;
     return elemento;
-  }
-
-  function lerApreciacoes() {
-    try {
-      return new Set(JSON.parse(sessionStorage.getItem(chaveApreciacoes)) || []);
-    } catch {
-      return new Set();
-    }
-  }
-
-  function guardarApreciacoes(apreciacoes) {
-    sessionStorage.setItem(chaveApreciacoes, JSON.stringify([...apreciacoes]));
   }
 
   function obterParametros() {
@@ -60,7 +47,7 @@
   function obterActividade(perfil) {
     const dados = window.dadosDemonstracao || {};
 
-    if (perfil.tipo === "estudante") {
+    if (perfil.tipo === "talento") {
       return (dados.projectos || []).filter((projecto) => String(projecto.autorId) === String(perfil.id)).map((projecto) =>
         criarCartaoActividade("Projecto", projecto.titulo, projecto.resumo, `pages/projects/project-details.html?id=${projecto.id}`, projecto.area)
       );
@@ -72,43 +59,7 @@
       );
     }
 
-    const tipoPublicacao = perfil.tipo === "instituicao" ? "instituicao" : perfil.tipo;
-    return (dados.publicacoes || []).filter((publicacao) => publicacao.autorTipo === tipoPublicacao && String(publicacao.autorId) === String(perfil.id)).slice(0, 3).map((publicacao) =>
-      criarCartaoActividade("Publicação", publicacao.titulo || "Actualização", publicacao.texto, "pages/feed.html", publicacao.data)
-    );
-  }
-
-  function configurarApreciacao(perfil) {
-    const botao = document.querySelector("[data-apreciar-perfil]");
-    const ajuda = document.querySelector("[data-ajuda-apreciacao]");
-    if (!botao) return;
-
-    const sessao = window.ITCSessaoDemo?.obterSessao();
-    const identidade = `${perfil.tipo}:${perfil.id}`;
-    const apreciacoes = lerApreciacoes();
-    const perfilProprio = sessao && sessao.tipo === perfil.tipo && String(sessao.perfilPublicoId) === String(perfil.id);
-
-    function actualizar() {
-      const apreciado = apreciacoes.has(identidade);
-      preencherTexto("apreciacoes", perfil.apreciacoes + (apreciado ? 1 : 0));
-      botao.textContent = apreciado ? "Perfil apreciado" : "Apreciar perfil";
-      botao.setAttribute("aria-pressed", String(apreciado));
-    }
-
-    if (!sessao) {
-      botao.disabled = true;
-      ajuda.textContent = "Inicia sessão para apreciar este perfil.";
-    } else if (perfilProprio) {
-      botao.disabled = true;
-      ajuda.textContent = "Este é o teu perfil público.";
-    } else {
-      botao.addEventListener("click", () => {
-        apreciacoes.has(identidade) ? apreciacoes.delete(identidade) : apreciacoes.add(identidade);
-        guardarApreciacoes(apreciacoes);
-        actualizar();
-      });
-    }
-    actualizar();
+    return [];
   }
 
   function renderizarPerfil() {
@@ -123,7 +74,7 @@
     if (!perfil) return;
 
     preencherTexto("iniciais", perfil.iniciais);
-    preencherTexto("tipo", perfil.tipo === "instituicao" ? "Instituição" : perfil.tipo);
+    preencherTexto("tipo", perfil.tipo === "talento" ? "Talento" : "Empresa");
     preencherTexto("nome", perfil.nome);
     preencherTexto("titulo", perfil.titulo);
     preencherTexto("localizacao", perfil.localizacao);
@@ -135,7 +86,6 @@
     const actividade = document.querySelector("[data-actividade-publica]");
     const cartoes = obterActividade(perfil);
     actividade?.replaceChildren(...(cartoes.length ? cartoes : [criarElemento("div", "estado-vazio", "Ainda não existem contribuições públicas neste perfil.")]));
-    configurarApreciacao(perfil);
     window.ITCTalentHub?.revelarElementos(document.querySelector("#conteudo"));
   }
 

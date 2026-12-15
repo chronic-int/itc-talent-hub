@@ -1,5 +1,7 @@
 # Plano de Refinamento do Design, Componentes e Experiência Mobile App
 
+> **Registo histórico — não é especificação vigente.** Este plano regista a direcção mobile aprovada na altura. Referências a quatro perfis, feed, mentoria e identidade visual anterior estão suplantadas pelas decisões actuais. A “Fase 2 — Componentes transversais” da secção 10 não é uma definição da Fase 2B. Consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md), [o âmbito funcional](../features.md) e [as regras de design actuais](../rules/DESIGN.md).
+
 ## Estado
 
 **Direcção mobile aprovada, implementada e verificada em 21 de Agosto de 2026. A integração em `main` e a publicação foram autorizadas pelo utilizador.**

@@ -1,5 +1,9 @@
 # Plano de Publicação do Front-end na Vercel e Preparação da Integração do Back-end
 
+> **Registo histórico — não é especificação vigente.** O registo de publicação continua a documentar o que foi feito; a proposta futura de backend e as referências a perfis que divirjam das decisões actuais estão suplantadas. O backend futuro é PHP/MySQL e não está integrado. Consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md) e [a preparação de integração actual](../frontend-handoff.md).
+
+> **Nota de estado — Fase 1:** este plano é histórico. As referências a Flask abaixo descrevem a proposta anterior e estão ultrapassadas; a decisão actual para o backend futuro é PHP + MySQL. Nenhuma integração é implementada nesta fase.
+
 ## Estado
 
 **Primeira publicação de produção concluída em 21 de Agosto de 2026.**

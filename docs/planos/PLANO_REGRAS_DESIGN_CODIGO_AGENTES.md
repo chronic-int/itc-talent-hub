@@ -1,5 +1,7 @@
 # Plano para Regras de Design, Código, Segurança e Agentes
 
+> **Registo histórico de criação das regras.** As regras activas são os ficheiros em `AGENTS.md` e `docs/rules/`; referências neste plano a tecnologias, perfis ou funcionalidades antigas não as substituem. Consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md). O conteúdo abaixo é preservado como historial de aprovação e criação.
+
 ## Estado
 
 **Aprovado e executado.** As regras, referências internas e actualizações documentais foram concluídas e incluídas no marco inicial autorizado em 14 de Agosto de 2026.

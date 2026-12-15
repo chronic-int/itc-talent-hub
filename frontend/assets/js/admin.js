@@ -44,8 +44,36 @@
     });
   }
 
-  function obterEstadoConteudo(publicacao, estado) {
-    return estado.conteudos[String(publicacao.id)]?.estado || publicacao.estado;
+  function obterConteudos() {
+    const dados = window.dadosDemonstracao || {};
+    return [
+      ...(dados.projectos || []).map((projecto) => ({
+        id: projecto.id,
+        tipo: "projecto",
+        rotuloTipo: "Projecto",
+        autor: projecto.autor,
+        titulo: projecto.titulo,
+        texto: projecto.resumo,
+        estado: "Publicado"
+      })),
+      ...(dados.oportunidades || []).map((oportunidade) => ({
+        id: oportunidade.id,
+        tipo: "oportunidade",
+        rotuloTipo: "Oportunidade",
+        autor: oportunidade.empresa,
+        titulo: oportunidade.titulo,
+        texto: oportunidade.resumo,
+        estado: "Publicado"
+      }))
+    ];
+  }
+
+  function chaveConteudo(conteudo) {
+    return `${conteudo.tipo}:${conteudo.id}`;
+  }
+
+  function obterEstadoConteudo(conteudo, estado) {
+    return estado.conteudos[chaveConteudo(conteudo)]?.estado || conteudo.estado;
   }
 
   function criarBotaoAdministrativo(rotulo, accao, tipo, id, classe = "botao--secundario") {
@@ -57,24 +85,23 @@
     return botao;
   }
 
-  function criarItemModeracao(publicacao, estado) {
+  function criarItemModeracao(conteudo, estado) {
     const artigo = criarElemento("article", "painel item-moderacao");
     const cabecalho = criarElemento("header", "item-moderacao__cabecalho");
     const autor = criarElemento("div", "autor-miniatura");
-    autor.append(criarElemento("span", "avatar avatar--pequeno", publicacao.iniciais));
+    autor.append(criarElemento("span", "avatar avatar--pequeno", conteudo.autor.slice(0, 2).toUpperCase()));
     const identidade = criarElemento("span");
-    identidade.append(criarElemento("strong", "", publicacao.autor), criarElemento("small", "", `${publicacao.perfil} · Publicação #${publicacao.id}`));
+    identidade.append(criarElemento("strong", "", conteudo.autor), criarElemento("small", "", `${conteudo.rotuloTipo} #${conteudo.id}`));
     autor.append(identidade);
-    const estadoActual = obterEstadoConteudo(publicacao, estado);
-    cabecalho.append(autor, criarElemento("span", publicacao.sinalizada ? "badge badge--aviso" : "badge badge--suave", estadoActual));
+    const estadoActual = obterEstadoConteudo(conteudo, estado);
+    cabecalho.append(autor, criarElemento("span", "badge badge--suave", estadoActual));
     const corpo = criarElemento("div", "item-moderacao__corpo");
-    corpo.append(criarElemento("h2", "", publicacao.titulo || "Actualização da comunidade"), criarElemento("p", "", publicacao.texto));
-    if (publicacao.motivoSinalizacao) corpo.append(criarElemento("p", "aviso-moderacao", `Sinalização: ${publicacao.motivoSinalizacao}`));
+    corpo.append(criarElemento("h2", "", conteudo.titulo), criarElemento("p", "", conteudo.texto));
     const accoes = criarElemento("footer", "item-moderacao__accoes");
     if (!["Ocultado", "Removido"].includes(estadoActual)) {
-      accoes.append(criarBotaoAdministrativo("Ocultar", "ocultar", "conteudo", publicacao.id), criarBotaoAdministrativo("Remover", "remover", "conteudo", publicacao.id, "botao--perigo"));
+      accoes.append(criarBotaoAdministrativo("Ocultar", "ocultar", conteudo.tipo, conteudo.id), criarBotaoAdministrativo("Remover", "remover", conteudo.tipo, conteudo.id, "botao--perigo"));
     } else {
-      accoes.append(criarBotaoAdministrativo("Restaurar", "restaurar", "conteudo", publicacao.id, "botao--primario"));
+      accoes.append(criarBotaoAdministrativo("Restaurar", "restaurar", conteudo.tipo, conteudo.id, "botao--primario"));
     }
     artigo.append(cabecalho, corpo, accoes);
     return artigo;
@@ -86,14 +113,14 @@
     const estado = obterEstado();
     const termo = document.querySelector("[data-pesquisa-moderacao]")?.value.trim().toLocaleLowerCase("pt-PT") || "";
     const filtro = document.querySelector("[data-filtro-moderacao].activo")?.dataset.filtroModeracao || "todos";
-    const publicacoes = (window.dadosDemonstracao?.publicacoes || []).filter((publicacao) => {
-      const estadoActual = obterEstadoConteudo(publicacao, estado);
-      const correspondeTermo = !termo || `${publicacao.autor} ${publicacao.titulo} ${publicacao.texto}`.toLocaleLowerCase("pt-PT").includes(termo);
-      const correspondeFiltro = filtro === "todos" || (filtro === "sinalizados" && publicacao.sinalizada) || (filtro === "ocultos" && ["Ocultado", "Removido"].includes(estadoActual));
+    const conteudos = obterConteudos().filter((conteudo) => {
+      const estadoActual = obterEstadoConteudo(conteudo, estado);
+      const correspondeTermo = !termo || `${conteudo.autor} ${conteudo.titulo} ${conteudo.texto}`.toLocaleLowerCase("pt-PT").includes(termo);
+      const correspondeFiltro = filtro === "todos" || (filtro === "ocultos" && ["Ocultado", "Removido"].includes(estadoActual));
       return correspondeTermo && correspondeFiltro;
     });
-    lista.replaceChildren(...publicacoes.map((publicacao) => criarItemModeracao(publicacao, estado)));
-    if (!publicacoes.length) lista.append(criarElemento("p", "estado-vazio", "Não existem conteúdos neste filtro."));
+    lista.replaceChildren(...conteudos.map((conteudo) => criarItemModeracao(conteudo, estado)));
+    if (!conteudos.length) lista.append(criarElemento("p", "estado-vazio", "Não existem conteúdos neste filtro."));
   }
 
   function criarCelulaCom(elemento) {
@@ -197,13 +224,14 @@
     const estado = obterEstado();
     const { accao, tipo, id } = accaoPendente;
 
-    if (tipo === "conteudo") {
-      const publicacao = (window.dadosDemonstracao?.publicacoes || []).find((item) => String(item.id) === String(id));
-      const anterior = obterEstadoConteudo(publicacao, estado);
+    if (["projecto", "oportunidade"].includes(tipo)) {
+      const conteudo = obterConteudos().find((item) => item.tipo === tipo && String(item.id) === String(id));
+      if (!conteudo) throw new Error("O conteúdo seleccionado já não está disponível.");
+      const anterior = obterEstadoConteudo(conteudo, estado);
       const novosEstados = { ocultar: "Ocultado", remover: "Removido", restaurar: "Publicado" };
       const novo = novosEstados[accao];
-      estado.conteudos[id] = { estado: novo, motivo };
-      registarLog(estado, `${accao[0].toUpperCase()}${accao.slice(1)} conteúdo`, `Publicação #${id}`, motivo, anterior, novo);
+      estado.conteudos[chaveConteudo(conteudo)] = { estado: novo, motivo };
+      registarLog(estado, `${accao[0].toUpperCase()}${accao.slice(1)} ${tipo}`, `${conteudo.rotuloTipo} #${id}`, motivo, anterior, novo);
     } else {
       const conta = (window.dadosDemonstracao?.contasSinalizadas || []).find((item) => String(item.id) === String(id));
       const anterior = estado.contas[id]?.estado || conta.estado;

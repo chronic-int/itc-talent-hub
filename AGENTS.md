@@ -18,6 +18,13 @@ Quando houver conflito, seguir esta ordem:
 
 Não resolver conflitos silenciosamente. Se a decisão alterar materialmente o âmbito ou o resultado, parar e pedir orientação.
 
+## Fontes activas do estado e âmbito
+
+- `ESTADO_DO_PROJECTO.md` é a fonte oficial do estado actual do produto.
+- `docs/features.md`, `docs/frontend-page-map.md`, `docs/rules/DESIGN.md` e `docs/frontend-handoff.md` definem, respectivamente, o âmbito funcional, as páginas/permissões, a identidade visual e os limites da integração futura.
+- Os ficheiros em `docs/planos/` e `docs/references/` são históricos, excepto quando o utilizador aprovar explicitamente um plano para uma tarefa concreta. Um plano histórico não reabre funcionalidades nem decisões que tenham sido substituídas.
+- Os perfis autenticados actuais são TALENTO, EMPRESA e ADMINISTRADOR. Visitante designa apenas uma pessoa sem autenticação.
+
 ## Antes de alterar
 
 - Ler os documentos relevantes em `docs/rules/`.
@@ -48,7 +55,7 @@ Não resolver conflitos silenciosamente. Se a decisão alterar materialmente o �
 
 - Seguir `docs/rules/DESIGN.md`.
 - Criar uma identidade própria do ITC Talent Hub, sem copiar a referência visual.
-- Manter branco, azul e azul-escuro como paleta estrutural.
+- Usar o azul e o preto institucionais amostrados do logótipo, com superfícies claras e tons derivados conforme `docs/rules/DESIGN.md`.
 - Garantir estados interactivos, responsividade, acessibilidade e feedback imediato.
 - Evitar interfaces genéricas, efeitos excessivos e componentes sem função clara.
 

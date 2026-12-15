@@ -55,21 +55,21 @@
 /* Métrica de prioridade operacional com acento semântico */
 .metrica--prioridade,
 .admin-metrica--prioridade {
-  border-color: rgba(255, 94, 20, 0.35);
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F5 100%);
-  box-shadow: 0 4px 14px rgba(255, 94, 20, 0.08);
+  border-color: rgba(54, 76, 147, 0.35);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEF1F9 100%);
+  box-shadow: 0 4px 14px rgba(54, 76, 147, 0.08);
 }
 
 .metrica--prioridade .metrica__icone,
 .admin-metrica--prioridade .metrica__icone {
-  border-color: rgba(255, 94, 20, 0.3);
-  background: var(--laranja-suave);
-  color: var(--laranja-cta);
+  border-color: rgba(54, 76, 147, 0.3);
+  background: var(--itc-azul-suave);
+  color: var(--itc-azul);
 }
 
 .metrica--prioridade strong,
 .admin-metrica--prioridade strong {
-  color: var(--laranja-cta);
+  color: var(--itc-azul);
 }
 
 /* --------------------------------------------------------------------------
@@ -83,7 +83,7 @@
   margin-bottom: 24px;
   padding: 16px 20px;
   border: 1px solid #E2E8F0;
-  border-left: 4px solid #0284C7;
+  border-left: 4px solid var(--itc-azul);
   border-radius: var(--raio-medio);
   background: #F8FAFC;
 }
@@ -119,7 +119,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #0284C7;
+  background: var(--itc-azul);
   content: "";
   flex-shrink: 0;
 }
@@ -142,13 +142,13 @@
   border: 1px solid var(--dashboard-borda);
   border-radius: var(--raio-grande);
   background: #FFFFFF;
-  box-shadow: var(--sombra-card-light);
+  box-shadow: var(--sombra-card);
   transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
 }
 
 .item-moderacao:hover {
   border-color: var(--dashboard-borda-hover);
-  box-shadow: var(--sombra-card-light-hover);
+  box-shadow: var(--sombra-card-hover);
 }
 
 .item-moderacao__cabecalho {
@@ -330,8 +330,8 @@
 .app-conteudo--admin .filtros button[aria-pressed="true"],
 .filtros button[data-filtro-moderacao].activo,
 .filtros button[data-filtro-moderacao][aria-pressed="true"] {
-  border-color: var(--azul-noite-profundo);
-  background: var(--azul-noite-profundo);
+  border-color: var(--itc-azul-profundo);
+  background: var(--itc-azul-profundo);
   color: #FFFFFF;
   font-weight: 650;
   box-shadow: 0 2px 8px rgba(8, 14, 26, 0.18);

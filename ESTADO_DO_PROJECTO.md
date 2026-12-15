@@ -1,5 +1,51 @@
 # Estado do Projecto — ITC Talent Hub
 
+## Estado oficial actual — 14 de Dezembro de 2026
+
+Este é o documento oficial do estado actual do ITC Talent Hub. As decisões funcionais vigentes também estão resumidas em `docs/features.md`; planos e referências históricas não substituem este estado.
+
+### Decisões de produto actuais
+
+- Os únicos perfis autenticados são **TALENTO**, **EMPRESA** e **ADMINISTRADOR**.
+- **Visitante** designa apenas uma pessoa sem autenticação; não é um perfil ou tipo de conta.
+- Mentor, Auditor, Super Administrador e Administrador Operacional não são perfis do âmbito actual.
+- Feed/comunidade e mentoria não fazem parte do produto actual.
+- A auditoria continua a ser uma funcionalidade administrativa demonstrativa; não existe um perfil Auditor.
+- As páginas públicas continuam acessíveis sem autenticação.
+
+### Estado técnico actual
+
+- O front-end é independente e utiliza exclusivamente HTML5, CSS3 e JavaScript puro, sem frameworks ou bibliotecas externas.
+- O futuro backend está definido como PHP e MySQL; ainda não existe integração, API, autenticação no servidor ou persistência definitiva.
+- As sessões, permissões e alterações de dados permanecem demonstrativas no navegador.
+- A estrutura da base de dados não foi implementada nem alterada.
+- A identidade visual actual é institucional: azul e preto amostrados do logótipo oficial, com superfícies claras, conforme `docs/rules/DESIGN.md`.
+
+### Fases e estado de autorização
+
+- **Fase 1:** alinhamento dos perfis, navegação e funcionalidades concluído; as áreas de feed e mentoria foram removidas.
+- **Fase 2A:** actualização da identidade visual aceite. As correcções autorizadas de contraste e pesquisa de candidaturas foram aplicadas e verificadas.
+- **Fase actual:** reconciliação documental, sem alterações à aplicação.
+- **Fase 2B:** ainda não tem âmbito aprovado ou definição documental. Não foi iniciada; exige um plano específico e aprovação antes de qualquer implementação.
+
+### Fontes activas
+
+- `README.md`: índice e resumo do projecto;
+- `docs/features.md`: âmbito funcional;
+- `docs/frontend-page-map.md`: páginas, áreas e permissões;
+- `docs/rules/DESIGN.md`: identidade visual e regras de design;
+- `docs/frontend-handoff.md`: limites e preparação da futura integração;
+- `docs/database-model.md`: modelo conceptual futuro, não um esquema aprovado.
+
+Os documentos em `docs/planos/` e `docs/references/`, bem como o PDF original do MVP, são registos históricos. O conteúdo histórico foi preservado abaixo; quando divergir das decisões actuais desta secção, prevalece esta secção.
+
+## Registo histórico — fotografia de 21 de Agosto de 2026
+
+> O conteúdo seguinte descreve o estado e as decisões registados naquela data. Mantém-se como histórico e não representa os perfis, funcionalidades, identidade ou fase actuais.
+
+<details>
+<summary>Consultar o registo histórico completo</summary>
+
 ## Ponto de controlo
 
 - **Data:** 21 de Agosto de 2026
@@ -39,14 +85,14 @@ Login por perfil
 
 Estas alterações são publicadas pela Vercel a partir de `main`, depois das verificações obrigatórias configuradas em `vercel.json`.
 
-## Publicação demonstrativa na Vercel
+## Publicação demonstrativa na Vercel (registo histórico)
 
 - **URL de produção:** [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app)
 - **Ambiente:** Production, plano Hobby, ligado ao ramo `main` do repositório privado `chronic-int/itc-talent-hub`
 - **Conteúdo servido:** apenas `frontend/`, com redireccionamento temporário de `/` para `/pages/index.html`
 - **Dados:** exclusivamente fictícios e processados no navegador
 - **Acesso convidado:** quatro opções de entrada rápida para Estudante, Empresa, Mentor e Administrador
-- **Integrações inactivas:** Flask, MySQL, autenticação real, API, emails e uploads persistentes
+- **Integrações inactivas:** backend PHP, MySQL, autenticação real, API, emails e uploads persistentes
 - **Indexação:** bloqueada por `robots.txt` e pelo cabeçalho `X-Robots-Tag`
 
 A Deployment é pública para fins de demonstração. O aviso visível na página inicial identifica o ambiente como demonstração do front-end. As variáveis exemplificativas de `.env.example` não foram adicionadas ao projecto Vercel.
@@ -192,7 +238,7 @@ Durante o QA, o controlo de logout foi tornado independente do carregamento ass�
 
 ## Segurança e limites desta demonstração
 
-Os dados são inteiramente fictícios. A sessão, as permissões, a moderação e os logs no navegador são demonstrações e podem ser alterados por quem controla o cliente. A versão real deverá repetir no servidor Flask todas as validações e autorizações, utilizar CSRF, consultas parametrizadas, limites de pedidos, tratamento seguro de saída e auditoria protegida contra alteração.
+Os dados são inteiramente fictícios. A sessão, as permissões, a moderação e os logs no navegador são demonstrações e podem ser alterados por quem controla o cliente. A futura versão PHP deverá repetir no servidor todas as validações e autorizações, utilizar CSRF, consultas parametrizadas no MySQL, limites de pedidos, tratamento seguro de saída e auditoria protegida contra alteração.
 
 Não existem ainda autenticação no servidor, MySQL, API, upload real ou persistência duradoura.
 
@@ -205,4 +251,6 @@ Não existem ainda autenticação no servidor, MySQL, API, upload real ou persis
 
 ## Próximo ponto de controlo
 
-Preparar a integração do back-end Flask e da persistência MySQL, mantendo `main` estável e seguindo a estratégia de ramos definida em `CONTRIBUTING.md` para novo desenvolvimento.
+Preparar a integração do backend PHP e da persistência MySQL em fase futura, mantendo `main` estável e seguindo a estratégia de ramos definida em `CONTRIBUTING.md` para novo desenvolvimento.
+
+</details>

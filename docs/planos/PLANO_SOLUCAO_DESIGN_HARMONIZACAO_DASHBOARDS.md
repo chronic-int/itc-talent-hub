@@ -1,5 +1,7 @@
 # Proposta de Solução: Harmonização Visual e Resolução de Conflitos de Design nos Dashboards e Vistas Internas — ITC Talent Hub
 
+> **Registo histórico — não é especificação vigente.** Esta proposta preserva o diagnóstico e as decisões visuais da altura. Referências à paleta, ao feed ou a quatro perfis estão suplantadas. Consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md) e [as regras de design actuais](../rules/DESIGN.md).
+
 ## Estado
 
 **Implementado e verificado em 17 de Agosto de 2026.**

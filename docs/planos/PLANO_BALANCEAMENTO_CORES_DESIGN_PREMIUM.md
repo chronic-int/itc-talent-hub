@@ -1,5 +1,7 @@
 # Plano de Design Premium, Identidade Única e Harmonização Cromática — ITC Talent Hub
 
+> **Registo histórico — não é especificação vigente.** Este plano preserva o âmbito e as decisões da altura; as referências à paleta, aos perfis e às funcionalidades que divirjam do estado actual estão suplantadas. Consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md), [o âmbito funcional](../features.md) e [as regras de design actuais](../rules/DESIGN.md). A nota não apaga o histórico nem autoriza a reactivação do plano.
+
 ## Estado
 
 **Implementado em 16 de Agosto de 2026, após aprovação do utilizador.**

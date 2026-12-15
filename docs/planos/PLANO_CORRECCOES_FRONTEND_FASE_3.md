@@ -1,5 +1,9 @@
 # Plano de Correcções do Front-end — Fase 3
 
+> **Registo histórico — não é especificação vigente.** Este plano preserva o âmbito e as decisões da altura; referências a perfis, feed, mentoria ou tecnologia que divirjam do estado actual estão suplantadas. Consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md), [o âmbito funcional](../features.md) e [a preparação de integração PHP/MySQL](../frontend-handoff.md). A nota não apaga o histórico nem autoriza a reactivação do plano.
+
+> **Nota de estado — Fase 1:** este plano é histórico. As referências a Flask abaixo descrevem a proposta anterior e estão ultrapassadas; a decisão actual para o backend futuro é PHP + MySQL. Nenhuma integração é implementada nesta fase.
+
 ## Estado
 
 **Aprovado e executado em 15 de Agosto de 2026.**

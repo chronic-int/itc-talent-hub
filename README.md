@@ -1,45 +1,55 @@
 # ITC Talent Hub
 
-Plataforma profissional interna para a comunidade do Instituto de Transporte e Comunicação (ITC). O projecto pretende reunir perfis de estudantes, projectos, oportunidades profissionais, candidaturas e mentoria num único ambiente.
+Plataforma web de empregabilidade e portfólios digitais para estudantes finalistas e antigos alunos do Instituto de Transportes e Comunicações (ITC), aproximando talentos e empresas.
 
 ## Estado do projecto
 
-O marco estrutural `v0.1` está concluído e o front-end demonstrativo, incluindo as Fases 2 e 3, encontra-se integrado em `main` e publicado na Vercel. A versão actual inclui quatro perfis demonstrativos, painel persistente por perfil, feed profissional, perfis públicos, áreas próprias de empresa e mentor, moderação e auditoria. A autenticação e as permissões continuam a ser simulações do cliente; a persistência, base de dados e autorização real ainda não foram implementadas.
+O front-end demonstrativo é uma aplicação estática em HTML5, CSS3 e JavaScript puro. A navegação distingue os três perfis oficiais — TALENTO, EMPRESA e ADMINISTRADOR — e mantém páginas públicas acessíveis a visitantes sem autenticação. Visitante é um estado não autenticado, não um perfil. As sessões, permissões e alterações de dados são simuladas no navegador; não existe ainda backend, API ou persistência definitiva.
 
-Consulte:
+As Fases 1 e 2A estão concluídas e preservadas. A Fase 2A foi aceite após as correcções autorizadas. A actualização documental regista o estado actual; o âmbito da Fase 2B ainda não foi definido nem autorizado.
 
-- [Plano de execução inicial](docs/planos/PLANO_DE_EXECUCAO_INICIAL.md)
-- [Plano das regras do projecto](docs/planos/PLANO_REGRAS_DESIGN_CODIGO_AGENTES.md)
-- [Plano prioritário do front-end](docs/planos/PLANO_DESENVOLVIMENTO_FRONTEND.md)
-- [Plano de melhoria do front-end — Fase 2](docs/planos/PLANO_MELHORIA_FRONTEND_FASE_2.md)
-- [Plano de correcções do front-end — Fase 3](docs/planos/PLANO_CORRECCOES_FRONTEND_FASE_3.md)
-- [Plano de organização, testes e design premium](docs/planos/PLANO_ORGANIZACAO_TESTES_DESIGN_PREMIUM.md)
-- [Plano de balanceamento de cores e design premium](docs/planos/PLANO_BALANCEAMENTO_CORES_DESIGN_PREMIUM.md)
-- [Plano de redesign premium dos dashboards e da sidebar](docs/planos/PLANO_REDESIGN_PREMIUM_DASHBOARDS_E_SIDEBAR.md)
-- [Plano de publicação do front-end na Vercel e integração futura do back-end](docs/planos/PLANO_PUBLICACAO_VERCEL_FRONTEND_E_INTEGRACAO_BACKEND.md)
-- [Plano de refinamento do design, componentes e experiência mobile app](docs/planos/PLANO_REFINAMENTO_DESIGN_COMPONENTES_E_EXPERIENCIA_MOBILE_APP.md)
-- [Estado actual do projecto](ESTADO_DO_PROJECTO.md)
-- [Regras para agentes](AGENTS.md)
-- [Regras de design, código, segurança e qualidade](docs/rules/README.md)
-- [Âmbito funcional](docs/features.md)
-- [Modelo de dados previsto](docs/database-model.md)
-- [Plano da demonstração](docs/presentation.md)
-- [Plano original do MVP](ITC_Talent_Hub_Plano_MVP_Equipa.pdf)
-- [Mapa de páginas do front-end](docs/frontend-page-map.md)
-- [Preparação para integração](docs/frontend-handoff.md)
+### Estado e documentos activos
+
+- [Estado oficial do projecto](ESTADO_DO_PROJECTO.md) — fonte de verdade do estado actual;
+- [Âmbito funcional](docs/features.md);
+- [Mapa de páginas e permissões](docs/frontend-page-map.md);
+- [Regras de design e identidade ITC](docs/rules/DESIGN.md);
+- [Preparação para a integração futura](docs/frontend-handoff.md);
+- [Modelo de dados conceptual futuro](docs/database-model.md);
+- [Regras para agentes](AGENTS.md) e [regras do projecto](docs/rules/README.md);
+- [Plano da demonstração](docs/presentation.md).
+
+### Registos históricos
+
+Os documentos seguintes preservam propostas, decisões e resultados de fases anteriores. Não são especificações activas; as notas no início de cada plano identificam os pressupostos substituídos.
+
+- [Plano de execução inicial](docs/planos/PLANO_DE_EXECUCAO_INICIAL.md);
+- [Plano das regras de design, código e agentes](docs/planos/PLANO_REGRAS_DESIGN_CODIGO_AGENTES.md);
+- [Plano prioritário do front-end](docs/planos/PLANO_DESENVOLVIMENTO_FRONTEND.md);
+- [Plano de melhoria do front-end — Fase 2](docs/planos/PLANO_MELHORIA_FRONTEND_FASE_2.md);
+- [Plano de correcções do front-end — Fase 3](docs/planos/PLANO_CORRECCOES_FRONTEND_FASE_3.md);
+- [Plano de implementação CSS e verificação HTML](docs/planos/PLANO_IMPLEMENTACAO_COMPLETA_CSS_E_VERIFICACAO_HTML.md);
+- [Plano de organização, testes e design premium](docs/planos/PLANO_ORGANIZACAO_TESTES_DESIGN_PREMIUM.md);
+- [Plano de balanceamento de cores e design premium](docs/planos/PLANO_BALANCEAMENTO_CORES_DESIGN_PREMIUM.md);
+- [Plano de redesign dos dashboards e da sidebar](docs/planos/PLANO_REDESIGN_PREMIUM_DASHBOARDS_E_SIDEBAR.md);
+- [Plano de harmonização dos dashboards](docs/planos/PLANO_SOLUCAO_DESIGN_HARMONIZACAO_DASHBOARDS.md);
+- [Plano de melhoria do dashboard administrativo](docs/planos/PLANO_MELHORIA_CSS_DASHBOARD_ADMIN.md);
+- [Plano de publicação e integração futura](docs/planos/PLANO_PUBLICACAO_VERCEL_FRONTEND_E_INTEGRACAO_BACKEND.md);
+- [Plano de refinamento do design e experiência mobile](docs/planos/PLANO_REFINAMENTO_DESIGN_COMPONENTES_E_EXPERIENCIA_MOBILE_APP.md).
+
+O [plano original do MVP](ITC_Talent_Hub_Plano_MVP_Equipa.pdf) e o [guia de design UI/UX original](docs/references/ITC_Talent_Hub_Guia_Design_UI_UX.md) também são referências históricas. Quando divergirem, prevalecem as decisões activas acima.
 
 ## Objectivo
 
-Entregar um MVP pequeno, integrado, estável e visualmente profissional para a feira do ITC, prevista para Setembro de 2026. O prazo indicado no plano é de três semanas para uma equipa de três membros.
+Manter um MVP demonstrativo, estável, acessível e visualmente alinhado com a identidade institucional do ITC, aproximando talentos e empresas sem depender de um backend nesta fase.
 
-## Perfis demonstrativos
+## Perfis demonstrativos oficiais
 
-- **Estudante:** cria e edita o perfil, publica projectos, consulta oportunidades, apresenta candidaturas e encontra mentores.
-- **Empresa:** cria o perfil, publica oportunidades e acompanha candidatos e candidaturas.
-- **Mentor ou antigo estudante:** apresenta experiência, competências, disponibilidade e contacto profissional.
-- **Administrador:** acompanha a plataforma, modera conteúdo público, controla o acesso de contas suspeitas e consulta auditoria, sem alterar credenciais ou dados privados.
+- **TALENTO:** gere o perfil e portfólio, publica projectos, consulta oportunidades e acompanha candidaturas.
+- **EMPRESA:** cria o perfil, publica oportunidades e acompanha candidatos e candidaturas.
+- **ADMINISTRADOR:** acompanha a plataforma, modera projectos e oportunidades, gere contas sinalizadas e consulta auditoria.
 
-Na demonstração pública, a página de login apresenta quatro opções de entrada rápida. Um convidado pode explorar imediatamente o sistema como Estudante, Empresa, Mentor ou Administrador, sem introduzir credenciais. Estas opções criam apenas uma sessão demonstrativa no navegador e não enviam dados a um servidor.
+O visitante é qualquer pessoa sem sessão autenticada e pode consultar páginas públicas; não é um perfil ou tipo de conta. O registo demonstrativo está disponível para TALENTO e EMPRESA. O ADMINISTRADOR é uma conta de demonstração e não uma opção de registo público. As opções de acesso rápido no login criam sessões fictícias apenas no navegador.
 
 ## Núcleo obrigatório do MVP
 
@@ -48,38 +58,38 @@ Na demonstração pública, a página de login apresenta quatro opções de entr
 - visualização e edição de perfis;
 - publicação e consulta de projectos;
 - publicação e consulta de oportunidades;
-- candidaturas de estudantes a oportunidades;
-- áreas de acompanhamento para estudante e empresa;
-- directório e perfil de mentores;
+- candidaturas de talentos a oportunidades;
+- áreas de acompanhamento para TALENTO e EMPRESA;
+- portfólios públicos para talentos e empresas;
+- moderação demonstrativa de projectos e oportunidades, gestão de contas sinalizadas e auditoria;
 - interface responsiva.
 
 O fluxo principal previsto é:
 
 ```text
-Perfil -> Projectos -> Oportunidades -> Candidaturas -> Mentoria
+Perfil TALENTO -> Projectos -> Oportunidades -> Candidaturas
 ```
 
 ## Tecnologias previstas
 
-- **Front-end:** HTML5, CSS3 e JavaScript;
-- **Back-end:** Python com Flask;
-- **Base de dados:** MySQL Server;
-- **Administração da base de dados:** MySQL Workbench.
+- **Front-end:** HTML5, CSS3 e JavaScript puro, sem frameworks ou bibliotecas externas;
+- **Back-end futuro:** PHP;
+- **Base de dados futura:** MySQL.
 
-O front-end utiliza actualmente apenas HTML, CSS e JavaScript, sem dependências externas. Flask e MySQL continuam planeados para a fase de integração.
+O front-end funciona independentemente do futuro backend. PHP e MySQL não estão implementados; esta fase não altera a estrutura da base de dados nem introduz persistência definitiva.
 
 ## Regras do projecto
 
-O trabalho futuro deve seguir os documentos em [`docs/rules/`](docs/rules/README.md). Estes definem a identidade visual, Clean Code com identificadores de domínio em português, segurança proporcional ao MVP e critérios de conclusão.
+O trabalho futuro deve seguir o [estado oficial do projecto](ESTADO_DO_PROJECTO.md), o âmbito funcional e os documentos activos em [`docs/rules/`](docs/rules/README.md). Os planos em `docs/planos/` são registos históricos e não autorizam trabalho novo por si só.
 
-Agentes e colaboradores automatizados devem também cumprir [`AGENTS.md`](AGENTS.md). O front-end será a primeira fase de desenvolvimento, depois de o respectivo plano e o marco Git inicial serem aprovados.
+Agentes e colaboradores automatizados devem também cumprir [`AGENTS.md`](AGENTS.md). A Fase 2B permanece por definir e exige um plano e aprovação próprios.
 
 ## Estrutura do repositório
 
 ```text
 frontend/       Páginas, recursos visuais e componentes do front-end
-backend/        Rotas, modelos, serviços e utilitários do back-end
-database/       Esquema, dados de demonstração e consultas SQL
+backend/        Reservado para o futuro backend PHP
+database/       Reservado para a futura base de dados
 uploads/        Conteúdo local carregado durante o desenvolvimento
 tests/          Testes automatizados
 docs/           Documentação funcional e técnica
@@ -104,7 +114,7 @@ python -m http.server 8765 --bind 127.0.0.1
 
 Depois, abrir `http://127.0.0.1:8765/pages/index.html` ou `http://127.0.0.1:8765/pages/login.html`. O servidor local é necessário porque os componentes HTML partilhados são carregados por `fetch`.
 
-As quatro contas utilizam identidades e credenciais exclusivamente demonstrativas. As palavras-passe não são registadas na documentação do repositório; devem ser partilhadas directamente no ponto de controlo de testes.
+As contas utilizam identidades e credenciais exclusivamente demonstrativas. Não guardar palavras-passe reais ou dados privados nos ficheiros do projecto.
 
 ## Verificação local
 
@@ -118,13 +128,13 @@ Get-ChildItem frontend/assets/js -Filter *.js | ForEach-Object { node --check $_
 git diff --check
 ```
 
-Os dois testes adicionais verificam a integridade das variáveis e blocos CSS, as fundações responsivas, a matriz dos quatro perfis e os contratos de acessibilidade da navegação móvel.
+Os dois testes adicionais verificam a integridade das variáveis e blocos CSS, as fundações responsivas, os três perfis oficiais e os contratos de acessibilidade da navegação móvel.
 
 ## Configuração local futura
 
-O ficheiro `.env.example` documenta variáveis previstas, sem conter credenciais reais. Quando a aplicação for criada, cada membro deverá copiar esse modelo para `.env` e preencher apenas valores locais. O ficheiro `.env` está excluído do Git.
+O ficheiro `.env.example` contém nomes de variáveis exemplificativos para uma futura aplicação PHP e ligação MySQL, sem credenciais reais.
 
-Não é necessária instalação para o front-end. A futura aplicação Flask utilizará as variáveis documentadas em `.env.example`.
+Não é necessária instalação para o front-end. Nenhum backend é iniciado nesta fase.
 
 ## Segurança e privacidade
 
@@ -137,4 +147,4 @@ Não é necessária instalação para o front-end. A futura aplicação Flask ut
 
 A demonstração pública está disponível em [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app). A Vercel publica exclusivamente o conteúdo estático de `frontend/` a partir de `main` e executa os três testes estáticos de HTML/CSS, integridade dos componentes e navegação móvel antes de cada Deployment.
 
-O repositório permanece privado no GitHub em [`chronic-int/itc-talent-hub`](https://github.com/chronic-int/itc-talent-hub), com `main` como único ramo permanente. O endereço da Vercel é público e contém apenas dados fictícios. O back-end Flask, a base de dados MySQL, a autenticação real, os uploads persistentes e o processamento de formulários no servidor continuam inactivos. Ainda não foi seleccionada uma licença.
+O endereço da Vercel é público e contém apenas dados fictícios. O backend PHP, a base de dados MySQL, a autenticação real, os uploads persistentes e o processamento de formulários no servidor continuam inactivos.

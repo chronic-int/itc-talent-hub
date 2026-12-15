@@ -146,8 +146,13 @@
       return;
     }
 
-    const pesquisa = document.querySelector("[data-pesquisa-candidaturas]");
-    const vazio = document.querySelector("[data-estado-vazio='candidaturas']");
+    const vistaCandidaturas = corpoTabela.closest(".app-conteudo");
+    const pesquisa = vistaCandidaturas?.querySelector("[data-pesquisa-candidaturas]");
+    if (!pesquisa) {
+      throw new Error("A vista de candidaturas não contém o seu campo de pesquisa.");
+    }
+
+    const vazio = vistaCandidaturas.querySelector("[data-estado-vazio='candidaturas']");
     let filtroEstado = "";
 
     function criarLinha(candidatura) {
@@ -196,9 +201,9 @@
     }
 
     pesquisa.addEventListener("input", filtrar);
-    document.querySelectorAll("[data-estado-candidaturas]").forEach((tab) => {
+    vistaCandidaturas.querySelectorAll("[data-estado-candidaturas]").forEach((tab) => {
       tab.addEventListener("click", () => {
-        document.querySelectorAll("[data-estado-candidaturas]").forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+        vistaCandidaturas.querySelectorAll("[data-estado-candidaturas]").forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
         filtroEstado = tab.dataset.estadoCandidaturas;
         filtrar();
       });

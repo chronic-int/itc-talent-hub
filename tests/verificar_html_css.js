@@ -111,6 +111,20 @@ for (const caminhoHtml of ficheirosHtml) {
 
 console.table(relatorio);
 
+const htmlCandidaturas = fs.readFileSync(
+  path.join(pastaFrontend, "pages", "opportunities", "applications.html"),
+  "utf8"
+);
+const matchPrincipalCandidaturas = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(htmlCandidaturas);
+const principalCandidaturas = matchPrincipalCandidaturas ? matchPrincipalCandidaturas[1] : "";
+
+if (principalCandidaturas.includes("data-pesquisa-candidaturas")) {
+  console.log("✓ A pesquisa de candidaturas está dentro do fragmento carregado pelo router.");
+} else {
+  console.error("✖ A pesquisa de candidaturas tem de permanecer dentro do elemento main.");
+  totalFalhas++;
+}
+
 if (totalFalhas === 0) {
   console.log("\n✓ SUCESSO: 100% dos ficheiros HTML têm CSS implementado e sem classes em falta!");
   process.exit(0);

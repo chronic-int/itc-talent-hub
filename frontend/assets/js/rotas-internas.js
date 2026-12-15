@@ -2,18 +2,15 @@
 
 (function configurarRotasInternas() {
   const rotasPartilhadas = {
-    feed: { pagina: "feed", caminho: "pages/feed.html", titulo: "Feed da comunidade" },
     projectos: { pagina: "projectos", caminho: "pages/projects/projects.html", titulo: "Projectos" },
     projecto: { pagina: "projectos", caminho: "pages/projects/project-details.html", titulo: "Detalhe do projecto" },
     oportunidades: { pagina: "oportunidades", caminho: "pages/opportunities/opportunities.html", titulo: "Oportunidades" },
     oportunidade: { pagina: "oportunidades", caminho: "pages/opportunities/opportunity-details.html", titulo: "Detalhe da oportunidade" },
-    mentoria: { pagina: "mentoria", caminho: "pages/mentorship/mentors.html", titulo: "Mentoria" },
-    "mentor-profile": { pagina: "mentoria", caminho: "pages/mentorship/mentor-profile.html", titulo: "Perfil de mentor" },
     "perfil-publico": { pagina: "perfil-publico", caminho: "pages/community/public-profile.html", titulo: "Perfil público" }
   };
 
   const rotasPorPerfil = {
-    estudante: {
+    talento: {
       dashboard: { pagina: "dashboard", caminho: "pages/dashboard.html", titulo: "Dashboard" },
       perfil: { pagina: "perfil", caminho: "pages/profile/profile.html", titulo: "Perfil" },
       "editar-perfil": { pagina: "perfil", caminho: "pages/profile/edit-profile.html", titulo: "Editar perfil" },
@@ -26,10 +23,6 @@
       "publicar-oportunidade": { pagina: "empresa-oportunidades", caminho: "pages/opportunities/create-opportunity.html", titulo: "Publicar oportunidade" },
       candidatos: { pagina: "empresa-candidatos", caminho: "pages/company/candidates.html", titulo: "Candidatos" }
     },
-    mentor: {
-      "mentor-dashboard": { pagina: "mentor-dashboard", caminho: "pages/mentorship/mentor-dashboard.html", titulo: "Dashboard de mentoria" },
-      "mentor-pedidos": { pagina: "mentor-pedidos", caminho: "pages/mentorship/mentorship-requests.html", titulo: "Pedidos de mentoria" }
-    },
     administrador: {
       administracao: { pagina: "administracao", caminho: "pages/admin/admin-dashboard.html", titulo: "Administração" },
       moderacao: { pagina: "moderacao", caminho: "pages/admin/moderation.html", titulo: "Moderação" },
@@ -41,9 +34,7 @@
   const areasPorCaminho = [
     { teste: /\/pages\/dashboard\.html$/, area: "dashboard" },
     { teste: /\/pages\/company\/company-dashboard\.html$/, area: "empresa-dashboard" },
-    { teste: /\/pages\/mentorship\/mentor-dashboard\.html$/, area: "mentor-dashboard" },
     { teste: /\/pages\/admin\/admin-dashboard\.html$/, area: "administracao" },
-    { teste: /\/pages\/feed\.html$/, area: "feed" },
     { teste: /\/pages\/projects\/projects\.html$/, area: "projectos" },
     { teste: /\/pages\/projects\/project-details\.html$/, area: "projecto" },
     { teste: /\/pages\/projects\/create-project\.html$/, area: "criar-projecto" },
@@ -55,9 +46,6 @@
     { teste: /\/pages\/profile\/edit-profile\.html$/, area: "editar-perfil" },
     { teste: /\/pages\/company\/company-profile\.html$/, area: "empresa-perfil" },
     { teste: /\/pages\/company\/candidates\.html$/, area: "candidatos" },
-    { teste: /\/pages\/mentorship\/mentors\.html$/, area: "mentoria" },
-    { teste: /\/pages\/mentorship\/mentor-profile\.html$/, area: "mentor-profile" },
-    { teste: /\/pages\/mentorship\/mentorship-requests\.html$/, area: "mentor-pedidos" },
     { teste: /\/pages\/admin\/moderation\.html$/, area: "moderacao" },
     { teste: /\/pages\/admin\/suspicious-accounts\.html$/, area: "contas-sinalizadas" },
     { teste: /\/pages\/admin\/audit-logs\.html$/, area: "auditoria" },

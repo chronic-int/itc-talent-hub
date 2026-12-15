@@ -37,14 +37,13 @@ Não misturar português e inglês no mesmo conceito sem motivo.
 
 ## Convenções por linguagem
 
-### Python
+### PHP (backend futuro)
 
-- `snake_case` para variáveis, funções e métodos;
+- `camelCase` para métodos e funções;
 - `PascalCase` para classes;
 - `UPPER_SNAKE_CASE` para constantes;
-- módulos curtos e descritivos;
-- anotações de tipo onde aumentem clareza;
-- imports explícitos e organizados.
+- separar rotas, regras de negócio e acesso à persistência;
+- não misturar SQL, regras de negócio e construção de HTML na mesma função.
 
 ### JavaScript
 
@@ -53,6 +52,12 @@ Não misturar português e inglês no mesmo conceito sem motivo.
 - constantes globais claramente identificadas;
 - preferir `const`, usar `let` quando existir reatribuição e evitar `var`;
 - não guardar estado global sem necessidade.
+
+### MySQL (base de dados futura)
+
+- utilizar consultas parametrizadas;
+- manter nomes de domínio consistentes com o modelo de dados aprovado;
+- não alterar o esquema de dados sem autorização específica.
 
 ### HTML e CSS
 

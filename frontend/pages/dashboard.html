@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../assets/css/forms.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
 </head>
-<body class="pagina-aplicacao" data-raiz=".." data-pagina="dashboard" data-privada="true" data-perfis="estudante" data-painel="true">
+<body class="pagina-aplicacao" data-raiz=".." data-pagina="dashboard" data-privada="true" data-perfis="talento" data-painel="true">
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
   <div class="app-shell">
     <div data-componente="sidebar"></div>
@@ -30,7 +30,7 @@
       <header class="pagina-topo">
         <div>
           <span class="sobretitulo">14 de Agosto de 2026</span>
-          <h1>Olá, <span data-estudante="nome">Amélia</span>.</h1>
+          <h1>Olá, <span data-talento="nome">Amélia</span>.</h1>
           <p>O teu perfil está activo. Continua a mostrar trabalho e acompanha as oportunidades mais recentes.</p>
         </div>
         <div class="pagina-topo__accoes">
@@ -43,7 +43,6 @@
         <article class="metrica" data-revelar><span class="metrica__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><small>Perfil completo</small><strong>84%</strong></article>
         <article class="metrica" data-revelar><span class="metrica__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><small>Projectos publicados</small><strong>02</strong></article>
         <article class="metrica" data-revelar><span class="metrica__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><small>Candidaturas activas</small><strong>03</strong></article>
-        <article class="metrica" data-revelar><span class="metrica__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><small>Mentores guardados</small><strong>02</strong></article>
       </section>
 
       <div class="grelha-dashboard">
@@ -52,7 +51,7 @@
           <div class="painel__corpo lista-actividade">
             <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span><strong>Candidatura recebida pela MobiTech</strong><small>Estágio em Desenvolvimento Web · hoje</small></span><span class="estado-candidatura">Em análise</span></div>
             <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span><strong>MoveMaputo recebeu 12 visualizações</strong><small>O teu projecto está a ganhar visibilidade · ontem</small></span><a class="ligacao-seta" href="projects/project-details.html?id=1" aria-label="Ver projecto">↗</a></div>
-            <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span><strong>Sofia Nhantumbo está disponível</strong><small>Mentoria em Engenharia de Software · há 2 dias</small></span><a class="ligacao-seta" href="mentorship/mentor-profile.html?id=1" aria-label="Ver mentora">↗</a></div>
+            <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">+</span><span><strong>Novas oportunidades disponíveis</strong><small>Consulta as vagas mais recentes para o teu perfil</small></span><a class="ligacao-seta" href="opportunities/opportunities.html" aria-label="Ver oportunidades">↗</a></div>
           </div>
         </section>
 
@@ -61,7 +60,7 @@
           <div class="painel__corpo lista-actividade">
             <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">1</span><span><strong>Adicionar experiência</strong><small>Melhora o perfil profissional</small></span></div>
             <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">2</span><span><strong>Ligar repositório</strong><small>Completa o projecto MoveMaputo</small></span></div>
-            <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">3</span><span><strong>Explorar mentores</strong><small>Encontra orientação para entrevistas</small></span></div>
+            <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">3</span><span><strong>Explorar oportunidades</strong><small>Encontra o próximo passo profissional</small></span><a class="ligacao-seta" href="opportunities/opportunities.html" aria-label="Explorar oportunidades">↗</a></div>
           </div>
         </aside>
       </div>
@@ -76,10 +75,6 @@
         <div class="grelha-cartoes grelha-cartoes--dupla" data-lista="dashboard-oportunidades"></div>
       </section>
 
-      <section class="seccao seccao--compacta" aria-labelledby="dashboard-mentores">
-        <header class="seccao__cabecalho"><div><span class="sobretitulo">Mentoria</span><h2 id="dashboard-mentores">Pessoas que podem orientar</h2></div><a class="botao botao--secundario" href="mentorship/mentors.html">Ver directório</a></header>
-        <div class="grelha-cartoes grelha-cartoes--dupla" data-lista="dashboard-mentores"></div>
-      </section>
     </main>
   </div>
   <script src="../assets/js/dados-demo.js"></script>
@@ -90,8 +85,6 @@
   <script src="../assets/js/projects.js"></script>
   <script src="../assets/js/opportunities.js"></script>
   <script src="../assets/js/profile.js"></script>
-  <script src="../assets/js/mentorship.js"></script>
-  <script src="../assets/js/feed.js"></script>
   <script src="../assets/js/perfil-publico.js"></script>
   <script src="../assets/js/area-autenticada.js"></script>
 </body>

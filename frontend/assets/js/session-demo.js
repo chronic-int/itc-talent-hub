@@ -8,9 +8,8 @@
   const chaveUltimaArea = "itcTalentHubUltimaArea";
   const prefixosAplicacao = ["itcTalentHub", "itc-"];
   const areasIniciais = {
-    estudante: "dashboard",
+    talento: "dashboard",
     empresa: "empresa-dashboard",
-    mentor: "mentor-dashboard",
     administrador: "administracao"
   };
 
@@ -72,18 +71,16 @@
     return sessao;
   }
 
-  function criarSessaoTemporaria(nome, tipo = "estudante") {
+  function criarSessaoTemporaria(nome, tipo = "talento") {
     const rotas = {
-      estudante: "pages/dashboard.html",
-      empresa: "pages/company/company-dashboard.html",
-      mentor: "pages/mentorship/mentor-dashboard.html"
+      talento: "pages/dashboard.html",
+      empresa: "pages/company/company-dashboard.html"
     };
     const funcoes = {
-      estudante: "Estudante · Conta demonstrativa",
-      empresa: "Empresa · Conta demonstrativa",
-      mentor: "Mentor · Conta demonstrativa"
+      talento: "Talento · Conta demonstrativa",
+      empresa: "Empresa · Conta demonstrativa"
     };
-    const perfil = Object.hasOwn(rotas, tipo) ? tipo : "estudante";
+    const perfil = Object.hasOwn(rotas, tipo) ? tipo : "talento";
 
     return criarSessao({
       id: "registo-temporario",
@@ -148,16 +145,14 @@
 
   function obterPerfisPermitidos(caminho) {
     const regras = [
-      { teste: /\/pages\/feed\.html$/, perfis: ["estudante", "empresa", "mentor", "administrador"] },
-      { teste: /\/pages\/dashboard\.html$/, perfis: ["estudante"] },
-      { teste: /\/pages\/profile\//, perfis: ["estudante"] },
+      { teste: /\/pages\/dashboard\.html$/, perfis: ["talento"] },
+      { teste: /\/pages\/profile\//, perfis: ["talento"] },
       { teste: /\/pages\/company\//, perfis: ["empresa"] },
       { teste: /\/pages\/admin\//, perfis: ["administrador"] },
-      { teste: /\/pages\/mentorship\/(mentor-dashboard|mentorship-requests)\.html$/, perfis: ["mentor"] },
-      { teste: /\/pages\/opportunities\/applications\.html$/, perfis: ["estudante"] },
+      { teste: /\/pages\/opportunities\/applications\.html$/, perfis: ["talento"] },
       { teste: /\/pages\/opportunities\/create-opportunity\.html$/, perfis: ["empresa"] },
-      { teste: /\/pages\/projects\/create-project\.html$/, perfis: ["estudante"] },
-      { teste: /\/pages\/community\/public-profile\.html$/, perfis: ["estudante", "empresa", "mentor", "administrador"] }
+      { teste: /\/pages\/projects\/create-project\.html$/, perfis: ["talento"] },
+      { teste: /\/pages\/community\/public-profile\.html$/, perfis: ["talento", "empresa", "administrador"] }
     ];
     return regras.find((regra) => regra.teste.test(caminho))?.perfis || null;
   }

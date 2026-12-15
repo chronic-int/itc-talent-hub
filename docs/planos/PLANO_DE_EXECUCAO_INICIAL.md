@@ -1,5 +1,9 @@
 # Plano de Estrutura e Preparação Git - ITC Talent Hub
 
+> **Registo histórico — não é especificação vigente.** Este plano preserva as decisões iniciais de estrutura e Git. As referências a Python/Flask ou a um estado anterior do produto não definem a arquitectura actual. Consultar [o estado oficial](../../ESTADO_DO_PROJECTO.md) e [a preparação de integração PHP/MySQL](../frontend-handoff.md). A nota não apaga o histórico nem autoriza a reactivação do plano.
+
+> **Nota de estado — Fase 1:** este plano é histórico. As referências a Python ou Flask abaixo descrevem a proposta anterior e estão ultrapassadas; a decisão actual para o backend futuro é PHP + MySQL. Nenhuma integração é implementada nesta fase.
+
 ## Estado
 
 **Aprovado e executado.** A estrutura documental e a preparação Git foram concluídas, e o marco `v0.1` foi autorizado em 14 de Agosto de 2026.
