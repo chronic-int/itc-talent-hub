@@ -15,6 +15,10 @@
     return Array.from(contexto.querySelectorAll(selector));
   }
 
+  function servicos() {
+    return window.ITCHubServicos || null;
+  }
+
   async function obterFragmento(caminho) {
     const resposta = await fetch(`${raiz}/${caminho}`);
 
@@ -100,11 +104,13 @@
       return;
     }
 
-    contentor.replaceChildren(...valores.map(criarTag));
+    contentor.replaceChildren(...(valores || []).map(criarTag));
   }
 
   function formatarData(valor, opcoes = {}) {
+    if (!valor) return "—";
     const data = new Date(`${valor}T12:00:00`);
+    if (Number.isNaN(data.getTime())) return String(valor);
     return new Intl.DateTimeFormat("pt-PT", {
       day: "2-digit",
       month: "short",
@@ -121,16 +127,12 @@
     return url.href;
   }
 
-  function obterPerfilEmpresa(nome) {
-    return (dados.perfisPublicos || []).find((perfil) => perfil.tipo === "empresa" && perfil.nome === nome);
-  }
-
   function criarCartaoProjecto(projecto) {
     const cartao = clonarModelo("modelo-projecto");
     const caminho = `${raiz}/pages/projects/project-details.html?id=${projecto.id}`;
     const visual = seleccionar(".cartao-projecto__visual", cartao);
 
-    visual?.classList.add(`cartao-projecto__visual--${projecto.visual}`);
+    visual?.classList.add(`cartao-projecto__visual--${projecto.visual || "movimento"}`);
     preencherTexto(cartao, "[data-campo='sigla']", projecto.sigla);
     preencherTexto(cartao, "[data-campo='area']", projecto.area);
     preencherTexto(cartao, "[data-campo='data']", formatarData(projecto.data));
@@ -143,16 +145,25 @@
     definirLigacao(cartao, "[data-campo='link']", caminho);
     definirLigacao(cartao, "[data-campo='titulo-link']", caminho);
     definirLigacao(cartao, "[data-campo='ver-link']", caminho);
-    definirLigacao(cartao, "[data-campo='autor-link']", criarUrlPerfilPublico(projecto.autorTipo || "talento", projecto.autorId));
+    definirLigacao(cartao, "[data-campo='autor-link']", criarUrlPerfilPublico(projecto.autorTipo || "talento", projecto.autorId || projecto.talentoId));
     return cartao;
   }
 
   function criarCartaoOportunidade(oportunidade) {
     const cartao = clonarModelo("modelo-oportunidade");
     const caminho = `${raiz}/pages/opportunities/opportunity-details.html?id=${oportunidade.id}`;
+    const encerrada = oportunidade.estado === "Encerrada";
+
+    if (encerrada) {
+      cartao.classList.add("cartao-oportunidade--encerrada");
+    }
 
     preencherTexto(cartao, "[data-campo='sigla']", oportunidade.sigla);
-    preencherTexto(cartao, "[data-campo='tipo']", oportunidade.tipo);
+    preencherTexto(cartao, "[data-campo='tipo']", encerrada ? `${oportunidade.tipo} · Encerrada` : oportunidade.tipo);
+    const badgeTipo = seleccionar("[data-campo='tipo']", cartao);
+    if (badgeTipo && encerrada) {
+      badgeTipo.className = "badge badge--neutra";
+    }
     preencherTexto(cartao, "[data-campo='empresa']", oportunidade.empresa);
     preencherTexto(cartao, "[data-campo='titulo']", oportunidade.titulo);
     preencherTexto(cartao, "[data-campo='localizacao']", oportunidade.localizacao);
@@ -161,8 +172,12 @@
     preencherTags(cartao, "[data-campo='competencias']", oportunidade.competencias);
     definirLigacao(cartao, "[data-campo='titulo-link']", caminho);
     definirLigacao(cartao, "[data-campo='ver-link']", caminho);
-    const empresa = obterPerfilEmpresa(oportunidade.empresa);
-    if (empresa) definirLigacao(cartao, "[data-campo='empresa-link']", criarUrlPerfilPublico("empresa", empresa.id));
+
+    const empresaId = oportunidade.empresaId
+      || (dados.perfisPublicos || []).find((perfil) => perfil.tipo === "empresa" && perfil.nome === oportunidade.empresa)?.id;
+    if (empresaId) {
+      definirLigacao(cartao, "[data-campo='empresa-link']", criarUrlPerfilPublico("empresa", empresaId));
+    }
     return cartao;
   }
 
@@ -360,6 +375,236 @@
     });
   }
 
+  // --- NOTIFICAÇÕES PERSISTENTES NO CABEÇALHO AUTENTICADO ---
+
+  function construirDialogoNotificacoes() {
+    let dialogo = seleccionar("[data-dialogo-notificacoes]");
+    if (dialogo) return dialogo;
+
+    dialogo = document.createElement("dialog");
+    dialogo.className = "dialogo";
+    dialogo.dataset.dialogoNotificacoes = "true";
+    dialogo.setAttribute("aria-labelledby", "titulo-dialogo-notificacoes");
+
+    const caixa = document.createElement("div");
+    caixa.className = "dialogo__corpo";
+
+    const header = document.createElement("header");
+    const titDiv = document.createElement("div");
+    const sobre = document.createElement("span");
+    sobre.className = "sobretitulo";
+    sobre.textContent = "Centro de alertas";
+    const h2 = document.createElement("h2");
+    h2.id = "titulo-dialogo-notificacoes";
+    h2.textContent = "Notificações";
+    titDiv.append(sobre, h2);
+
+    const fechar = document.createElement("button");
+    fechar.type = "button";
+    fechar.className = "dialogo__fechar";
+    fechar.setAttribute("aria-label", "Fechar notificações");
+    fechar.textContent = "×";
+    fechar.addEventListener("click", () => dialogo.close());
+    header.append(titDiv, fechar);
+
+    const lista = document.createElement("div");
+    lista.className = "notificacoes-lista";
+    lista.dataset.listaNotificacoes = "true";
+
+    const rodape = document.createElement("div");
+    rodape.className = "formulario__accoes";
+    const marcarTodas = document.createElement("button");
+    marcarTodas.type = "button";
+    marcarTodas.className = "botao botao--secundario botao--pequeno";
+    marcarTodas.textContent = "Marcar todas como lidas";
+    marcarTodas.dataset.marcarTodasNotificacoes = "true";
+    marcarTodas.addEventListener("click", () => {
+      const sessao = window.ITCSessaoDemo?.obterSessao();
+      if (!sessao || !servicos()) return;
+      servicos().marcarTodasNotificacoesLidas(sessao);
+      renderizarNotificacoesDialogo();
+      actualizarBadgeNotificacoes();
+      mostrarToast("Todas as notificações foram marcadas como lidas.");
+    });
+
+    const fecharBtn = document.createElement("button");
+    fecharBtn.type = "button";
+    fecharBtn.className = "botao botao--primario botao--pequeno";
+    fecharBtn.textContent = "Fechar";
+    fecharBtn.addEventListener("click", () => dialogo.close());
+
+    rodape.append(marcarTodas, fecharBtn);
+    caixa.append(header, lista, rodape);
+    dialogo.append(caixa);
+    document.body.append(dialogo);
+    return dialogo;
+  }
+
+  function resolverLigacaoNotificacao(sessao, ligacao) {
+    if (!ligacao) return "";
+    if (ligacao.startsWith("http://") || ligacao.startsWith("https://")) return ligacao;
+    const partes = ligacao.split("?");
+    const ficheiro = partes[0];
+    const params = Object.fromEntries(new URLSearchParams(partes[1] || ""));
+    const mapa = {
+      "applications.html": "candidaturas",
+      "edit-profile.html": "editar-perfil",
+      "profile.html": "perfil",
+      "projects.html": "projectos",
+      "opportunity-details.html": "oportunidade",
+      "candidates.html": "candidatos",
+      "company-profile.html": "empresa-perfil",
+      "company-dashboard.html": "empresa-dashboard",
+      "entities.html": "entidades",
+      "reports.html": "denuncias"
+    };
+    const area = mapa[ficheiro];
+    if (area && window.ITCSessaoDemo) {
+      return window.ITCSessaoDemo.criarUrlArea(sessao, area, params);
+    }
+    return "";
+  }
+
+  function renderizarNotificacoesDialogo() {
+    const lista = seleccionar("[data-lista-notificacoes]");
+    const sessao = window.ITCSessaoDemo?.obterSessao();
+    if (!lista || !sessao || !servicos()) return;
+
+    const notificacoes = servicos().listarNotificacoes(sessao);
+    if (!notificacoes.length) {
+      const vazio = document.createElement("div");
+      vazio.className = "estado-vazio estado-vazio--compacto";
+      const p = document.createElement("p");
+      p.textContent = "Sem notificações de momento.";
+      vazio.append(p);
+      lista.replaceChildren(vazio);
+      return;
+    }
+
+    const itens = notificacoes.map((notif) => {
+      const card = document.createElement("article");
+      card.className = `notificacao-item ${notif.lida ? "" : "notificacao-item--nao-lida"}`.trim();
+
+      const topo = document.createElement("div");
+      topo.className = "notificacao-item__topo";
+      const titulo = document.createElement("strong");
+      titulo.textContent = notif.titulo;
+      const data = document.createElement("small");
+      data.textContent = notif.criadaEm;
+      topo.append(titulo, data);
+
+      const msg = document.createElement("p");
+      msg.textContent = notif.mensagem;
+
+      const accoes = document.createElement("div");
+      accoes.className = "notificacao-item__accoes";
+
+      const urlDestino = resolverLigacaoNotificacao(sessao, notif.ligacao);
+      if (urlDestino) {
+        const abrir = document.createElement("a");
+        abrir.className = "ligacao-seta ligacao-seta--texto";
+        abrir.href = urlDestino;
+        abrir.textContent = "Abrir →";
+        abrir.addEventListener("click", () => {
+          servicos().marcarNotificacaoLida(sessao, notif.id);
+          actualizarBadgeNotificacoes();
+          seleccionar("[data-dialogo-notificacoes]")?.close();
+        });
+        accoes.append(abrir);
+      } else {
+        accoes.append(document.createElement("span"));
+      }
+
+      if (!notif.lida) {
+        const marcar = document.createElement("button");
+        marcar.type = "button";
+        marcar.className = "botao botao--texto botao--pequeno";
+        marcar.textContent = "Marcar lida";
+        marcar.addEventListener("click", () => {
+          servicos().marcarNotificacaoLida(sessao, notif.id);
+          renderizarNotificacoesDialogo();
+          actualizarBadgeNotificacoes();
+        });
+        accoes.append(marcar);
+      } else {
+        const lidaBadge = document.createElement("span");
+        lidaBadge.className = "texto-pequeno";
+        lidaBadge.textContent = "Lida";
+        accoes.append(lidaBadge);
+      }
+
+      card.append(topo, msg, accoes);
+      return card;
+    });
+
+    lista.replaceChildren(...itens);
+  }
+
+  function actualizarBadgeNotificacoes() {
+    const sessao = window.ITCSessaoDemo?.obterSessao();
+    if (!sessao || !servicos()) return;
+    const naoLidas = servicos().contarNotificacoesNaoLidas(sessao);
+    seleccionarTodos("[data-notificacoes-contador]").forEach((el) => {
+      el.textContent = String(naoLidas);
+      el.hidden = naoLidas === 0;
+    });
+  }
+
+  function configurarSinoNotificacoes() {
+    const sessao = window.ITCSessaoDemo?.obterSessao();
+    const accoesCabecalho = seleccionar(".app-cabecalho__accoes");
+    if (!sessao || !accoesCabecalho) return;
+
+    let botao = accoesCabecalho.querySelector("[data-abrir-notificacoes]");
+    if (!botao) {
+      botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "botao-notificacoes";
+      botao.dataset.abrirNotificacoes = "true";
+      botao.setAttribute("aria-label", "Abrir notificações");
+      botao.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+      const contador = document.createElement("span");
+      contador.className = "notificacoes-contador";
+      contador.dataset.notificacoesContador = "true";
+      contador.hidden = true;
+      botao.append(contador);
+      const avatar = accoesCabecalho.querySelector(".avatar");
+      if (avatar) accoesCabecalho.insertBefore(botao, avatar);
+      else accoesCabecalho.append(botao);
+
+      botao.addEventListener("click", () => {
+        const dialogo = construirDialogoNotificacoes();
+        renderizarNotificacoesDialogo();
+        dialogo.showModal();
+      });
+    }
+
+    actualizarBadgeNotificacoes();
+  }
+
+  function configurarPesquisaGlobalCabecalho() {
+    const campo = seleccionar(".app-cabecalho .app-pesquisa input[type='search']");
+    if (!campo || campo.disabled || campo.dataset.pesquisaGlobalConfigurada === "true") return;
+    const temFiltroLocal = Object.keys(campo.dataset).some((k) => k.startsWith("pesquisa") || k.startsWith("filtro"));
+    if (temFiltroLocal) return;
+
+    campo.dataset.pesquisaGlobalConfigurada = "true";
+    campo.addEventListener("keydown", (evento) => {
+      if (evento.key !== "Enter") return;
+      const termo = campo.value.trim();
+      if (!termo) return;
+      evento.preventDefault();
+      const sessao = window.ITCSessaoDemo?.obterSessao();
+      if (!sessao) return;
+      const areaDestino = sessao.tipo === "empresa" ? "projectos" : "oportunidades";
+      if (window.ITCAreaAutenticada) {
+        window.ITCAreaAutenticada.navegar(areaDestino, { q: termo });
+      } else {
+        window.location.href = window.ITCSessaoDemo.criarUrlArea(sessao, areaDestino, { q: termo });
+      }
+    });
+  }
+
   function configurarSessaoInterface() {
     const moduloSessao = window.ITCSessaoDemo;
 
@@ -390,11 +635,18 @@
       seleccionarTodos("[data-utilizador-iniciais]").forEach((elemento) => { elemento.textContent = sessao.iniciais; });
       seleccionarTodos("[data-utilizador-nome]").forEach((elemento) => { elemento.textContent = sessao.nome; });
       seleccionarTodos("[data-utilizador-funcao]").forEach((elemento) => { elemento.textContent = sessao.funcao; });
+      const avatarCabecalho = seleccionar(".app-cabecalho__accoes .avatar");
+      if (avatarCabecalho) {
+        avatarCabecalho.textContent = sessao.iniciais;
+        avatarCabecalho.setAttribute("aria-label", sessao.nome);
+      }
       const areasPublicas = { projectos: "projectos", oportunidades: "oportunidades" };
       Object.entries(areasPublicas).forEach(([pagina, area]) => {
         const ligacao = seleccionar(`[data-nav='${pagina}']`);
         if (ligacao) ligacao.href = moduloSessao.criarUrlArea(sessao, area);
       });
+      configurarSinoNotificacoes();
+      configurarPesquisaGlobalCabecalho();
     }
 
     seleccionarTodos("[data-apenas-sem-sessao]").forEach((elemento) => { elemento.hidden = Boolean(sessao); });
@@ -426,35 +678,167 @@
   }
 
   function preencherDestaquesLanding() {
-    const projectos = seleccionar("[data-lista='projectos-destaque']");
-    const oportunidades = seleccionar("[data-lista='oportunidades-destaque']");
-    if (projectos) {
-      projectos.replaceChildren(...dados.projectos.filter((item) => item.destaque).slice(0, 3).map(criarCartaoProjecto));
+    const projectosEl = seleccionar("[data-lista='projectos-destaque']");
+    const oportunidadesEl = seleccionar("[data-lista='oportunidades-destaque']");
+    const cursosEl = seleccionar("[data-lista='cursos-itc']");
+
+    if (!projectosEl && !oportunidadesEl && !cursosEl) return;
+
+    const resumo = servicos()?.obterDadosPublicosLanding() || {
+      indicadores: {
+        talentos: (dados.talentos || []).length,
+        empresasAprovadas: (dados.empresas || []).length,
+        oportunidadesAbertas: (dados.oportunidades || []).length,
+        projectos: (dados.projectos || []).length
+      },
+      projectosDestaque: (dados.projectos || []).filter((item) => item.destaque).slice(0, 3),
+      oportunidadesDestaque: (dados.oportunidades || []).slice(0, 3),
+      cursos: dados.cursosITC || []
+    };
+
+    const mapaIndicadores = {
+      talentos: resumo.indicadores.talentos,
+      empresas: resumo.indicadores.empresasAprovadas,
+      oportunidades: resumo.indicadores.oportunidadesAbertas,
+      projectos: resumo.indicadores.projectos
+    };
+    Object.entries(mapaIndicadores).forEach(([chave, valor]) => {
+      seleccionarTodos(`[data-indicador-landing='${chave}']`).forEach((el) => {
+        el.textContent = String(valor).padStart(2, "0");
+      });
+    });
+
+    if (projectosEl) {
+      projectosEl.replaceChildren(...resumo.projectosDestaque.map(criarCartaoProjecto));
     }
 
-    if (oportunidades) {
-      oportunidades.replaceChildren(...dados.oportunidades.slice(0, 3).map(criarCartaoOportunidade));
+    if (oportunidadesEl) {
+      oportunidadesEl.replaceChildren(...resumo.oportunidadesDestaque.map(criarCartaoOportunidade));
     }
 
+    if (cursosEl && resumo.cursos.length) {
+      cursosEl.replaceChildren(...resumo.cursos.map((curso) => {
+        const card = document.createElement("article");
+        card.className = "cartao-curso";
+        card.setAttribute("data-revelar", "");
+
+        const topo = document.createElement("div");
+        topo.className = "cartao-curso__topo";
+        const sigla = document.createElement("span");
+        sigla.className = "cartao-curso__sigla";
+        sigla.textContent = curso.sigla;
+        const duracao = document.createElement("span");
+        duracao.className = "badge badge--suave";
+        duracao.textContent = curso.duracao;
+        topo.append(sigla, duracao);
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = curso.nome;
+        const desc = document.createElement("p");
+        desc.textContent = curso.descricao;
+
+        const meta = document.createElement("div");
+        meta.className = "cartao-curso__meta";
+        const talentsSpan = document.createElement("span");
+        talentsSpan.textContent = `${curso.totalTalentos ?? 0} talento(s)`;
+        const projSpan = document.createElement("span");
+        projSpan.textContent = `${curso.totalProjectos ?? 0} projecto(s)`;
+        meta.append(talentsSpan, projSpan);
+
+        card.append(topo, titulo, desc, meta);
+        return card;
+      }));
+    }
   }
 
   function preencherDashboard() {
+    const sessao = window.ITCSessaoDemo?.obterSessao();
     const nome = seleccionar("[data-talento='nome']");
     const listaProjectos = seleccionar("[data-lista='dashboard-projectos']");
     const listaOportunidades = seleccionar("[data-lista='dashboard-oportunidades']");
 
+    if (!nome && !listaProjectos && !listaOportunidades) return;
+    if (sessao && sessao.tipo !== "talento") return;
+
+    const talento = (sessao && servicos()?.obterTalentoDaSessao(sessao)) || dados.talentoActual;
+    const projectosTalento = servicos()
+      ? servicos().listarProjectosDoTalento(talento.id)
+      : (dados.projectos || []).filter((item) => item.autor === talento.nome);
+    const candidaturasTalento = servicos()
+      ? servicos().listarCandidaturasDoTalento(talento.id)
+      : (dados.candidaturas || []);
+    const favoritosTalento = servicos()
+      ? servicos().listarFavoritosDoTalento(talento.id)
+      : [];
+    const oportunidadesAbertas = servicos()
+      ? servicos().listarOportunidadesPublicas().filter((o) => (o.estado || "Aberta") === "Aberta")
+      : (dados.oportunidades || []);
+
     if (nome) {
-      nome.textContent = dados.talentoActual.nome.split(" ")[0];
+      nome.textContent = (talento.nome || sessao?.nome || "Talento").split(" ")[0];
+    }
+
+    const percentagem = servicos()
+      ? servicos().calcularPercentagemPerfil(talento, projectosTalento.length)
+      : 84;
+    const metricas = {
+      "perfil-percentagem": `${percentagem}%`,
+      "total-projectos": String(projectosTalento.length).padStart(2, "0"),
+      "total-candidaturas": String(candidaturasTalento.length).padStart(2, "0"),
+      "total-guardadas": String(favoritosTalento.length).padStart(2, "0")
+    };
+    Object.entries(metricas).forEach(([chave, valor]) => {
+      seleccionarAllUpdate(`[data-talento-metrica='${chave}']`, valor);
+    });
+
+    const actividadeEl = seleccionar("[data-talento-actividade]");
+    if (actividadeEl && sessao && servicos()) {
+      const notifs = servicos().listarNotificacoes(sessao).slice(0, 4);
+      if (notifs.length) {
+        actividadeEl.replaceChildren(...notifs.map((n) => {
+          const item = document.createElement("div");
+          item.className = "item-actividade";
+          const icone = document.createElement("span");
+          icone.className = "item-actividade__icone";
+          icone.setAttribute("aria-hidden", "true");
+          icone.textContent = n.lida ? "✓" : "•";
+          const texto = document.createElement("span");
+          const strong = document.createElement("strong");
+          strong.textContent = n.titulo;
+          const small = document.createElement("small");
+          small.textContent = `${n.mensagem} · ${n.criadaEm}`;
+          texto.append(strong, small);
+          const estado = document.createElement("span");
+          estado.className = `estado-candidatura ${n.lida ? "estado-candidatura--inactivo" : ""}`.trim();
+          estado.textContent = n.lida ? "Lida" : "Nova";
+          item.append(icone, texto, estado);
+          return item;
+        }));
+      }
     }
 
     if (listaProjectos) {
-      listaProjectos.replaceChildren(...dados.projectos.filter((item) => item.autor === dados.talentoActual.nome).slice(0, 2).map(criarCartaoProjecto));
+      if (projectosTalento.length) {
+        listaProjectos.replaceChildren(...projectosTalento.slice(0, 2).map(criarCartaoProjecto));
+      } else {
+        const vazio = document.createElement("div");
+        vazio.className = "estado-vazio estado-vazio--compacto";
+        vazio.textContent = "Ainda não publicaste projectos. Publica o teu primeiro projecto para enriquecer o portfólio.";
+        listaProjectos.replaceChildren(vazio);
+      }
     }
 
     if (listaOportunidades) {
-      listaOportunidades.replaceChildren(...dados.oportunidades.slice(0, 2).map(criarCartaoOportunidade));
+      listaOportunidades.replaceChildren(...oportunidadesAbertas.slice(0, 2).map(criarCartaoOportunidade));
     }
 
+    actualizarBadgeNotificacoes();
+  }
+
+  function seleccionarAllUpdate(selector, texto) {
+    seleccionarTodos(selector).forEach((el) => {
+      el.textContent = texto;
+    });
   }
 
   async function iniciar() {
@@ -490,6 +874,7 @@
     criarCartaoProjecto,
     criarCartaoOportunidade,
     preencherDashboard,
+    actualizarBadgeNotificacoes,
     revelarElementos,
     mostrarToast
   };

@@ -83,38 +83,93 @@
     botao.textContent = tipo === "login" ? "A entrar…" : "A criar conta…";
 
     window.setTimeout(() => {
-      let sessao;
-
-      if (tipo === "login") {
-        const resultado = sessaoDemo?.autenticar(
-          formulario.elements.email.value,
-          formulario.elements.palavraPasse.value
-        );
-
-        if (!resultado?.sucesso) {
-          const mensagem = obterMensagemAutenticacaoFalhada(resultado);
-
-          definirErro(formulario.elements.email, mensagem);
-          definirErro(formulario.elements.palavraPasse, mensagem);
-          formulario.elements.email.focus();
-          window.ITCTalentHub?.mostrarToast(mensagem, "erro");
-          botao.disabled = false;
-          botao.textContent = textoOriginal;
-          return;
-        }
-
-        sessao = resultado.sessao;
-      } else {
-        const perfil = formulario.elements.perfil?.value || "talento";
-        sessao = sessaoDemo?.criarSessaoTemporaria(formulario.elements.nome.value.trim(), perfil);
+      function restaurarBotao() {
+        botao.disabled = false;
+        botao.textContent = textoOriginal;
       }
 
-      window.ITCTalentHub?.mostrarToast(tipo === "login" ? "Sessão demonstrativa iniciada." : "Conta demonstrativa criada.");
-      botao.textContent = "Concluído";
-      window.setTimeout(() => {
-        window.location.href = sessaoDemo?.obterDestinoDepoisLogin(sessao) || "dashboard.html";
-      }, 450);
+      try {
+        if (!sessaoDemo || typeof sessaoDemo.autenticar !== "function") {
+          throw new Error("O serviço de sessão demonstrativa não está disponível.");
+        }
+
+        let sessao;
+        if (tipo === "login") {
+          const resultado = sessaoDemo.autenticar(
+            formulario.elements.email.value,
+            formulario.elements.palavraPasse.value
+          );
+
+          if (!resultado?.sucesso) {
+            const mensagem = obterMensagemAutenticacaoFalhada(resultado);
+            definirErro(formulario.elements.email, mensagem);
+            definirErro(formulario.elements.palavraPasse, mensagem);
+            formulario.elements.email.focus();
+            window.ITCTalentHub?.mostrarToast(mensagem, "erro");
+            restaurarBotao();
+            return;
+          }
+
+          sessao = resultado.sessao;
+        } else {
+          const servicos = window.ITCHubServicos;
+          const perfil = formulario.elements.perfil?.value || "talento";
+          const dadosRegisto = {
+            nome: formulario.elements.nome.value.trim(),
+            email: formulario.elements.email.value.trim(),
+            palavraPasse: formulario.elements.palavraPasse.value
+          };
+          const resultado = perfil === "empresa"
+            ? servicos?.registarEmpresa({
+              ...dadosRegisto,
+              website: formulario.elements.website.value.trim()
+            })
+            : servicos?.registarTalento(dadosRegisto);
+
+          if (!resultado?.sucesso) {
+            const mensagem = resultado?.erro || "O serviço de registo não está disponível.";
+            window.ITCTalentHub?.mostrarToast(mensagem, "erro");
+            restaurarBotao();
+            return;
+          }
+
+          if (typeof sessaoDemo.criarSessao !== "function") {
+            throw new Error("A função de criação de sessão não está disponível.");
+          }
+          sessao = sessaoDemo.criarSessao(resultado.conta);
+        }
+
+        if (!sessao || typeof sessaoDemo.obterDestinoDepoisLogin !== "function") {
+          throw new Error("Não foi possível iniciar a sessão demonstrativa.");
+        }
+
+        window.ITCTalentHub?.mostrarToast(tipo === "login" ? "Sessão demonstrativa iniciada." : "Conta demonstrativa criada.");
+        botao.textContent = "Concluído";
+        window.setTimeout(() => {
+          try {
+            window.location.href = sessaoDemo.obterDestinoDepoisLogin(sessao);
+          } catch (erro) {
+            console.error("Falha ao encaminhar após autenticação.", erro);
+            window.ITCTalentHub?.mostrarToast("A sessão foi iniciada, mas não foi possível abrir a área correspondente.", "erro");
+            restaurarBotao();
+          }
+        }, 450);
+      } catch (erro) {
+        console.error("Falha no fluxo de autenticação ou registo.", erro);
+        window.ITCTalentHub?.mostrarToast("Não foi possível concluir a operação. Tenta novamente.", "erro");
+        restaurarBotao();
+      }
     }, 700);
+  }
+
+  function actualizarCampoWebsite(formulario) {
+    const grupo = formulario.querySelector("[data-campo-empresa]");
+    const campoPerfil = formulario.elements.perfil;
+    if (!grupo || !campoPerfil) return;
+
+    const visivel = campoPerfil.value === "empresa";
+    grupo.hidden = !visivel;
+    grupo.querySelector("input").required = visivel;
   }
 
   function definirEstadoAcessosDemonstrativos(botaoActivo, activo) {
@@ -143,22 +198,36 @@
     }
 
     definirEstadoAcessosDemonstrativos(botao, true);
-    const resultado = sessaoDemo.autenticar(conta.email, conta.palavraPasseDemo);
 
-    if (!resultado?.sucesso) {
-      const mensagem = obterMensagemAutenticacaoFalhada(resultado);
+    try {
+      const resultado = sessaoDemo.autenticarDemo(conta.tipo);
+      if (!resultado?.sucesso) {
+        const mensagem = obterMensagemAutenticacaoFalhada(resultado);
+        definirEstadoAcessosDemonstrativos(botao, false);
+        window.ITCTalentHub?.mostrarToast(mensagem, "erro");
+        botao.focus();
+        return;
+      }
+
+      const perfil = botao.dataset.rotuloPerfil || "utilizador";
+      window.ITCTalentHub?.mostrarToast(`A entrar como ${perfil}.`);
+
+      window.setTimeout(() => {
+        try {
+          window.location.href = sessaoDemo.obterDestinoDepoisLogin(resultado.sessao);
+        } catch (erro) {
+          console.error("Falha ao encaminhar após autenticação demonstrativa.", erro);
+          definirEstadoAcessosDemonstrativos(botao, false);
+          window.ITCTalentHub?.mostrarToast("Não foi possível abrir a área correspondente.", "erro");
+          botao.focus();
+        }
+      }, 350);
+    } catch (erro) {
+      console.error("Falha no acesso demonstrativo.", erro);
       definirEstadoAcessosDemonstrativos(botao, false);
-      window.ITCTalentHub?.mostrarToast(mensagem, "erro");
+      window.ITCTalentHub?.mostrarToast("Não foi possível iniciar esta sessão demonstrativa.", "erro");
       botao.focus();
-      return;
     }
-
-    const perfil = botao.dataset.rotuloPerfil || "utilizador";
-    window.ITCTalentHub?.mostrarToast(`A entrar como ${perfil}.`);
-
-    window.setTimeout(() => {
-      window.location.href = sessaoDemo.obterDestinoDepoisLogin(resultado.sessao) || "dashboard.html";
-    }, 350);
   }
 
   function iniciar() {
@@ -177,6 +246,11 @@
     });
 
     document.querySelectorAll("[data-formulario='login'], [data-formulario='registo']").forEach((formulario) => {
+      actualizarCampoWebsite(formulario);
+      formulario.querySelectorAll("input[name='perfil']").forEach((campo) => {
+        campo.addEventListener("change", () => actualizarCampoWebsite(formulario));
+      });
+
       formulario.addEventListener("submit", (evento) => {
         evento.preventDefault();
 

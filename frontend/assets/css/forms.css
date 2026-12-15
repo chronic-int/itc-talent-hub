@@ -204,11 +204,12 @@
   overflow: hidden;
   flex-direction: column;
   justify-content: space-between;
-  border-right: 1px solid var(--publico-card-borda);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
   background:
-    radial-gradient(circle at 65% 40%, rgba(54, 76, 147, 0.1), transparent 40%),
-    radial-gradient(circle at 20% 80%, rgba(54, 76, 147, 0.04), transparent 45%),
-    linear-gradient(145deg, #FFFFFF, var(--publico-bg) 75%);
+    radial-gradient(circle at 75% 28%, rgba(255, 255, 255, 0.12), transparent 44%),
+    radial-gradient(circle at 15% 84%, rgba(54, 76, 147, 0.45), transparent 52%),
+    linear-gradient(155deg, var(--itc-marinho-escuro) 0%, var(--itc-marinho) 46%, var(--itc-azul) 100%);
+  color: #E2E8F8;
 }
 
 .auth-visual::before {
@@ -218,9 +219,9 @@
   width: min(720px, 90vw);
   height: min(720px, 90vw);
   transform: translate(-40%, -48%);
-  border: 2px solid rgba(54, 76, 147, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.12);
   border-radius: 50%;
-  box-shadow: 0 0 70px rgba(54, 76, 147, 0.08);
+  box-shadow: 0 0 70px rgba(0, 0, 0, 0.22);
   content: "";
 }
 
@@ -233,17 +234,31 @@
   max-width: 650px;
 }
 
+.auth-visual .sobretitulo {
+  color: #D2DCF5;
+}
+
+.auth-visual .sobretitulo::before {
+  background: #D2DCF5;
+}
+
 .auth-visual h1 {
   margin-bottom: 18px;
-  font-size: clamp(2.55rem, 5vw, 4.6rem);
-  color: var(--itc-preto);
+  font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+  color: #FFFFFF;
   line-height: 1.1;
+}
+
+.auth-visual .texto-destaque {
+  background: linear-gradient(135deg, #FFFFFF, #B7C7F2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .auth-visual p {
   max-width: 560px;
-  color: var(--publico-texto-corpo);
-  font-size: 1.05rem;
+  color: #D5E0F7;
+  font-size: 1.04rem;
   line-height: 1.6;
 }
 
@@ -256,10 +271,10 @@
 
 .auth-visual__destaques span {
   padding: 8px 14px;
-  border: 1px solid var(--publico-card-borda);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--raio-pill);
-  background: #FFFFFF;
-  color: var(--itc-azul);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
   font-size: 0.74rem;
   font-weight: 600;
 }
@@ -270,22 +285,22 @@
   padding: 18px;
   align-items: center;
   gap: 12px;
-  border: 1px solid var(--publico-card-borda);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
   box-shadow: var(--sombra-card);
   backdrop-filter: blur(14px);
 }
 
 .auth-visual__nota strong {
   display: block;
-  color: var(--itc-preto);
+  color: #FFFFFF;
   font-size: 0.86rem;
 }
 
 .auth-visual__nota small {
   display: block;
-  color: var(--publico-texto-suave);
+  color: #D2DCF5;
   font-size: 0.74rem;
 }
 
@@ -294,7 +309,63 @@
   min-height: 100vh;
   padding: 40px clamp(32px, 5vw, 72px);
   place-items: center;
-  background: var(--publico-bg);
+  background: linear-gradient(180deg, #E8EEF9 0%, #EFF3FA 100%);
+}
+
+.auth-caixa-cartao {
+  padding: 32px;
+  border: 1px solid var(--dashboard-borda);
+  border-top: 4px solid var(--itc-azul);
+  border-radius: var(--raio-grande);
+  background: #FFFFFF;
+  box-shadow: var(--sombra-card-publico);
+}
+
+.auth-modos {
+  display: grid;
+  margin-bottom: 20px;
+  padding: 5px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  border: 1px solid var(--dashboard-borda);
+  border-radius: 12px;
+  background: #E9EEF8;
+}
+
+.auth-modo {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--dashboard-texto-corpo);
+  font-size: 0.8rem;
+  font-weight: 650;
+  transition: all var(--transicao);
+}
+
+.auth-modo[aria-selected="true"] {
+  background: var(--itc-azul);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(54, 76, 147, 0.25);
+}
+
+.codigo-demo-caixa {
+  padding: 12px 14px;
+  border: 1px dashed var(--itc-azul);
+  border-radius: 10px;
+  background: var(--itc-azul-suave);
+  color: var(--itc-marinho);
+  font-size: 0.86rem;
+}
+
+.codigo-demo-caixa strong {
+  display: block;
+  margin-top: 4px;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
 }
 
 .auth-formulario {

@@ -57,6 +57,11 @@
             <input id="email-registo" name="email" type="email" autocomplete="email" placeholder="nome@itc.ac.mz" required>
             <span class="formulario__erro" data-erro="email"></span>
           </div>
+          <div class="formulario__grupo" data-campo-empresa hidden>
+            <label for="website-registo">Website da empresa</label>
+            <input id="website-registo" name="website" type="url" autocomplete="url" placeholder="https://empresa.co.mz">
+            <span class="formulario__erro" data-erro="website"></span>
+          </div>
           <div class="formulario__linha">
             <div class="formulario__grupo">
               <label for="palavra-passe-registo">Palavra-passe</label>
@@ -80,6 +85,8 @@
     </section>
   </main>
   <script src="../assets/js/dados-demo.js"></script>
+  <script src="../assets/js/repositorio-local.js"></script>
+  <script src="../assets/js/servicos-hub.js"></script>
   <script src="../assets/js/session-demo.js"></script>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/auth.js"></script>

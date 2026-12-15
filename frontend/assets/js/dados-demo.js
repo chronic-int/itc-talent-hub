@@ -1,6 +1,36 @@
 "use strict";
 
 window.dadosDemonstracao = Object.freeze({
+  cursosITC: [
+    {
+      id: "programacao-sistemas",
+      nome: "Programação de Sistemas",
+      sigla: "PS",
+      duracao: "3 anos",
+      descricao: "Desenvolvimento de aplicações web e desktop, engenharia de software, bases de dados relacionais e integração de sistemas."
+    },
+    {
+      id: "redes-computadores",
+      nome: "Redes de Computadores",
+      sigla: "RC",
+      duracao: "3 anos",
+      descricao: "Infra-estrutura de redes locais e empresariais, administração Linux, segurança de perímetro e diagnóstico de conectividade."
+    },
+    {
+      id: "gestao-sistemas",
+      nome: "Gestão de Sistemas",
+      sigla: "GS",
+      duracao: "3 anos",
+      descricao: "Análise de processos organizacionais, sistemas de informação empresarial, apoio à decisão e governança tecnológica."
+    },
+    {
+      id: "telecomunicacoes",
+      nome: "Telecomunicações",
+      sigla: "TC",
+      duracao: "3 anos",
+      descricao: "Sistemas de transmissão de dados, redes sem fios, monitorização de sinal e infra-estruturas de comunicações."
+    }
+  ],
   talentoActual: {
     id: 1,
     nome: "Amélia Mucavele",
@@ -8,27 +38,308 @@ window.dadosDemonstracao = Object.freeze({
     curso: "Programação de Sistemas",
     ano: "3.º ano",
     localizacao: "Maputo, Moçambique",
-    bio: "Estudante apaixonada por produtos digitais úteis, dados e experiências acessíveis. Procuro transformar problemas locais em soluções simples e bem construídas.",
-    competencias: ["Python", "JavaScript", "MySQL", "UI/UX"],
-    github: "github.com/ameliamucavele",
-    portfolio: "amelia.dev"
+    bio: "Estudante finalista focada em produtos digitais úteis, análise de dados e experiências web acessíveis. Procuro transformar necessidades locais em soluções simples e bem estruturadas.",
+    competencias: ["Python", "JavaScript", "MySQL", "UI/UX", "Comunicação", "Trabalho em equipa"],
+    github: "https://github.com/ameliamucavele",
+    portfolio: "https://amelia.dev"
   },
   talentos: [
-    { id: 1, nome: "Amélia Mucavele", curso: "Programação de Sistemas", iniciais: "AM" },
-    { id: 2, nome: "Edson Cossa", curso: "Redes de Computadores", iniciais: "EC" },
-    { id: 3, nome: "Nádia Bila", curso: "Gestão de Sistemas", iniciais: "NB" },
-    { id: 4, nome: "Celso Mbanze", curso: "Programação de Sistemas", iniciais: "CM" },
-    { id: 5, nome: "Lídia Matola", curso: "Telecomunicações", iniciais: "LM" },
-    { id: 6, nome: "Tomás Macuácua", curso: "Redes de Computadores", iniciais: "TM" }
+    {
+      id: 1,
+      utilizadorId: "talento-demo",
+      nome: "Amélia Mucavele",
+      iniciais: "AM",
+      email: "talento@demo.itc.local",
+      telefone: "+258 84 000 0101",
+      curso: "Programação de Sistemas",
+      ano: "3.º ano",
+      tipoTalento: "Estudante finalista",
+      localizacao: "Maputo, Moçambique",
+      fotoPerfil: "",
+      bio: "Estudante finalista focada em produtos digitais úteis, análise de dados e experiências web acessíveis. Procuro transformar necessidades locais em soluções simples e bem estruturadas.",
+      disponibilidade: "Imediata · Tempo inteiro",
+      estadoEmpregabilidade: "Disponível para estágio",
+      competenciasTecnicas: ["Python", "JavaScript", "HTML5", "CSS3", "MySQL", "UI/UX"],
+      competenciasInterpessoais: ["Comunicação clara", "Trabalho em equipa", "Resolução de problemas"],
+      competencias: ["Python", "JavaScript", "MySQL", "UI/UX"],
+      experiencias: [
+        {
+          id: "exp-1",
+          cargo: "Monitora de Laboratório Web",
+          entidade: "ITC · Núcleo Académico",
+          periodo: "2025 — Presente",
+          descricao: "Apoio técnico a colegas dos 1.º e 2.º anos na construção de interfaces HTML/CSS e consultas SQL."
+        }
+      ],
+      formacaoAcademica: [
+        {
+          id: "form-1",
+          instituicao: "Instituto de Transportes e Comunicações (ITC)",
+          curso: "Técnico Médio em Programação de Sistemas",
+          periodo: "2024 — 2026",
+          estado: "Em conclusão (3.º ano)"
+        }
+      ],
+      certificados: [
+        {
+          id: "cert-1",
+          nome: "Fundamentos de Bases de Dados Relacionais",
+          entidade: "Academia Técnica ITC",
+          ano: "2025",
+          ligacao: "https://example.com/certificados/bd-2025"
+        }
+      ],
+      idiomas: [
+        { id: "idi-1", idioma: "Português", nivel: "Nativo" },
+        { id: "idi-2", idioma: "Inglês", nivel: "Intermédio (B1)" }
+      ],
+      github: "https://github.com/ameliamucavele",
+      portfolio: "https://amelia.dev",
+      contaActivada: true
+    },
+    {
+      id: 2,
+      utilizadorId: "talento-edson",
+      nome: "Edson Cossa",
+      iniciais: "EC",
+      email: "edson.cossa@demo.itc.local",
+      telefone: "",
+      curso: "Redes de Computadores",
+      ano: "3.º ano",
+      tipoTalento: "Estudante finalista",
+      localizacao: "Maputo, Moçambique",
+      fotoPerfil: "",
+      bio: "Estudante de Redes de Computadores interessado em infra-estrutura Linux, monitorização de disponibilidade e segurança básica de redes locais.",
+      disponibilidade: "A partir de Setembro",
+      estadoEmpregabilidade: "À procura de estágio",
+      competenciasTecnicas: ["Redes TCP/IP", "Linux", "Cisco Packet Tracer", "Python"],
+      competenciasInterpessoais: ["Organização", "Documentação técnica"],
+      competencias: ["Redes", "Linux", "JavaScript"],
+      experiencias: [],
+      formacaoAcademica: [
+        {
+          id: "form-2",
+          instituicao: "Instituto de Transportes e Comunicações (ITC)",
+          curso: "Técnico Médio em Redes de Computadores",
+          periodo: "2024 — 2026",
+          estado: "Em curso"
+        }
+      ],
+      certificados: [],
+      idiomas: [
+        { id: "idi-3", idioma: "Português", nivel: "Nativo" }
+      ],
+      github: "https://github.com/edsoncossa-demo",
+      portfolio: "",
+      contaActivada: false,
+      codigoActivacaoDemo: "ITC-2026-EC02"
+    },
+    {
+      id: 3,
+      utilizadorId: "talento-nadia",
+      nome: "Nádia Bila",
+      iniciais: "NB",
+      email: "nadia.bila@demo.itc.local",
+      telefone: "",
+      curso: "Gestão de Sistemas",
+      ano: "Antigo aluno (2025)",
+      tipoTalento: "Antigo aluno",
+      localizacao: "Matola, Moçambique",
+      fotoPerfil: "",
+      bio: "Antiga aluna de Gestão de Sistemas orientada para optimização de processos, inventário e indicadores operacionais em PMEs.",
+      disponibilidade: "Imediata · Tempo inteiro",
+      estadoEmpregabilidade: "À procura do primeiro emprego",
+      competenciasTecnicas: ["MySQL", "Análise de Dados", "Python", "Excel Avançado"],
+      competenciasInterpessoais: ["Liderança de equipa", "Pensamento analítico"],
+      competencias: ["JavaScript", "MySQL", "Análise de dados"],
+      experiencias: [
+        {
+          id: "exp-2",
+          cargo: "Estagiária de Operações",
+          entidade: "Logística Sul (Exemplo)",
+          periodo: "2025 (6 meses)",
+          descricao: "Levantamento de fluxos de armazém e estruturação de folhas de controlo."
+        }
+      ],
+      formacaoAcademica: [
+        {
+          id: "form-3",
+          instituicao: "Instituto de Transportes e Comunicações (ITC)",
+          curso: "Técnico Médio em Gestão de Sistemas",
+          periodo: "2023 — 2025",
+          estado: "Concluído"
+        }
+      ],
+      certificados: [],
+      idiomas: [
+        { id: "idi-4", idioma: "Português", nivel: "Nativo" },
+        { id: "idi-5", idioma: "Inglês", nivel: "Intermédio (B2)" }
+      ],
+      github: "https://github.com/nadiabila-demo",
+      portfolio: "",
+      contaActivada: true
+    },
+    {
+      id: 4,
+      utilizadorId: "talento-celso",
+      nome: "Celso Mbanze",
+      iniciais: "CM",
+      email: "celso.mbanze@demo.itc.local",
+      telefone: "",
+      curso: "Programação de Sistemas",
+      ano: "2.º ano",
+      tipoTalento: "Estudante finalista",
+      localizacao: "Maputo, Moçambique",
+      fotoPerfil: "",
+      bio: "Desenvolvedor frontend em formação com foco em acessibilidade web e aplicações progressivas para a comunidade académica.",
+      disponibilidade: "Tempo parcial · Híbrido",
+      estadoEmpregabilidade: "Disponível para projectos",
+      competenciasTecnicas: ["HTML5", "CSS3", "JavaScript", "PWA"],
+      competenciasInterpessoais: ["Atenção ao detalhe", "Colaboração"],
+      competencias: ["HTML", "CSS", "JavaScript"],
+      experiencias: [],
+      formacaoAcademica: [
+        {
+          id: "form-4",
+          instituicao: "Instituto de Transportes e Comunicações (ITC)",
+          curso: "Técnico Médio em Programação de Sistemas",
+          periodo: "2025 — 2027",
+          estado: "Em curso"
+        }
+      ],
+      certificados: [],
+      idiomas: [{ id: "idi-6", idioma: "Português", nivel: "Nativo" }],
+      github: "https://github.com/celsombanze-demo",
+      portfolio: "",
+      contaActivada: true
+    },
+    {
+      id: 5,
+      utilizadorId: "talento-lidia",
+      nome: "Lídia Matola",
+      iniciais: "LM",
+      email: "lidia.matola@demo.itc.local",
+      telefone: "",
+      curso: "Telecomunicações",
+      ano: "3.º ano",
+      tipoTalento: "Estudante finalista",
+      localizacao: "Maputo, Moçambique",
+      fotoPerfil: "",
+      bio: "Estudante de Telecomunicações dedicada à visualização de dados técnicos, eficiência energética e desenho de interfaces claras.",
+      disponibilidade: "Imediata",
+      estadoEmpregabilidade: "Disponível para estágio",
+      competenciasTecnicas: ["Telecomunicações", "UI/UX", "Visualização de Dados"],
+      competenciasInterpessoais: ["Apresentação técnica", "Empatia"],
+      competencias: ["Telecomunicações", "UI/UX", "Dados"],
+      experiencias: [],
+      formacaoAcademica: [],
+      certificados: [],
+      idiomas: [{ id: "idi-7", idioma: "Português", nivel: "Nativo" }],
+      github: "",
+      portfolio: "",
+      contaActivada: true
+    },
+    {
+      id: 6,
+      utilizadorId: "talento-tomas",
+      nome: "Tomás Macuácua",
+      iniciais: "TM",
+      email: "tomas.macuacua@demo.itc.local",
+      telefone: "",
+      curso: "Redes de Computadores",
+      ano: "Antigo aluno (2025)",
+      tipoTalento: "Antigo aluno",
+      localizacao: "Maputo, Moçambique",
+      fotoPerfil: "",
+      bio: "Técnico formado em Redes de Computadores com experiência prática em sistemas web ligeiros e suporte técnico.",
+      disponibilidade: "Imediata",
+      estadoEmpregabilidade: "À procura do primeiro emprego",
+      competenciasTecnicas: ["Redes", "Linux", "MySQL", "JavaScript"],
+      competenciasInterpessoais: ["Atendimento ao utilizador", "Pontualidade"],
+      competencias: ["Redes", "Linux", "MySQL"],
+      experiencias: [],
+      formacaoAcademica: [],
+      certificados: [],
+      idiomas: [{ id: "idi-8", idioma: "Português", nivel: "Nativo" }],
+      github: "",
+      portfolio: "",
+      contaActivada: true
+    }
   ],
   empresas: [
-    { id: 1, nome: "MobiTech", sigla: "MT", area: "Tecnologia e mobilidade" },
-    { id: 2, nome: "Conecta Moçambique", sigla: "CM", area: "Redes e operações" },
-    { id: 3, nome: "BlueWave Systems", sigla: "BW", area: "Serviços digitais" }
+    {
+      id: 1,
+      utilizadorId: "empresa-demo",
+      nome: "MobiTech",
+      sigla: "MT",
+      area: "Tecnologia e mobilidade",
+      localizacao: "Maputo, Moçambique",
+      descricao: "Empresa moçambicana de produtos digitais para mobilidade, operações e serviços urbanos. Acompanha estagiários do ITC com objectivos semanais e revisão técnica.",
+      experienciaTalentos: "Estágios acompanhados com revisão semanal de código, integração em equipas multidisciplinares e contacto com projectos reais.",
+      areasTrabalho: ["Desenvolvimento Web", "Dados", "Produto", "Mobilidade"],
+      website: "https://mobitech.demo.local",
+      equipa: "24 colaboradores",
+      emailContacto: "recrutamento@mobitech.demo.local",
+      estadoAprovacao: "Aprovada",
+      motivoAprovacao: "Organização verificada para programas de estágio ITC.",
+      criadaEm: "2025-03-10"
+    },
+    {
+      id: 2,
+      utilizadorId: "empresa-conecta",
+      nome: "Conecta Moçambique",
+      sigla: "CM",
+      area: "Redes e operações",
+      localizacao: "Matola, Moçambique",
+      descricao: "Ligamos organizações através de infra-estruturas de redes empresariais e operações tecnológicas fiáveis.",
+      experienciaTalentos: "Acompanhamento prático em redes, suporte técnico e operação de infra-estrutura.",
+      areasTrabalho: ["Redes", "Linux", "Operações"],
+      website: "https://conectamz.demo.local",
+      equipa: "42 colaboradores",
+      emailContacto: "talentos@conectamz.demo.local",
+      estadoAprovacao: "Aprovada",
+      motivoAprovacao: "Parceira institucional validada.",
+      criadaEm: "2025-05-18"
+    },
+    {
+      id: 3,
+      utilizadorId: "empresa-bluewave",
+      nome: "BlueWave Systems",
+      sigla: "BW",
+      area: "Serviços digitais",
+      localizacao: "Maputo, Moçambique",
+      descricao: "Desenhamos serviços digitais orientados para inclusão, clareza e impacto local.",
+      experienciaTalentos: "Bolsas de projecto e oportunidades de primeiro emprego para recém-formados.",
+      areasTrabalho: ["UI/UX", "Serviços", "Pesquisa", "Suporte"],
+      website: "https://bluewave.demo.local",
+      equipa: "18 colaboradores",
+      emailContacto: "carreiras@bluewave.demo.local",
+      estadoAprovacao: "Aprovada",
+      motivoAprovacao: "Empresa parceira aprovada.",
+      criadaEm: "2025-07-02"
+    },
+    {
+      id: 4,
+      utilizadorId: "empresa-teste-4",
+      nome: "Empresa Teste 4",
+      sigla: "E4",
+      area: "Logística e serviços",
+      localizacao: "Maputo, Moçambique",
+      descricao: "Organização de demonstração em fase de validação documental pela equipa administrativa.",
+      experienciaTalentos: "Em análise administrativa.",
+      areasTrabalho: ["Operações", "Suporte"],
+      website: "https://empresateste4.demo.local",
+      equipa: "10 colaboradores",
+      emailContacto: "contato@empresateste4.demo.local",
+      estadoAprovacao: "Pendente",
+      motivoAprovacao: "Aguarda validação inicial da administração.",
+      criadaEm: "2026-08-10"
+    }
   ],
   projectos: [
     {
       id: 1,
+      talentoId: 1,
       titulo: "MoveMaputo",
       sigla: "MM",
       area: "Mobilidade",
@@ -44,16 +355,18 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/movemaputo",
       demonstracao: "https://example.com/movemaputo/demo",
       visual: "movimento",
-      destaque: true
+      destaque: true,
+      estadoModeracao: "Publicado"
     },
     {
       id: 2,
+      talentoId: 3,
       titulo: "StockFlow",
       sigla: "SF",
       area: "Gestão",
       resumo: "Controlo de inventário pensado para pequenos negócios que precisam de decisões rápidas.",
       descricao: "O StockFlow apresenta entradas, saídas, níveis críticos e histórico de produtos num painel directo. A solução foi desenhada para funcionar com equipas pequenas e processos simples.",
-      tecnologias: ["Python", "Flask", "MySQL"],
+      tecnologias: ["Python", "PHP", "MySQL"],
       autor: "Nádia Bila",
       autorId: 3,
       autorTipo: "talento",
@@ -63,14 +376,16 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/stockflow",
       demonstracao: "https://example.com/stockflow/demo",
       visual: "dados",
-      destaque: true
+      destaque: true,
+      estadoModeracao: "Publicado"
     },
     {
       id: 3,
+      talentoId: 4,
       titulo: "Campus Link",
       sigla: "CL",
       area: "Comunidade",
-      resumo: "Agenda académica colaborativa para actividades, clubes e anúncios relevantes do campus.",
+      resumo: "Agenda académica organizada para actividades, clubes e anúncios relevantes do campus.",
       descricao: "O Campus Link organiza actividades académicas e oportunidades de participação por data, tema e curso. O projecto pretende reduzir informação dispersa e melhorar o envolvimento estudantil.",
       tecnologias: ["HTML", "CSS", "JavaScript"],
       autor: "Celso Mbanze",
@@ -82,10 +397,12 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/campus-link",
       demonstracao: "https://example.com/campus-link/demo",
       visual: "rede",
-      destaque: true
+      destaque: true,
+      estadoModeracao: "Publicado"
     },
     {
       id: 4,
+      talentoId: 5,
       titulo: "Energia Clara",
       sigla: "EC",
       area: "Energia",
@@ -101,10 +418,12 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/energia-clara",
       demonstracao: "https://example.com/energia-clara/demo",
       visual: "energia",
-      destaque: true
+      destaque: true,
+      estadoModeracao: "Publicado"
     },
     {
       id: 5,
+      talentoId: 2,
       titulo: "NetWatch Lab",
       sigla: "NW",
       area: "Redes",
@@ -120,16 +439,18 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/netwatch-lab",
       demonstracao: "https://example.com/netwatch-lab/demo",
       visual: "rede",
-      destaque: false
+      destaque: false,
+      estadoModeracao: "Publicado"
     },
     {
       id: 6,
+      talentoId: 6,
       titulo: "Fila Zero",
       sigla: "FZ",
       area: "Serviços",
       resumo: "Organização de senhas e atendimento para reduzir filas em pequenos serviços.",
       descricao: "O protótipo permite emitir senhas, acompanhar o estado do atendimento e visualizar métricas simples. Foi pensado para operações com infra-estrutura limitada.",
-      tecnologias: ["Flask", "MySQL", "JavaScript"],
+      tecnologias: ["PHP", "MySQL", "JavaScript"],
       autor: "Tomás Macuácua",
       autorId: 6,
       autorTipo: "talento",
@@ -139,10 +460,12 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/fila-zero",
       demonstracao: "https://example.com/fila-zero/demo",
       visual: "movimento",
-      destaque: false
+      destaque: false,
+      estadoModeracao: "Publicado"
     },
     {
       id: 7,
+      talentoId: 1,
       titulo: "Bolsa ITC",
       sigla: "BI",
       area: "Educação",
@@ -158,10 +481,12 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/bolsa-itc",
       demonstracao: "https://example.com/bolsa-itc/demo",
       visual: "dados",
-      destaque: false
+      destaque: false,
+      estadoModeracao: "Publicado"
     },
     {
       id: 8,
+      talentoId: 4,
       titulo: "Oficina Segura",
       sigla: "OS",
       area: "Segurança",
@@ -177,100 +502,287 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/oficina-segura",
       demonstracao: "https://example.com/oficina-segura/demo",
       visual: "energia",
-      destaque: false
+      destaque: false,
+      estadoModeracao: "Publicado"
     }
   ],
   oportunidades: [
     {
       id: 1,
+      empresaId: 1,
       titulo: "Estágio em Desenvolvimento Web",
       empresa: "MobiTech",
       sigla: "MT",
       tipo: "Estágio",
       localizacao: "Maputo",
       modalidade: "Híbrido",
+      vagas: 2,
       resumo: "Integra uma equipa de produto e participa no desenvolvimento de serviços web para mobilidade.",
-      descricao: "Procuramos estudante com bases sólidas de HTML, CSS e JavaScript, curiosidade por Python e vontade de aprender em equipa. O estágio inclui acompanhamento semanal e participação em revisões de produto.",
+      descricao: "Procuramos estudante com bases sólidas de HTML, CSS e JavaScript, curiosidade por PHP ou Python e vontade de aprender em equipa. O estágio inclui acompanhamento semanal e participação em revisões de produto.",
+      requisitos: "Estudante finalista ou antigo aluno do ITC com portfólio demonstrável em desenvolvimento web.",
       competencias: ["HTML", "CSS", "JavaScript"],
-      prazo: "2026-09-05",
-      publicadaEm: "2026-08-11"
+      prazo: "2027-03-30",
+      publicadaEm: "2026-11-11",
+      estado: "Aberta",
+      estadoModeracao: "Publicado"
     },
     {
       id: 2,
+      empresaId: 2,
       titulo: "Assistente de Redes",
       empresa: "Conecta Moçambique",
       sigla: "CM",
       tipo: "Estágio",
       localizacao: "Matola",
       modalidade: "Presencial",
+      vagas: 1,
       resumo: "Apoio à configuração, documentação e monitorização de redes empresariais.",
       descricao: "A oportunidade envolve acompanhamento de equipas técnicas, inventário de equipamentos e apoio a tarefas de diagnóstico. Valorizamos organização e comunicação clara.",
+      requisitos: "Conhecimentos de TCP/IP, Linux básico e disponibilidade presencial na Matola.",
       competencias: ["Networking", "Linux", "Suporte"],
-      prazo: "2026-09-02",
-      publicadaEm: "2026-08-09"
+      prazo: "2027-03-15",
+      publicadaEm: "2026-11-09",
+      estado: "Aberta",
+      estadoModeracao: "Publicado"
     },
     {
       id: 3,
+      empresaId: 3,
       titulo: "Técnico Júnior de Suporte",
       empresa: "BlueWave Systems",
       sigla: "BW",
       tipo: "Primeiro emprego",
       localizacao: "Maputo",
       modalidade: "Presencial",
+      vagas: 2,
       resumo: "Atendimento técnico, manutenção de postos de trabalho e documentação de incidentes.",
       descricao: "Função de entrada para candidato atento, paciente e capaz de explicar soluções. Inclui formação interna em ferramentas de atendimento e segurança básica.",
+      requisitos: "Formação concluída no ITC em Redes ou Programação; boa comunicação oral e escrita.",
       competencias: ["Windows", "Hardware", "Comunicação"],
-      prazo: "2026-09-12",
-      publicadaEm: "2026-08-08"
+      prazo: "2027-04-10",
+      publicadaEm: "2026-11-08",
+      estado: "Aberta",
+      estadoModeracao: "Publicado"
     },
     {
       id: 4,
+      empresaId: 1,
       titulo: "Estágio em Análise de Dados",
       empresa: "MobiTech",
       sigla: "MT",
       tipo: "Estágio",
       localizacao: "Remoto",
       modalidade: "Remoto",
+      vagas: 1,
       resumo: "Preparação de dados, relatórios e visualizações para projectos de impacto local.",
       descricao: "O estágio trabalha com conjuntos de dados pequenos e casos reais supervisionados. São valorizados Python, folhas de cálculo e capacidade de apresentar conclusões.",
+      requisitos: "Conhecimentos em SQL e lógica de tratamento de dados.",
       competencias: ["Python", "SQL", "Dados"],
-      prazo: "2026-09-08",
-      publicadaEm: "2026-08-06"
+      prazo: "2027-03-25",
+      publicadaEm: "2026-11-06",
+      estado: "Aberta",
+      estadoModeracao: "Publicado"
     },
     {
       id: 5,
+      empresaId: 3,
       titulo: "Bolsa de Projecto UI/UX",
       empresa: "BlueWave Systems",
       sigla: "BW",
       tipo: "Projecto",
       localizacao: "Maputo",
       modalidade: "Híbrido",
+      vagas: 1,
       resumo: "Pesquisa e desenho de uma experiência móvel para serviços de educação financeira.",
       descricao: "Bolsa de curta duração para estudante com portfólio, capacidade de pesquisa e atenção a acessibilidade. O trabalho será acompanhado por uma designer sénior.",
+      requisitos: "Portfólio com pelo menos 1 projecto de interface ou protótipo navegável.",
       competencias: ["UI/UX", "Figma", "Pesquisa"],
-      prazo: "2026-08-30",
-      publicadaEm: "2026-08-04"
+      prazo: "2026-10-30",
+      publicadaEm: "2026-09-04",
+      estado: "Encerrada",
+      estadoModeracao: "Publicado"
     },
     {
       id: 6,
-      titulo: "Programa de Talentos 2026",
+      empresaId: 2,
+      titulo: "Programa de Talentos 2027",
       empresa: "Conecta Moçambique",
       sigla: "CM",
       tipo: "Programa",
       localizacao: "Maputo",
       modalidade: "Presencial",
+      vagas: 3,
       resumo: "Rotação por operações, tecnologia e suporte para recém-formados do ITC.",
       descricao: "Programa de seis meses com rotações e acompanhamento. Procuramos candidatos com bom desempenho académico, iniciativa e interesse por operações tecnológicas.",
+      requisitos: "Finalistas ou antigos alunos do ITC de qualquer área tecnológica.",
       competencias: ["Tecnologia", "Operações", "Equipa"],
-      prazo: "2026-09-15",
-      publicadaEm: "2026-08-01"
+      prazo: "2027-04-20",
+      publicadaEm: "2026-11-01",
+      estado: "Aberta",
+      estadoModeracao: "Publicado"
     }
   ],
   candidaturas: [
-    { id: 1, oportunidadeId: 1, titulo: "Estágio em Desenvolvimento Web", empresa: "MobiTech", estado: "Em análise", data: "2026-08-12" },
-    { id: 2, oportunidadeId: 4, titulo: "Estágio em Análise de Dados", empresa: "MobiTech", estado: "Entrevista", data: "2026-08-09" },
-    { id: 3, oportunidadeId: 5, titulo: "Bolsa de Projecto UI/UX", empresa: "BlueWave Systems", estado: "Enviada", data: "2026-08-07" },
-    { id: 4, oportunidadeId: 2, titulo: "Assistente de Redes", empresa: "Conecta Moçambique", estado: "Não seleccionada", data: "2026-08-03" }
+    {
+      id: 1,
+      oportunidadeId: 1,
+      talentoId: 1,
+      titulo: "Estágio em Desenvolvimento Web",
+      empresa: "MobiTech",
+      mensagem: "Desenvolvi o MoveMaputo e apoio laboratórios web no ITC. Gostaria de integrar a equipa de produto.",
+      compatibilidade: 92,
+      estado: "Em análise",
+      data: "2026-11-12",
+      actualizadaEm: "2026-11-14",
+      historicoEstados: [
+        { estado: "Enviada", data: "2026-11-12", nota: "Candidatura submetida pelo talento." },
+        { estado: "Em análise", data: "2026-11-14", nota: "Equipa da MobiTech iniciou revisão de portfólio." }
+      ]
+    },
+    {
+      id: 2,
+      oportunidadeId: 4,
+      talentoId: 1,
+      titulo: "Estágio em Análise de Dados",
+      empresa: "MobiTech",
+      mensagem: "Tenho base em MySQL e Python aplicada a projectos académicos.",
+      compatibilidade: 86,
+      estado: "Entrevista",
+      data: "2026-11-09",
+      actualizadaEm: "2026-11-15",
+      historicoEstados: [
+        { estado: "Enviada", data: "2026-11-09", nota: "Candidatura submetida." },
+        { estado: "Entrevista", data: "2026-11-15", nota: "Entrevista técnica agendada." }
+      ]
+    },
+    {
+      id: 3,
+      oportunidadeId: 5,
+      talentoId: 1,
+      titulo: "Bolsa de Projecto UI/UX",
+      empresa: "BlueWave Systems",
+      mensagem: "Tenho interesse em acessibilidade e desenho de interfaces móveis.",
+      compatibilidade: 81,
+      estado: "Enviada",
+      data: "2026-10-07",
+      actualizadaEm: "2026-10-07",
+      historicoEstados: [
+        { estado: "Enviada", data: "2026-10-07", nota: "Candidatura submetida." }
+      ]
+    },
+    {
+      id: 4,
+      oportunidadeId: 2,
+      talentoId: 1,
+      titulo: "Assistente de Redes",
+      empresa: "Conecta Moçambique",
+      mensagem: "Disponibilidade imediata para aprendizagem em redes.",
+      compatibilidade: 65,
+      estado: "Não seleccionada",
+      data: "2026-11-03",
+      actualizadaEm: "2026-11-10",
+      historicoEstados: [
+        { estado: "Enviada", data: "2026-11-03", nota: "Candidatura submetida." },
+        { estado: "Não seleccionada", data: "2026-11-10", nota: "Perfil mais orientado para programação." }
+      ]
+    },
+    {
+      id: 5,
+      oportunidadeId: 4,
+      talentoId: 3,
+      titulo: "Estágio em Análise de Dados",
+      empresa: "MobiTech",
+      mensagem: "Experiência com folhas de inventário e MySQL no projecto StockFlow.",
+      compatibilidade: 88,
+      estado: "Entrevista",
+      data: "2026-11-10",
+      actualizadaEm: "2026-11-13",
+      historicoEstados: [
+        { estado: "Enviada", data: "2026-11-10", nota: "Candidatura submetida." },
+        { estado: "Entrevista", data: "2026-11-13", nota: "Pré-seleccionada para entrevista." }
+      ]
+    },
+    {
+      id: 6,
+      oportunidadeId: 1,
+      talentoId: 4,
+      titulo: "Estágio em Desenvolvimento Web",
+      empresa: "MobiTech",
+      mensagem: "Autor do Campus Link em HTML, CSS e JavaScript acessível.",
+      compatibilidade: 84,
+      estado: "Enviada",
+      data: "2026-11-13",
+      actualizadaEm: "2026-11-13",
+      historicoEstados: [
+        { estado: "Enviada", data: "2026-11-13", nota: "Candidatura submetida." }
+      ]
+    }
+  ],
+  favoritos: [
+    { id: 1, talentoId: 1, oportunidadeId: 3, guardadaEm: "2026-11-14" }
+  ],
+  notificacoes: [
+    {
+      id: 1,
+      destinatarioTipo: "talento",
+      destinatarioId: 1,
+      titulo: "Actualização de candidatura",
+      mensagem: "A tua candidatura a Estágio em Análise de Dados (MobiTech) avançou para Entrevista.",
+      tipo: "sucesso",
+      ligacao: "applications.html",
+      lida: false,
+      criadaEm: "2026-11-15 10:30"
+    },
+    {
+      id: 2,
+      destinatarioTipo: "talento",
+      destinatarioId: 1,
+      titulo: "Nova oportunidade relevante",
+      mensagem: "A Conecta Moçambique publicou o Programa de Talentos 2027.",
+      tipo: "info",
+      ligacao: "opportunity-details.html?id=6",
+      lida: false,
+      criadaEm: "2026-11-11 09:00"
+    },
+    {
+      id: 3,
+      destinatarioTipo: "empresa",
+      destinatarioId: 1,
+      titulo: "Nova candidatura recebida",
+      mensagem: "Celso Mbanze candidatou-se a Estágio em Desenvolvimento Web.",
+      tipo: "info",
+      ligacao: "candidates.html",
+      lida: false,
+      criadaEm: "2026-11-13 14:15"
+    },
+    {
+      id: 4,
+      destinatarioTipo: "empresa",
+      destinatarioId: 1,
+      titulo: "Empresa aprovada",
+      mensagem: "O perfil da MobiTech está aprovado para publicação de oportunidades.",
+      tipo: "sucesso",
+      ligacao: "company-profile.html",
+      lida: true,
+      criadaEm: "2026-11-01 08:30"
+    }
+  ],
+  denuncias: [
+    {
+      id: 1,
+      denuncianteTipo: "talento",
+      denuncianteId: 1,
+      denuncianteNome: "Amélia Mucavele",
+      alvoTipo: "empresa",
+      alvoId: 4,
+      alvoTitulo: "Empresa Teste 4",
+      categoria: "Informação incompleta ou duplicada",
+      descricao: "Foram detectadas descrições repetidas e sem identificação clara das condições do estágio.",
+      estado: "Em análise",
+      decisaoAdministrativa: "Empresa colocada em estado Pendente para verificação documental pela administração.",
+      criadaEm: "2026-11-10 11:20",
+      analisadaEm: "2026-11-11 09:40"
+    }
   ],
   empresaActual: {
     id: 1,
@@ -279,69 +791,92 @@ window.dadosDemonstracao = Object.freeze({
     area: "Tecnologia e mobilidade",
     localizacao: "Maputo, Moçambique",
     descricao: "Empresa moçambicana de produtos digitais para mobilidade, operações e serviços urbanos.",
-    website: "mobitech.demo.local",
+    website: "https://mobitech.demo.local",
     equipa: "24 colaboradores",
     oportunidadesActivas: 2
   },
   perfisPublicos: [
     { id: 1, tipo: "talento", nome: "Amélia Mucavele", iniciais: "AM", funcao: "Talento · Programação de Sistemas", titulo: "Programação de Sistemas · 3.º ano", localizacao: "Maputo, Moçambique", bio: "Construo produtos digitais úteis, orientados para problemas locais e experiências acessíveis.", competencias: ["Python", "JavaScript", "MySQL", "UI/UX"] },
     { id: 2, tipo: "talento", nome: "Edson Cossa", iniciais: "EC", funcao: "Talento · Redes de Computadores", titulo: "Redes de Computadores · 3.º ano", localizacao: "Maputo, Moçambique", bio: "Interesso-me por infra-estrutura, Linux e monitorização de redes em ambientes de aprendizagem.", competencias: ["Redes", "Linux", "JavaScript"] },
-    { id: 3, tipo: "talento", nome: "Nádia Bila", iniciais: "NB", funcao: "Talento · Gestão de Sistemas", titulo: "Gestão de Sistemas · 3.º ano", localizacao: "Matola, Moçambique", bio: "Transformo processos de pequenos negócios em sistemas simples, claros e baseados em dados.", competencias: ["JavaScript", "MySQL", "Análise de dados"] },
+    { id: 3, tipo: "talento", nome: "Nádia Bila", iniciais: "NB", funcao: "Talento · Gestão de Sistemas", titulo: "Gestão de Sistemas · Antigo aluno", localizacao: "Matola, Moçambique", bio: "Transformo processos de pequenos negócios em sistemas simples, claros e baseados em dados.", competencias: ["JavaScript", "MySQL", "Análise de dados"] },
     { id: 4, tipo: "talento", nome: "Celso Mbanze", iniciais: "CM", funcao: "Talento · Programação de Sistemas", titulo: "Programação de Sistemas · 2.º ano", localizacao: "Maputo, Moçambique", bio: "Gosto de criar ferramentas para a comunidade académica com atenção à acessibilidade.", competencias: ["HTML", "CSS", "JavaScript"] },
     { id: 5, tipo: "talento", nome: "Lídia Matola", iniciais: "LM", funcao: "Talento · Telecomunicações", titulo: "Telecomunicações · 3.º ano", localizacao: "Maputo, Moçambique", bio: "Exploro visualização, energia e comunicação de informação técnica para públicos diversos.", competencias: ["Telecomunicações", "UI/UX", "Dados"] },
-    { id: 6, tipo: "talento", nome: "Tomás Macuácua", iniciais: "TM", funcao: "Talento · Redes de Computadores", titulo: "Redes de Computadores · 2.º ano", localizacao: "Maputo, Moçambique", bio: "Desenvolvo protótipos simples para melhorar serviços e operações com recursos limitados.", competencias: ["Redes", "Linux", "MySQL"] },
+    { id: 6, tipo: "talento", nome: "Tomás Macuácua", iniciais: "TM", funcao: "Talento · Redes de Computadores", titulo: "Redes de Computadores · Antigo aluno", localizacao: "Maputo, Moçambique", bio: "Desenvolvo protótipos simples para melhorar serviços e operações com recursos limitados.", competencias: ["Redes", "Linux", "MySQL"] },
     { id: 1, tipo: "empresa", nome: "MobiTech", iniciais: "MT", funcao: "Empresa · Tecnologia e mobilidade", titulo: "Tecnologia e mobilidade", localizacao: "Maputo, Moçambique", bio: "Criamos produtos digitais para mobilidade, operações e serviços urbanos.", competencias: ["Desenvolvimento Web", "Dados", "Produto"] },
-    { id: 2, tipo: "empresa", nome: "Conecta Moçambique", iniciais: "CM", funcao: "Empresa · Redes e operações", titulo: "Redes e operações", localizacao: "Maputo, Moçambique", bio: "Ligamos organizações através de infra-estruturas e operações tecnológicas fiáveis.", competencias: ["Redes", "Linux", "Operações"] },
-    { id: 3, tipo: "empresa", nome: "BlueWave Systems", iniciais: "BW", funcao: "Empresa · Serviços digitais", titulo: "Serviços digitais", localizacao: "Maputo, Moçambique", bio: "Desenhamos serviços digitais orientados para inclusão, clareza e impacto local.", competencias: ["UI/UX", "Serviços", "Pesquisa"] },
-    { id: "conta-nova-17", tipo: "talento", nome: "Conta Nova 17", iniciais: "C17", funcao: "Talento · Perfil em revisão", titulo: "Perfil com conteúdo em revisão", localizacao: "Informação não publicada", bio: "Este perfil possui apenas informação pública mínima enquanto o conteúdo é analisado.", competencias: [] }
+    { id: 2, tipo: "empresa", nome: "Conecta Moçambique", iniciais: "CM", funcao: "Empresa · Redes e operações", titulo: "Redes e operações", localizacao: "Matola, Moçambique", bio: "Ligamos organizações através de infra-estruturas e operações tecnológicas fiáveis.", competencias: ["Redes", "Linux", "Operações"] },
+    { id: 3, tipo: "empresa", nome: "BlueWave Systems", iniciais: "BW", funcao: "Empresa · Serviços digitais", titulo: "Serviços digitais", localizacao: "Maputo, Moçambique", bio: "Desenhamos serviços digitais orientados para inclusão, clareza e impacto local.", competencias: ["UI/UX", "Serviços", "Pesquisa"] }
   ],
   contasDemo: [
     {
       id: "talento-demo",
       perfilPublicoId: 1,
+      perfilId: 1,
       tipo: "talento",
       nome: "Amélia Mucavele",
       iniciais: "AM",
       funcao: "Talento · 3.º ano",
       email: "talento@demo.itc.local",
-      palavraPasseDemo: "Talento2026!",
+      sal: "sal-talento",
+      palavraPasseHash: "57a6d4517dcb06aebad221430db9aa29c86fd21eaa095e62d507d1ee70ae7045",
       rotaInicial: "pages/dashboard.html",
-      estado: "Activa"
+      estado: "Activa",
+      activada: true
+    },
+    {
+      id: "talento-edson",
+      perfilPublicoId: 2,
+      perfilId: 2,
+      tipo: "talento",
+      nome: "Edson Cossa",
+      iniciais: "EC",
+      funcao: "Talento · 3.º ano",
+      email: "edson.cossa@demo.itc.local",
+      sal: "sal-edson",
+      palavraPasseHash: "651a374897972583413b4ca3fbd0eb3e61056a3aa41f549593152fe8f29411b8",
+      rotaInicial: "pages/dashboard.html",
+      estado: "Activa",
+      activada: false
     },
     {
       id: "empresa-demo",
       perfilPublicoId: 1,
+      perfilId: 1,
       tipo: "empresa",
       nome: "MobiTech",
       iniciais: "MT",
       funcao: "Empresa · Tecnologia",
       email: "empresa@demo.itc.local",
-      palavraPasseDemo: "Empresa2026!",
+      sal: "sal-empresa",
+      palavraPasseHash: "3579a1e517c21d823a0922008e55f5e47828d9e84e1d3c5ddf4ed78ec896c2e3",
       rotaInicial: "pages/company/company-dashboard.html",
-      estado: "Activa"
+      estado: "Activa",
+      activada: true
     },
     {
       id: "admin-demo",
       perfilPublicoId: 1,
+      perfilId: 1,
       tipo: "administrador",
       nome: "Administração ITC",
       iniciais: "AD",
       funcao: "Administrador",
       email: "admin@demo.itc.local",
-      palavraPasseDemo: "Admin2026!",
+      sal: "sal-admin",
+      palavraPasseHash: "3895faeafefce821d56125211abbf457044f29158717898e1a31798ecdc6fea1",
       rotaInicial: "pages/admin/admin-dashboard.html",
-      estado: "Activa"
+      estado: "Activa",
+      activada: true
     }
   ],
   contasSinalizadas: [
-    { id: "empresa-demo", nome: "MobiTech", tipo: "Empresa", iniciais: "MT", risco: "Baixo", motivo: "Volume elevado de publicações em teste", estado: "Activa", sinalizadaEm: "2026-08-14" },
-    { id: "conta-nova-17", nome: "Conta Nova 17", tipo: "Talento", iniciais: "C17", risco: "Elevado", motivo: "Ligações repetidas para domínio não validado", estado: "Em observação", sinalizadaEm: "2026-08-12" },
-    { id: "empresa-teste-4", nome: "Empresa Teste 4", tipo: "Empresa", iniciais: "E4", risco: "Elevado", motivo: "Oportunidades duplicadas e potencialmente enganosas", estado: "Suspensa temporariamente", sinalizadaEm: "2026-08-10" }
+    { id: "empresa-demo", nome: "MobiTech", tipo: "Empresa", iniciais: "MT", risco: "Baixo", motivo: "Volume elevado de publicações em teste", estado: "Activa", sinalizadaEm: "2026-11-14" },
+    { id: "talento-edson", nome: "Edson Cossa", tipo: "Talento", iniciais: "EC", risco: "Baixo", motivo: "Conta pré-registada a aguardar activação de talento", estado: "Activa", sinalizadaEm: "2026-11-12" },
+    { id: "empresa-teste-4", nome: "Empresa Teste 4", tipo: "Empresa", iniciais: "E4", risco: "Elevado", motivo: "Oportunidades duplicadas sem validação institucional", estado: "Suspensa temporariamente", sinalizadaEm: "2026-11-10" }
   ],
   logsAuditoria: [
-    { id: 1, data: "2026-08-14 10:42", administrador: "Administração ITC", accao: "Projecto ocultado", alvo: "Projecto #7", resultado: "Sucesso", motivo: "Potencial ligação enganosa", estadoAnterior: "Publicado", estadoNovo: "Ocultado" },
-    { id: 2, data: "2026-08-14 09:18", administrador: "Administração ITC", accao: "Conta sinalizada", alvo: "Conta Nova 17", resultado: "Sucesso", motivo: "Ligações repetidas", estadoAnterior: "Activa", estadoNovo: "Em observação" },
-    { id: 3, data: "2026-08-13 16:05", administrador: "Administração ITC", accao: "Oportunidade aprovada", alvo: "Oportunidade #6", resultado: "Sucesso", motivo: "Revisão concluída", estadoAnterior: "Pendente", estadoNovo: "Publicado" },
-    { id: 4, data: "2026-08-13 14:24", administrador: "Administração ITC", accao: "Tentativa sem motivo", alvo: "Projecto #8", resultado: "Bloqueada", motivo: "Justificação obrigatória", estadoAnterior: "Publicado", estadoNovo: "Publicado" }
+    { id: 1, data: "2026-11-14 10:42", administrador: "Administração ITC", accao: "Projecto analisado", alvo: "Projecto #7 (Bolsa ITC)", resultado: "Sucesso", motivo: "Verificação de ligações concluída", estadoAnterior: "Em revisão", estadoNovo: "Publicado" },
+    { id: 2, data: "2026-11-12 09:18", administrador: "Administração ITC", accao: "Conta sinalizada", alvo: "Empresa Teste 4", resultado: "Sucesso", motivo: "Oportunidades duplicadas reportadas", estadoAnterior: "Activa", estadoNovo: "Suspensa temporariamente" },
+    { id: 3, data: "2026-11-11 16:05", administrador: "Administração ITC", accao: "Empresa aprovada", alvo: "MobiTech", resultado: "Sucesso", motivo: "Documentação demonstrativa validada", estadoAnterior: "Pendente", estadoNovo: "Aprovada" },
+    { id: 4, data: "2026-11-10 14:24", administrador: "Administração ITC", accao: "Tentativa sem motivo", alvo: "Projecto #8", resultado: "Bloqueada", motivo: "Justificação obrigatória", estadoAnterior: "Publicado", estadoNovo: "Publicado" }
   ]
 });

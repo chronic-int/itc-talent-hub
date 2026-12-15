@@ -6,7 +6,7 @@
   const chaveFeedback = "itcTalentHubFeedbackSessao";
   const chaveModeracao = "itcTalentHubModeracaoDemo";
   const chaveUltimaArea = "itcTalentHubUltimaArea";
-  const prefixosAplicacao = ["itcTalentHub", "itc-"];
+  const prefixosAplicacao = ["itcTalentHubSessao", "itcTalentHubRota", "itcTalentHubFeedback", "itcTalentHubModeracao", "itcTalentHubUltima", "itcTalentHubRecuperacao", "itc-"];
   const areasIniciais = {
     talento: "dashboard",
     empresa: "empresa-dashboard",
@@ -15,10 +15,6 @@
 
   function obterRaiz() {
     return document.body?.dataset.raiz || "..";
-  }
-
-  function normalizarEmail(email) {
-    return String(email || "").trim().toLocaleLowerCase("pt-PT");
   }
 
   function lerJson(chave, alternativa) {
@@ -36,18 +32,14 @@
   function obterSessao() {
     const sessao = lerJson(chaveSessao, null);
     if (!sessaoValida(sessao)) {
-      sessionStorage.removeItem(chaveSessao);
+      try {
+        sessionStorage.removeItem(chaveSessao);
+      } catch {
+        // ignora erro de armazenamento
+      }
       return null;
     }
     return sessao;
-  }
-
-  function obterEstadoModeracao() {
-    return lerJson(chaveModeracao, { contas: {}, conteudos: {}, logs: [] });
-  }
-
-  function obterEstadoConta(conta) {
-    return obterEstadoModeracao().contas?.[conta.id]?.estado || conta.estado;
   }
 
   function obterAreaInicial(tipo) {
@@ -57,66 +49,75 @@
   function criarSessao(conta) {
     const sessao = {
       id: conta.id,
+      perfilId: conta.perfilId || conta.perfilPublicoId || conta.id,
+      perfilPublicoId: conta.perfilPublicoId || conta.perfilId || conta.id,
       tipo: conta.tipo,
       nome: conta.nome,
       iniciais: conta.iniciais,
       funcao: conta.funcao,
       rotaInicial: conta.rotaInicial,
-      perfilPublicoId: conta.perfilPublicoId || conta.id,
       demonstrativa: true
     };
 
-    sessionStorage.setItem(chaveSessao, JSON.stringify(sessao));
-    sessionStorage.setItem(chaveUltimaArea, obterAreaInicial(sessao.tipo));
+    try {
+      sessionStorage.setItem(chaveSessao, JSON.stringify(sessao));
+      sessionStorage.setItem(chaveUltimaArea, obterAreaInicial(sessao.tipo));
+    } catch (erro) {
+      console.warn("Falha ao guardar sessão em sessionStorage.", erro);
+    }
     return sessao;
   }
 
-  function criarSessaoTemporaria(nome, tipo = "talento") {
-    const rotas = {
-      talento: "pages/dashboard.html",
-      empresa: "pages/company/company-dashboard.html"
+  function actualizarSessao(contaAtualizada) {
+    const actual = obterSessao();
+    if (!actual || !contaAtualizada) return actual;
+    const novaSessao = {
+      ...actual,
+      nome: contaAtualizada.nome || actual.nome,
+      iniciais: contaAtualizada.iniciais || actual.iniciais,
+      funcao: contaAtualizada.funcao || actual.funcao
     };
-    const funcoes = {
-      talento: "Talento · Conta demonstrativa",
-      empresa: "Empresa · Conta demonstrativa"
-    };
-    const perfil = Object.hasOwn(rotas, tipo) ? tipo : "talento";
-
-    return criarSessao({
-      id: "registo-temporario",
-      perfilPublicoId: "registo-temporario",
-      tipo: perfil,
-      nome,
-      iniciais: nome.split(/\s+/).slice(0, 2).map((parte) => parte[0]).join("").toUpperCase(),
-      funcao: funcoes[perfil],
-      rotaInicial: rotas[perfil]
-    });
+    try {
+      sessionStorage.setItem(chaveSessao, JSON.stringify(novaSessao));
+    } catch {
+      // ignora erro de armazenamento
+    }
+    return novaSessao;
   }
 
   function autenticar(email, palavraPasse) {
-    const contas = window.dadosDemonstracao?.contasDemo || [];
-    const conta = contas.find((item) => normalizarEmail(item.email) === normalizarEmail(email) && item.palavraPasseDemo === palavraPasse);
-
-    if (!conta) {
-      return { sucesso: false, motivo: "credenciais" };
+    const servicos = window.ITCHubServicos;
+    if (servicos) {
+      const resultado = servicos.autenticarCredenciais(email, palavraPasse);
+      if (!resultado.sucesso) return resultado;
+      return { sucesso: true, conta: resultado.conta, sessao: criarSessao(resultado.conta) };
     }
+    return { sucesso: false, motivo: "credenciais" };
+  }
 
-    const estado = obterEstadoConta(conta);
-
-    if (["Suspensa temporariamente", "Banida"].includes(estado)) {
-      return { sucesso: false, motivo: "acesso", estado };
-    }
-
-    return { sucesso: true, conta, sessao: criarSessao(conta) };
+  function autenticarDemo(tipo) {
+    const servicos = window.ITCHubServicos;
+    if (!servicos) return { sucesso: false, motivo: "indisponivel" };
+    const resultado = servicos.autenticarContaDemo(tipo);
+    if (!resultado.sucesso) return resultado;
+    return { sucesso: true, conta: resultado.conta, sessao: criarSessao(resultado.conta) };
   }
 
   function definirFeedback(mensagem, tipo = "erro") {
-    sessionStorage.setItem(chaveFeedback, JSON.stringify({ mensagem, tipo }));
+    try {
+      sessionStorage.setItem(chaveFeedback, JSON.stringify({ mensagem, tipo }));
+    } catch {
+      // ignora erro de armazenamento
+    }
   }
 
   function consumirFeedback() {
     const feedback = lerJson(chaveFeedback, null);
-    sessionStorage.removeItem(chaveFeedback);
+    try {
+      sessionStorage.removeItem(chaveFeedback);
+    } catch {
+      // ignora erro de armazenamento
+    }
     return feedback;
   }
 
@@ -136,11 +137,20 @@
   }
 
   function definirUltimaArea(area) {
-    if (area) sessionStorage.setItem(chaveUltimaArea, area);
+    if (!area) return;
+    try {
+      sessionStorage.setItem(chaveUltimaArea, area);
+    } catch {
+      // ignora erro
+    }
   }
 
   function obterUltimaArea(sessao) {
-    return sessionStorage.getItem(chaveUltimaArea) || obterAreaInicial(sessao.tipo);
+    try {
+      return sessionStorage.getItem(chaveUltimaArea) || obterAreaInicial(sessao.tipo);
+    } catch {
+      return obterAreaInicial(sessao.tipo);
+    }
   }
 
   function obterPerfisPermitidos(caminho) {
@@ -163,8 +173,13 @@
   }
 
   function obterDestinoDepoisLogin(sessao) {
-    const pretendida = sessionStorage.getItem(chaveRotaPretendida);
-    sessionStorage.removeItem(chaveRotaPretendida);
+    let pretendida = null;
+    try {
+      pretendida = sessionStorage.getItem(chaveRotaPretendida);
+      sessionStorage.removeItem(chaveRotaPretendida);
+    } catch {
+      pretendida = null;
+    }
 
     if (pretendida && podeAcederCaminho(pretendida, sessao.tipo)) {
       return pretendida;
@@ -174,11 +189,15 @@
   }
 
   function limparDadosSessao() {
-    Object.keys(sessionStorage).forEach((chave) => {
-      if (prefixosAplicacao.some((prefixo) => chave.startsWith(prefixo))) {
-        sessionStorage.removeItem(chave);
-      }
-    });
+    try {
+      Object.keys(sessionStorage).forEach((chave) => {
+        if (prefixosAplicacao.some((prefixo) => chave.startsWith(prefixo))) {
+          sessionStorage.removeItem(chave);
+        }
+      });
+    } catch {
+      // ignora erro
+    }
   }
 
   function terminarSessao() {
@@ -203,7 +222,11 @@
     const privada = corpo.dataset.privada === "true";
 
     if (privada && !sessao) {
-      sessionStorage.setItem(chaveRotaPretendida, `${window.location.pathname}${window.location.search}`);
+      try {
+        sessionStorage.setItem(chaveRotaPretendida, `${window.location.pathname}${window.location.search}`);
+      } catch {
+        // ignora erro
+      }
       definirFeedback("Inicia sessão para continuar.");
       window.location.replace(criarUrl("pages/login.html"));
       return false;
@@ -235,17 +258,16 @@
   window.ITCSessaoDemo = {
     chaveModeracao,
     autenticar,
+    autenticarDemo,
+    actualizarSessao,
     consumirFeedback,
     criarSessao,
-    criarSessaoTemporaria,
     criarUrlArea,
     definirFeedback,
     definirUltimaArea,
     limparDadosSessao,
     obterAreaInicial,
     obterDestinoDepoisLogin,
-    obterEstadoConta,
-    obterEstadoModeracao,
     obterSessao,
     obterUltimaArea,
     podeAcederCaminho,

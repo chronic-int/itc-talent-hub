@@ -205,14 +205,26 @@
 }
 
 .badge--aviso {
-  border-color: rgba(245, 158, 11, 0.3);
-  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.35);
+  background: var(--aviso-fundo);
   color: var(--aviso-texto);
 }
 
 .pagina-aplicacao .badge--aviso {
   background: var(--aviso-fundo);
   color: var(--aviso-texto);
+}
+
+.badge--perigo {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: var(--erro-fundo);
+  color: var(--erro-texto);
+}
+
+.badge--neutra {
+  border-color: var(--dashboard-borda);
+  background: #EFF3FA;
+  color: var(--dashboard-texto-corpo);
 }
 
 /* Tags neutras elegantes (sem poluição visual) */
@@ -1003,12 +1015,13 @@
 }
 
 .tabela th {
-  background: #F8FAFC;
-  color: var(--dashboard-texto-suave);
+  background: #E7EDF8;
+  color: var(--itc-marinho);
   font-size: 0.72rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  font-weight: 700;
+  font-weight: 750;
+  border-bottom: 2px solid #C8D4EA;
 }
 
 .tabela td {
@@ -1039,6 +1052,18 @@
   border-color: rgba(16, 185, 129, 0.3);
   background: var(--sucesso-fundo);
   color: var(--sucesso-texto);
+}
+
+.estado-candidatura--aviso {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+}
+
+.estado-candidatura--perigo {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: var(--erro-fundo);
+  color: var(--erro-texto);
 }
 
 .estado-candidatura--inactivo {
@@ -1844,4 +1869,319 @@
 
 body.folha-movel-aberta {
   overflow: hidden;
+}
+
+/* ==========================================================================
+   NOTIFICAÇÕES, PERFIL CURRIICULAR, MODAIS E ESTADOS INSTITUCIONAIS
+   ========================================================================== */
+
+.botao-notificacoes {
+  position: relative;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dashboard-borda);
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: var(--itc-azul);
+  cursor: pointer;
+  transition: background var(--transicao), border-color var(--transicao);
+}
+
+.botao-notificacoes:hover,
+.botao-notificacoes:focus-visible {
+  border-color: var(--itc-azul);
+  background: var(--itc-azul-suave);
+}
+
+.botao-notificacoes svg {
+  width: 19px;
+  height: 19px;
+}
+
+.notificacoes-contador {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--itc-azul);
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}
+
+.notificacoes-lista {
+  display: grid;
+  max-height: 380px;
+  overflow-y: auto;
+  gap: 10px;
+  margin-block: 16px;
+}
+
+.notificacao-item {
+  display: grid;
+  padding: 14px;
+  gap: 6px;
+  border: 1px solid var(--dashboard-borda);
+  border-radius: 12px;
+  background: #F8FAFD;
+}
+
+.notificacao-item--nao-lida {
+  border-color: var(--itc-azul-suave-borda);
+  border-left: 4px solid var(--itc-azul);
+  background: #FFFFFF;
+}
+
+.notificacao-item__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notificacao-item__topo strong {
+  color: var(--dashboard-texto-titulo);
+  font-size: 0.88rem;
+}
+
+.notificacao-item__topo small {
+  color: var(--dashboard-texto-suave);
+  font-size: 0.72rem;
+}
+
+.notificacao-item p {
+  margin: 0;
+  color: var(--dashboard-texto-corpo);
+  font-size: 0.84rem;
+}
+
+.notificacao-item__accoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.avatar--foto {
+  overflow: hidden;
+  padding: 0;
+}
+
+.avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.perfil-foto-controlo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.lista-curricular {
+  display: grid;
+  gap: 12px;
+}
+
+.item-curricular {
+  display: grid;
+  padding: 16px 18px;
+  gap: 6px;
+  border: 1px solid var(--dashboard-borda);
+  border-left: 3px solid var(--itc-azul);
+  border-radius: 12px;
+  background: #FAFBFD;
+}
+
+.item-curricular__topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.item-curricular__topo strong {
+  display: block;
+  color: var(--dashboard-texto-titulo);
+  font-size: 0.94rem;
+}
+
+.item-curricular__topo small {
+  display: block;
+  color: var(--itc-azul);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.item-curricular p {
+  margin: 2px 0 0;
+  color: var(--dashboard-texto-corpo);
+  font-size: 0.86rem;
+}
+
+.item-curricular__accoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.aviso-institucional {
+  display: flex;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  border: 1px solid var(--itc-azul-suave-borda);
+  border-left: 4px solid var(--itc-azul);
+  border-radius: var(--raio-medio);
+  background: #FFFFFF;
+  box-shadow: var(--sombra-card);
+}
+
+.aviso-institucional--alerta {
+  border-color: rgba(245, 158, 11, 0.35);
+  border-left-color: var(--aviso);
+  background: var(--aviso-fundo);
+}
+
+.aviso-institucional--erro {
+  border-color: rgba(239, 68, 68, 0.35);
+  border-left-color: var(--erro);
+  background: var(--erro-fundo);
+}
+
+.aviso-institucional--sucesso {
+  border-color: rgba(16, 185, 129, 0.35);
+  border-left-color: var(--sucesso);
+  background: var(--sucesso-fundo);
+}
+
+.aviso-institucional strong {
+  display: block;
+  color: var(--itc-preto);
+  font-size: 0.92rem;
+}
+
+.aviso-institucional p {
+  margin: 2px 0 0;
+  color: var(--dashboard-texto-corpo);
+  font-size: 0.84rem;
+}
+
+.cartao-oportunidade--encerrada {
+  opacity: 0.84;
+  border-style: dashed;
+}
+
+.dialogo--largo {
+  width: min(calc(100% - 32px), 780px);
+}
+
+.dialogo__corpo {
+  padding: 24px 28px;
+}
+
+.portfolio-modal__cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--dashboard-borda);
+}
+
+.portfolio-modal__grelha {
+  display: grid;
+  margin-top: 18px;
+  gap: 16px;
+}
+
+.accoes-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.select-compacto {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--dashboard-borda);
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--dashboard-texto-titulo);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.perfil-empresa-cabecalho {
+  display: grid;
+  margin-bottom: 24px;
+  padding: 26px 28px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  border: 1px solid var(--dashboard-borda);
+  border-radius: var(--raio-grande);
+  background: var(--dashboard-card);
+  box-shadow: var(--sombra-card);
+}
+
+.detalhe-grelha {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(290px, 0.6fr);
+  align-items: start;
+  gap: 28px;
+}
+
+.detalhe-lateral {
+  position: sticky;
+  top: 96px;
+}
+
+.detalhe-hero-visual {
+  display: grid;
+  min-height: 280px;
+  margin-bottom: 24px;
+  place-items: center;
+  border: 1px solid var(--publico-card-borda);
+  border-radius: var(--raio-grande);
+  background: linear-gradient(135deg, var(--itc-marinho) 0%, var(--itc-azul) 100%);
+  color: #FFFFFF;
+  font-size: 3.2rem;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  box-shadow: var(--sombra-card-publico);
+}
+
+.oportunidade-cabecalho {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--dashboard-borda);
+}
+
+.oportunidade-cabecalho h1 {
+  margin: 4px 0 12px;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+}
+
+.seccao--dupla-espacada {
+  margin-top: 24px;
 }
