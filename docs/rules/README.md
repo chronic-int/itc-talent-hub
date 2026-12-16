@@ -14,12 +14,12 @@ Estes documentos transformam as decisões do ITC Talent Hub em critérios aplic�
 
 ## Referências
 
-- [Guia UI/UX fornecido](../references/ITC_Talent_Hub_Guia_Design_UI_UX.md)
-- [Imagem de referência visual](../references/ui-ux-visual-reference.png)
-- [Plano do MVP](../../ITC_Talent_Hub_Plano_MVP_Equipa.pdf)
-- [Âmbito funcional](../features.md)
+- [Plano original do MVP](../../ITC_Talent_Hub_Plano_MVP_Equipa.pdf) — referência histórica;
+- [Guia UI/UX fornecido](../references/ITC_Talent_Hub_Guia_Design_UI_UX.md) — referência histórica;
+- [Imagem de referência visual](../references/ui-ux-visual-reference.png);
+- [Âmbito funcional](../features.md) — documento activo.
 
-As referências visuais orientam a linguagem e a qualidade, não autorizam cópia literal.
+O plano do MVP, o guia UI/UX e o PDF original preservam o contexto de trabalho anterior, mas não substituem o [estado oficial actual](../../ESTADO_DO_PROJECTO.md), o âmbito funcional activo nem as decisões registadas nos documentos desta pasta. Quando houver divergência, prevalecem as decisões actuais. As referências visuais orientam a linguagem e a qualidade, não autorizam cópia literal nem a reabertura de perfis ou funcionalidades removidas.
 
 ## Obrigatório e orientador
 
