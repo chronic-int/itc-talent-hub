@@ -100,7 +100,7 @@ Não se deve introduzir conteúdo de utilizadores através de `innerHTML` nem mi
 5. listagem e detalhe de oportunidades;
 6. criação de oportunidades;
 7. candidatura e prevenção de duplicados no servidor;
-8. vistas de estudante e empresa;
+8. vistas de TALENTO e EMPRESA;
 9. moderação de projectos e oportunidades;
 10. gestão de contas sinalizadas;
 11. auditoria gerada e protegida no servidor.
