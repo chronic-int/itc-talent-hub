@@ -387,3 +387,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+.admin-seccao-espacada {
+  margin-top: 24px;
+}
+
+.admin-resumo-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

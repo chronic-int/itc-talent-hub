@@ -17,11 +17,9 @@
   overflow: hidden;
   border-bottom: 1px solid var(--publico-card-borda);
   background:
-    radial-gradient(circle at 74% 42%, rgba(54, 76, 147, 0.11), transparent 29%),
-    linear-gradient(rgba(34, 30, 30, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 30, 30, 0.025) 1px, transparent 1px),
-    var(--publico-bg);
-  background-size: auto, 48px 48px, 48px 48px, auto;
+    radial-gradient(circle at 78% 36%, rgba(54, 76, 147, 0.16), transparent 36%),
+    radial-gradient(circle at 12% 72%, rgba(23, 35, 72, 0.08), transparent 42%),
+    linear-gradient(180deg, #E3E9F6 0%, #EEF2FA 100%);
 }
 
 .hero-editorial::before {
@@ -442,30 +440,30 @@
   z-index: 4;
   width: 100%;
   overflow: hidden;
-  border-top: 1px solid var(--publico-card-borda);
-  border-bottom: 1px solid rgba(54, 76, 147, 0.32);
-  background: var(--publico-card);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--itc-marinho);
 }
 
 .faixa-movimento > div {
   display: flex;
   width: max-content;
-  min-height: 58px;
+  min-height: 54px;
   align-items: center;
   gap: 28px;
-  color: var(--itc-preto);
+  color: #FFFFFF;
   animation: faixa-em-movimento 34s linear infinite;
 }
 
 .faixa-movimento span {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.2em;
 }
 
 .faixa-movimento i {
-  color: var(--itc-azul);
-  font-size: 0.48rem;
+  color: #9FB3E8;
+  font-size: 0.5rem;
   font-style: normal;
 }
 
@@ -477,9 +475,10 @@
 
 .percurso-hub {
   position: relative;
-  padding: 118px 0 102px;
+  padding: 96px 0 88px;
   overflow: hidden;
-  background: var(--publico-bg);
+  background: var(--publico-bg-alternado);
+  border-bottom: 1px solid var(--publico-card-borda);
   color: var(--dashboard-texto-corpo);
 }
 
@@ -534,15 +533,15 @@
 .percurso-hub__passos li {
   position: relative;
   display: grid;
-  min-height: 210px;
+  min-height: 200px;
   padding: 30px;
   grid-template-columns: auto 1fr auto;
   align-items: start;
   gap: 24px;
-  border-right: 1px solid #CBD5E1;
-  border-bottom: 1px solid #CBD5E1;
-  background: rgba(255, 255, 255, 0.5);
-  transition: background var(--transicao), transform var(--transicao);
+  border-right: 1px solid var(--publico-card-borda);
+  border-bottom: 1px solid var(--publico-card-borda);
+  background: #FFFFFF;
+  transition: background var(--transicao), transform var(--transicao), box-shadow var(--transicao);
 }
 
 .percurso-hub__passos li:hover {
@@ -1236,5 +1235,440 @@
   .mapa-talento__linha--activa,
   .faixa-movimento > div {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   NOVAS SECÇÕES INSTITUCIONAIS DA LANDING PAGE
+   ========================================================================== */
+
+.apresentacao-hub {
+  padding: 88px 0;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--publico-card-borda);
+}
+
+.apresentacao-hub__grelha {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.apresentacao-hub__texto h2 {
+  margin: 8px 0 16px;
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  line-height: 1.12;
+}
+
+.apresentacao-hub__texto p {
+  margin: 0 0 16px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.apresentacao-hub__pilares {
+  display: grid;
+  margin-top: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pilar-hub {
+  padding: 16px;
+  border: 1px solid var(--publico-card-borda);
+  border-top: 3px solid var(--itc-azul);
+  border-radius: var(--raio-medio);
+  background: var(--publico-bg);
+}
+
+.pilar-hub strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--itc-preto);
+  font-size: 0.9rem;
+}
+
+.pilar-hub small {
+  color: var(--publico-texto-corpo);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.ponte-visual {
+  display: grid;
+  padding: 28px;
+  gap: 14px;
+  border: 1px solid var(--itc-azul-suave-borda);
+  border-radius: var(--raio-painel);
+  background: linear-gradient(155deg, var(--itc-marinho) 0%, var(--itc-azul) 100%);
+  color: #FFFFFF;
+  box-shadow: var(--sombra-card-publico-hover);
+}
+
+.ponte-visual__titulo {
+  color: #D2DCF5;
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ponte-visual__no {
+  display: flex;
+  padding: 16px 18px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--raio-medio);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ponte-visual__no strong {
+  display: block;
+  color: #FFFFFF;
+  font-size: 0.98rem;
+}
+
+.ponte-visual__no small {
+  display: block;
+  color: #D2DCF5;
+  font-size: 0.78rem;
+}
+
+.ponte-visual__etiqueta {
+  padding: 5px 10px;
+  border-radius: var(--raio-pill);
+  background: #FFFFFF;
+  color: var(--itc-marinho);
+  font-size: 0.7rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* Secção de Benefícios: Estudantes & Antigos Alunos */
+.landing-seccao--beneficios-talento {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--publico-card-borda);
+}
+
+.grelha-beneficios {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cartao-beneficio {
+  display: flex;
+  padding: 26px 24px;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--publico-card-borda);
+  border-radius: var(--raio-grande);
+  background: var(--publico-bg);
+  box-shadow: var(--sombra-card);
+  transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.cartao-beneficio:hover {
+  transform: translateY(-3px);
+  border-color: var(--itc-azul);
+  background: #FFFFFF;
+  box-shadow: var(--sombra-card-hover);
+}
+
+.cartao-beneficio__icone {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--itc-azul);
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.cartao-beneficio__icone svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cartao-beneficio h3 {
+  margin: 4px 0 0;
+  font-size: 1.06rem;
+}
+
+.cartao-beneficio p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* Secção escura institucional: Benefícios para Empresas */
+.landing-seccao--empresas {
+  background: linear-gradient(155deg, var(--itc-marinho-escuro) 0%, var(--itc-marinho) 50%, var(--itc-azul-profundo) 100%);
+  color: #DCE5F8;
+  border-block: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.landing-seccao--empresas .indice-editorial span,
+.landing-seccao--empresas .indice-editorial p {
+  color: #D2DCF5;
+}
+
+.landing-seccao--empresas .indice-editorial::after {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.landing-seccao--empresas h2 {
+  color: #FFFFFF;
+}
+
+.landing-seccao--empresas .seccao__cabecalho--editorial p {
+  color: #D2DCF5;
+}
+
+.landing-seccao--empresas .ligacao-seccao {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+
+.landing-seccao--empresas .ligacao-seccao:hover {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.grelha-beneficios--escuro .cartao-beneficio {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.grelha-beneficios--escuro .cartao-beneficio:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.grelha-beneficios--escuro .cartao-beneficio__icone {
+  background: #FFFFFF;
+  color: var(--itc-marinho);
+}
+
+.grelha-beneficios--escuro .cartao-beneficio h3 {
+  color: #FFFFFF;
+}
+
+.grelha-beneficios--escuro .cartao-beneficio p {
+  color: #D2DCF5;
+}
+
+/* Cursos & Áreas ITC */
+.landing-seccao--cursos {
+  background: var(--publico-bg-alternado);
+  border-bottom: 1px solid var(--publico-card-borda);
+}
+
+.grelha-cursos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cartao-curso {
+  display: flex;
+  padding: 24px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid var(--publico-card-borda);
+  border-radius: var(--raio-grande);
+  background: #FFFFFF;
+  box-shadow: var(--sombra-card);
+}
+
+.cartao-curso__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cartao-curso__sigla {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--itc-azul-suave);
+  color: var(--itc-azul);
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.cartao-curso h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.cartao-curso p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.cartao-curso__meta {
+  display: flex;
+  padding-top: 12px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--publico-linha);
+  color: var(--publico-texto-suave);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+/* Testemunhos ilustrativos */
+.landing-seccao--testemunhos {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--publico-card-borda);
+}
+
+.grelha-testemunhos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.cartao-testemunho {
+  display: flex;
+  padding: 26px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid var(--publico-card-borda);
+  border-radius: var(--raio-grande);
+  background: var(--publico-bg);
+}
+
+.cartao-testemunho blockquote {
+  margin: 0;
+  color: var(--itc-preto);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.cartao-testemunho__autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--publico-card-borda);
+}
+
+.cartao-testemunho__autor strong {
+  display: block;
+  color: var(--itc-preto);
+  font-size: 0.88rem;
+}
+
+.cartao-testemunho__autor small {
+  display: block;
+  color: var(--publico-texto-suave);
+  font-size: 0.76rem;
+}
+
+/* Perguntas Frequentes (FAQ) */
+.landing-seccao--faq {
+  background: var(--publico-bg);
+}
+
+.lista-faq {
+  display: grid;
+  max-width: 920px;
+  margin-inline: auto;
+  gap: 12px;
+}
+
+.item-faq {
+  border: 1px solid var(--publico-card-borda);
+  border-radius: var(--raio-medio);
+  background: #FFFFFF;
+  box-shadow: var(--sombra-card);
+  overflow: hidden;
+}
+
+.item-faq summary {
+  display: flex;
+  padding: 18px 22px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  color: var(--itc-preto);
+  font-size: 0.98rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.item-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.item-faq summary::after {
+  content: "+";
+  color: var(--itc-azul);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.item-faq[open] summary {
+  border-bottom: 1px solid var(--publico-linha);
+  background: var(--itc-azul-suave);
+  color: var(--itc-marinho);
+}
+
+.item-faq[open] summary::after {
+  content: "−";
+}
+
+.item-faq__resposta {
+  padding: 16px 22px 20px;
+  color: var(--publico-texto-corpo);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.resumo-demonstracao--indicadores dl {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1080px) {
+  .apresentacao-hub__grelha {
+    grid-template-columns: 1fr;
+  }
+
+  .grelha-beneficios,
+  .grelha-cursos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grelha-testemunhos {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo-demonstracao--indicadores dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .apresentacao-hub__pilares,
+  .grelha-beneficios,
+  .grelha-cursos,
+  .resumo-demonstracao--indicadores dl {
+    grid-template-columns: 1fr;
   }
 }
