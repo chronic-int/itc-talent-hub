@@ -50,7 +50,7 @@
   }
 
   async function carregarNavegacaoMovel() {
-    if (corpo.classList.contains("pagina-autenticacao") || seleccionar("[data-navegacao-movel]")) {
+    if (corpo.classList.contains("pagina-inicio") || corpo.classList.contains("pagina-autenticacao") || seleccionar("[data-navegacao-movel]")) {
       return;
     }
 
@@ -208,6 +208,7 @@
   }
 
   function configurarMenuPublico() {
+    if (corpo.classList.contains("pagina-inicio")) return;
     const alternador = seleccionar(".navbar__alternador");
     const conteudo = seleccionar(".navbar__conteudo");
 

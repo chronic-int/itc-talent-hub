@@ -109,10 +109,10 @@ Após cada módulo, testar sucesso, erro, vazio, acesso negado e dados fora dos 
 
 ## Execução local actual
 
-A partir da pasta `frontend`, iniciar um servidor estático:
+A partir da raiz do repositório, iniciar o servidor estático de desenvolvimento:
 
 ```powershell
-python -m http.server 8765 --bind 127.0.0.1
+python servidor_frontend.py
 ```
 
-Depois, abrir `http://127.0.0.1:8765/pages/index.html`. Não existe instalação de dependências para o front-end actual.
+Depois, abrir `http://127.0.0.1:8765/pages/index.html`. O servidor desactiva a cache HTTP durante a revisão local. Não existe instalação de dependências para o front-end actual.
