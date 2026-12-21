@@ -28,6 +28,8 @@ A plataforma divide-se em **dois contextos intencionais e coesos**, ambos de bas
 
 O logótipo oficial deve ser apresentado sem alterações, mantendo a proporção original. Em superfícies azuis, usar uma base branca atrás do ficheiro para preservar a leitura do símbolo e da identificação preta.
 
+**Excepção provisória para superfícies escuras:** a página inicial usa `assets/images/logo-itc-sobre-azul.png`, versão com letras brancas e arco mais claro, no cabeçalho, na demonstração e no rodapé. O ficheiro oficial `logo-itc-oficial.png` não é alterado. Esta versão aguarda confirmação da equipa e não deve ser usada noutras páginas até lá. A página inicial tem também um tema azul-escuro próprio, com variáveis `--inicio-*` e `--demo-*` isoladas em `.pagina-inicio`.
+
 Evitar totalmente o aspecto de template SaaS genérico, blocos desconectados, portal escolar antigo ou cópia do LinkedIn.
 
 ---

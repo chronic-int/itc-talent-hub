@@ -9,213 +9,198 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/forms.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
-  <link rel="stylesheet" href="../assets/css/landing.css?v=2">
+  <link rel="stylesheet" href="../assets/css/landing.css?v=3">
 </head>
-<body class="pagina-publica pagina-inicio" id="inicio" data-raiz=".." data-pagina="inicio">
+<body class="pagina-inicio" id="inicio" data-raiz=".." data-pagina="inicio">
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
-  <header class="pagina-publica__cabecalho">
-    <nav class="navbar" aria-label="Navegação principal">
-      <a class="marca" href="#inicio" aria-label="ITC Talent Hub — Início">
-        <img class="inicio-logotipo" src="../assets/images/logo-itc-oficial.png" alt="ITC" width="87" height="32">
-        <span class="marca__texto">Talent Hub</span>
-      </a>
-      <button class="navbar__alternador" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir navegação">
-        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </button>
-      <div class="navbar__conteudo" id="menu-principal">
-        <div class="navbar__links">
-          <a href="#inicio" aria-current="location">Início</a>
-          <a href="#como-funciona">Como funciona</a>
-          <a href="#explorar">Explorar</a>
-        </div>
-        <div class="navbar__accoes" data-accoes-publicas>
-          <a class="inicio-botao inicio-botao--texto" href="login.html">Entrar</a>
-          <a class="inicio-botao inicio-botao--principal" href="register.html">Criar conta</a>
-        </div>
-        <div class="navbar__accoes" data-accao-sessao hidden>
-          <a class="inicio-botao inicio-botao--principal" href="dashboard.html" data-navbar-area>Minha área</a>
-        </div>
-      </div>
-    </nav>
-  </header>
 
-  <main id="conteudo">
-    <section class="inicio-hero" aria-labelledby="titulo-hero">
-      <div class="contentor inicio-hero__grelha">
-        <div class="inicio-hero__texto">
-          <h1 id="titulo-hero">Do ITC para o mercado de trabalho</h1>
-          <p>A plataforma de empregabilidade do Instituto de Transportes e Comunicações aproxima estudantes, finalistas e antigos alunos de empresas, projectos e oportunidades de estágio e primeiro emprego.</p>
-          <div class="inicio-hero__accoes">
-            <a class="inicio-botao inicio-botao--principal" href="opportunities/opportunities.html">Explorar oportunidades <span aria-hidden="true">→</span></a>
-            <a class="inicio-botao inicio-botao--contorno" href="register.html?perfil=talento" data-destino-sessao data-rotulo-sessao="Abrir a minha área">Criar perfil</a>
-          </div>
-        </div>
-        <div class="inicio-hero__rede" aria-hidden="true">
-          <canvas width="300" height="150" data-rede-mercado></canvas>
-        </div>
-      </div>
-    </section>
+  <div class="inicio-escuro">
+    <canvas class="inicio-rede" data-rede aria-hidden="true"></canvas>
 
-    <section class="inicio-conhecer contentor" aria-labelledby="titulo-conhecer">
-      <div class="inicio-conhecer__texto">
-        <h2 id="titulo-conhecer">Conhece a plataforma</h2>
-        <p>Explora projectos desenvolvidos por estudantes do ITC, descobre oportunidades de carreira e liga-te a empresas que procuram talento qualificado.</p>
-        <div class="previa-perfis" role="group" aria-label="Perfil a explorar">
-          <button type="button" data-previa-perfil="talento" aria-pressed="true" aria-controls="previa-aplicacao">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v3"/></svg>
-            Talento
-          </button>
-          <button type="button" data-previa-perfil="empresa" aria-pressed="false" aria-controls="previa-aplicacao">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V3h12v18M9 7h2m2 0h2M9 11h2m2 0h2M10 21v-5h4v5"/></svg>
-            Empresa
-          </button>
-        </div>
-        <p data-previa-descricao>Como talento, podes apresentar o teu perfil, partilhar o portfólio e acompanhar as tuas candidaturas.</p>
-      </div>
-
-      <div class="previa-aplicacao" id="previa-aplicacao" aria-label="Prévia interactiva da plataforma">
-        <header class="previa-aplicacao__topo">
-          <span class="previa-marca"><img class="inicio-logotipo" src="../assets/images/logo-itc-oficial.png" alt="" width="54" height="20"> Talent Hub</span>
-          <span class="previa-nota">Exemplos ilustrativos</span>
-          <span class="previa-identidade" data-previa-iniciais aria-hidden="true">AM</span>
-        </header>
-        <div class="previa-aplicacao__corpo">
-          <nav class="previa-menu" aria-label="Vistas da prévia" data-previa-menu></nav>
-          <div class="previa-painel" id="previa-painel" role="region" aria-labelledby="previa-titulo" data-previa-painel>
-            <h3 class="previa-titulo" id="previa-titulo" data-previa-titulo tabindex="-1" aria-live="polite">Projectos</h3>
-            <p class="previa-subtitulo" data-previa-subtitulo>Soluções desenvolvidas por estudantes do ITC.</p>
-            <div data-previa-conteudo></div>
-            <noscript><p>Activa o JavaScript para explorar a prévia interactiva. Podes também <a href="projects/projects.html">consultar os projectos</a>.</p></noscript>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="inicio-areas contentor" id="areas-profissionais" aria-labelledby="titulo-areas">
-      <header class="inicio-areas__cabecalho">
-        <h2 id="titulo-areas">Áreas profissionais</h2>
-        <p>Explora projectos e oportunidades em diferentes áreas.</p>
-      </header>
-      <ul class="inicio-areas__lista">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 3l-4 18"/></svg> Desenvolvimento Web</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="17" width="18" height="5" rx="1"/><path d="M6 5.5h1M6 12.5h1M6 19.5h1M11 5.5h7M11 12.5h7M11 19.5h7"/></svg> Redes e Sistemas</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M7 7V3h10v4M2 12h20M10 12v3h4v-3"/></svg> Gestão</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14H2v4h5v-6H3m18 2h1v4h-5v-6h4M19 18v2a2 2 0 0 1-2 2h-5"/></svg> Suporte Técnico</li>
-      </ul>
-    </section>
-
-    <section class="inicio-perfis" id="como-funciona" aria-labelledby="titulo-perfis">
-      <div class="contentor">
-        <header class="inicio-perfis__cabecalho">
-          <h2 id="titulo-perfis">Como funciona</h2>
-          <p>Vistas ilustrativas dos painéis.</p>
-        </header>
-        <div class="inicio-perfis__grelha">
-          <article class="perfil-vitrine" data-carrossel="talento">
-            <div class="perfil-vitrine__visual">
-              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v3z"/></svg> Talento</h3>
-              <div class="perfil-vitrine__janela" data-slide-perfil></div>
-            </div>
-            <div class="perfil-vitrine__texto">
-              <div class="perfil-vitrine__controlos" role="group" aria-label="Vistas do painel de Talento">
-                <button type="button" data-slide-anterior aria-label="Vista anterior de Talento">‹</button>
-                <div class="perfil-vitrine__pontos" data-slide-pontos></div>
-                <button type="button" data-slide-seguinte aria-label="Vista seguinte de Talento">›</button>
-              </div>
-              <p>Descobre oportunidades, acompanha candidaturas, publica projectos e apresenta o teu perfil a empresas.</p>
-              <a class="inicio-botao inicio-botao--principal" href="register.html?perfil=talento">Criar conta</a>
-            </div>
-          </article>
-          <article class="perfil-vitrine" data-carrossel="empresa">
-            <div class="perfil-vitrine__visual">
-              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22h20M5 22V3h14v19M8 6h2m4 0h2M8 10h2m4 0h2M8 14h2m4 0h2M10 22v-4h4v4"/></svg> Empresa</h3>
-              <div class="perfil-vitrine__janela" data-slide-perfil></div>
-            </div>
-            <div class="perfil-vitrine__texto">
-              <div class="perfil-vitrine__controlos" role="group" aria-label="Vistas do painel de Empresa">
-                <button type="button" data-slide-anterior aria-label="Vista anterior de Empresa">‹</button>
-                <div class="perfil-vitrine__pontos" data-slide-pontos></div>
-                <button type="button" data-slide-seguinte aria-label="Vista seguinte de Empresa">›</button>
-              </div>
-              <p>Divulga oportunidades, acompanha candidaturas e encontra talento com competências alinhadas às tuas necessidades.</p>
-              <a class="inicio-botao inicio-botao--principal" href="register.html?perfil=empresa">Criar conta</a>
-            </div>
-          </article>
-          <article class="perfil-vitrine" data-carrossel="administrador">
-            <div class="perfil-vitrine__visual">
-              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5l8-3Z"/><path d="m8 12 3 3 5-6"/></svg> Administrador</h3>
-              <div class="perfil-vitrine__janela" data-slide-perfil></div>
-            </div>
-            <div class="perfil-vitrine__texto">
-              <div class="perfil-vitrine__controlos" role="group" aria-label="Vistas do painel de Administrador">
-                <button type="button" data-slide-anterior aria-label="Vista anterior de Administrador">‹</button>
-                <div class="perfil-vitrine__pontos" data-slide-pontos></div>
-                <button type="button" data-slide-seguinte aria-label="Vista seguinte de Administrador">›</button>
-              </div>
-              <p>Acompanha a plataforma, modera conteúdos, controla contas sinalizadas e consulta os registos de auditoria.</p>
-              <a class="inicio-botao inicio-botao--principal" href="login.html#titulo-acessos-demo">Entrar como administrador</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="inicio-explorar contentor" id="explorar" aria-labelledby="titulo-explorar">
-      <header class="inicio-explorar__cabecalho">
-        <h2 id="titulo-explorar">Explora oportunidades e projectos</h2>
-        <p>Conhece alguns exemplos do que podes encontrar na plataforma.</p>
-      </header>
-      <div class="inicio-explorar__grelha">
-        <article class="inicio-explorar__cartao">
-          <h3>Oportunidades</h3>
-          <ul data-explorar-oportunidades></ul>
-          <a class="inicio-ligacao" href="opportunities/opportunities.html">Todas as oportunidades <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="inicio-explorar__cartao">
-          <h3>Projectos</h3>
-          <ul data-explorar-projectos></ul>
-          <a class="inicio-ligacao" href="projects/projects.html">Todos os projectos <span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="inicio-rodape" id="sobre">
-    <div class="contentor inicio-rodape__grelha">
-      <div class="inicio-rodape__instituicao">
-        <a class="marca" href="#inicio" aria-label="ITC Talent Hub — Início">
-          <img class="inicio-logotipo" src="../assets/images/logo-itc-oficial.png" alt="ITC" width="87" height="32">
-          <span class="marca__texto">Talent Hub</span>
+    <header class="inicio-cabecalho">
+      <div class="inicio-contentor inicio-cabecalho__barra">
+        <a class="inicio-marca" href="#topo" aria-label="ITC Talent Hub, início">
+          <img class="inicio-marca__logo" src="../assets/images/logo-itc-sobre-azul.png" alt="ITC" width="88" height="43">
+          <span class="inicio-marca__texto"><span class="inicio-marca__nome">Talent Hub</span><span class="inicio-marca__sub">Empregabilidade do ITC</span></span>
         </a>
-        <p>Uma plataforma de empregabilidade para a comunidade do Instituto de Transportes e Comunicações, que aproxima formação, talento e oportunidades profissionais.</p>
+        <nav class="inicio-nav" aria-label="Principal">
+          <a href="#plataforma">A plataforma</a>
+          <a href="#explorar">Oportunidades</a>
+          <a href="#comecar">Como começar</a>
+        </nav>
+        <div class="inicio-cabecalho__accoes" data-accoes-publicas>
+          <a class="inicio-cabecalho__entrar" href="login.html">Entrar</a>
+          <a class="inicio-botao inicio-botao--branco" href="register.html">Criar conta</a>
+        </div>
+        <div class="inicio-cabecalho__accoes" data-accao-sessao hidden>
+          <a class="inicio-botao inicio-botao--branco" href="dashboard.html" data-navbar-area>Minha área</a>
+        </div>
+        <button class="inicio-menu" type="button" aria-expanded="false" aria-controls="menu-movel" data-menu-alternador>Menu</button>
       </div>
-      <nav aria-label="Ligações da plataforma">
-        <h2>Plataforma</h2>
-        <a href="#inicio">Início</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#explorar">Explorar</a>
-        <a href="register.html" data-apenas-sem-sessao>Criar conta</a>
+      <nav class="inicio-menu-movel" id="menu-movel" aria-label="Menu" hidden data-menu-movel>
+        <a href="#plataforma">A plataforma</a>
+        <a href="#explorar">Oportunidades</a>
+        <a href="#comecar">Como começar</a>
         <a href="login.html" data-apenas-sem-sessao>Entrar</a>
+        <a href="register.html" data-apenas-sem-sessao>Criar conta</a>
         <a href="dashboard.html" data-apenas-com-sessao hidden>Minha área</a>
       </nav>
-      <nav aria-label="Recursos da plataforma">
-        <h2>Recursos</h2>
-        <a href="projects/projects.html">Projectos</a>
-        <a href="opportunities/opportunities.html">Oportunidades</a>
-        <a href="#areas-profissionais">Áreas profissionais</a>
-      </nav>
-      <nav aria-label="Ligações institucionais">
-        <h2>Instituição</h2>
-        <a href="https://www.itc.ac.mz/">Site do ITC</a>
-        <a href="https://www.itc.ac.mz/?p=2060">Cursos e qualificações</a>
-        <a href="https://www.itc.ac.mz/?p=382">Perguntas frequentes</a>
-      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="inicio-contentor inicio-topo" id="topo" aria-labelledby="titulo-topo">
+        <h1 class="inicio-topo__titulo inicio-entrada" id="titulo-topo">Do ITC para o mercado de trabalho</h1>
+        <p class="inicio-topo__texto inicio-entrada inicio-entrada--2">A plataforma de empregabilidade do Instituto de Transportes e Comunicações aproxima estudantes, finalistas e antigos alunos de empresas, projectos e oportunidades de estágio e primeiro emprego.</p>
+        <div class="inicio-topo__accoes inicio-entrada inicio-entrada--3">
+          <a class="inicio-botao inicio-botao--azul" href="#plataforma">Explorar a plataforma ↓</a>
+          <a class="inicio-botao inicio-botao--contorno" href="register.html?perfil=talento" data-destino-sessao data-rotulo-sessao="Abrir a minha área">Criar perfil</a>
+        </div>
+      </section>
+
+      <section class="inicio-contentor inicio-plataforma inicio-entrada inicio-entrada--4" id="plataforma" aria-label="Demonstração interactiva">
+        <noscript>
+          <p class="inicio-sem-js">A demonstração interactiva precisa de JavaScript. Podes <a href="projects/projects.html">consultar os projectos dos estudantes</a> ou <a href="opportunities/opportunities.html">as oportunidades abertas</a>.</p>
+        </noscript>
+        <div class="inicio-demo" data-demo hidden>
+          <div class="inicio-demo__barra">
+            <p class="inicio-demo__aviso"><span class="inicio-ponto inicio-pulsa" aria-hidden="true"></span>Demonstração interactiva: clique e explore. Dados de exemplo.</p>
+            <div class="inicio-alternador" role="group" aria-label="Perfil da demonstração">
+              <button class="inicio-alternador__botao" type="button" data-perfil="talento" aria-pressed="true">Sou estudante</button>
+              <button class="inicio-alternador__botao" type="button" data-perfil="empresa" aria-pressed="false">Sou empresa</button>
+            </div>
+          </div>
+
+          <div class="inicio-janela">
+            <div class="inicio-janela__lateral">
+              <div class="inicio-janela__marca inicio-so-desktop">
+                <img src="../assets/images/logo-itc-sobre-azul.png" alt="" width="54" height="26">
+                <span>Talent Hub</span>
+              </div>
+              <nav class="inicio-janela__menu" aria-label="Menu da demonstração" data-demo-menu></nav>
+              <div class="inicio-janela__utilizador inicio-so-desktop">
+                <span class="inicio-janela__sigla" data-demo-sigla aria-hidden="true"></span>
+                <span class="inicio-janela__identidade"><span class="inicio-janela__nome" data-demo-nome></span><span class="inicio-janela__sub" data-demo-sub></span></span>
+              </div>
+            </div>
+
+            <div class="inicio-janela__principal">
+              <div class="inicio-janela__topo">
+                <input class="inicio-janela__pesquisa" type="search" aria-label="Pesquisar na demonstração" data-demo-pesquisa>
+                <button class="inicio-janela__sino" type="button" aria-label="Notificações" aria-expanded="false" aria-controls="demo-notificacoes" data-demo-sino>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+                  <span class="inicio-janela__por-ler inicio-pulsa" data-demo-por-ler></span>
+                </button>
+              </div>
+              <div class="inicio-notificacoes inicio-vista" id="demo-notificacoes" hidden data-demo-notificacoes></div>
+              <div class="inicio-janela__conteudo" data-demo-conteudo></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="inicio-seccao inicio-seccao--linha" aria-labelledby="titulo-talento" data-revelar-inicio>
+    <div class="inicio-contentor inicio-seccao__interior">
+      <h2 class="inicio-titulo inicio-titulo--estreito" id="titulo-talento">O talento existe. Falta ser visto.</h2>
+      <div class="inicio-grelha">
+        <div class="inicio-cartao inicio-elevar"><h3>Projectos que ficam na gaveta</h3><p>Os estudantes fazem trabalhos reais durante o curso, mas poucas empresas chegam a vê-los.</p></div>
+        <div class="inicio-cartao inicio-elevar"><h3>Empresas sem saber onde procurar</h3><p>Quem precisa de um estagiário não tem um sítio único para conhecer os alunos do ITC.</p></div>
+        <div class="inicio-cartao inicio-cartao--destaque inicio-elevar"><h3>O Talent Hub junta os dois</h3><p>Um perfil com projectos de um lado, oportunidades publicadas do outro.</p></div>
+      </div>
     </div>
-    <div class="contentor inicio-rodape__base">© <span data-ano></span> Instituto de Transportes e Comunicações (ITC).</div>
+  </section>
+
+  <section class="inicio-seccao inicio-seccao--areia" id="explorar" aria-labelledby="titulo-explorar" data-revelar-inicio>
+    <div class="inicio-contentor inicio-seccao__interior">
+      <div class="inicio-seccao__cabecalho">
+        <h2 class="inicio-titulo" id="titulo-explorar">Oportunidades abertas</h2>
+        <span class="inicio-seccao__nota">Exemplos de demonstração</span>
+      </div>
+      <div class="inicio-vagas">
+        <div class="inicio-vaga inicio-linha">
+          <span class="inicio-vaga__tipo">Estágio</span>
+          <span class="inicio-vaga__principal"><span class="inicio-vaga__titulo">Estágio em Desenvolvimento Web</span><span class="inicio-vaga__empresa">MobiTech</span></span>
+          <span class="inicio-vaga__area">HTML · CSS · JavaScript</span>
+          <a class="inicio-vaga__ligacao" href="#plataforma" data-ver-vaga="o1">Ver na demo →</a>
+        </div>
+        <div class="inicio-vaga inicio-linha">
+          <span class="inicio-vaga__tipo">Estágio</span>
+          <span class="inicio-vaga__principal"><span class="inicio-vaga__titulo">Assistente de Redes</span><span class="inicio-vaga__empresa">Conecta Moçambique</span></span>
+          <span class="inicio-vaga__area">Networking · Linux · Suporte</span>
+          <a class="inicio-vaga__ligacao" href="#plataforma" data-ver-vaga="o2">Ver na demo →</a>
+        </div>
+        <div class="inicio-vaga inicio-linha">
+          <span class="inicio-vaga__tipo">Primeiro emprego</span>
+          <span class="inicio-vaga__principal"><span class="inicio-vaga__titulo">Técnico Júnior de Suporte</span><span class="inicio-vaga__empresa">BlueWave Systems</span></span>
+          <span class="inicio-vaga__area">Windows · Hardware · Comunicação</span>
+          <a class="inicio-vaga__ligacao" href="#plataforma" data-ver-vaga="o3">Ver na demo →</a>
+        </div>
+      </div>
+
+      <h3 class="inicio-subtitulo">Projectos de estudantes</h3>
+      <div class="inicio-grelha">
+        <article class="inicio-projecto inicio-elevar">
+          <span class="inicio-projecto__area">Mobilidade</span>
+          <h4>MoveMaputo</h4>
+          <p>Mapa colaborativo para descobrir rotas, paragens e transporte em Maputo.</p>
+        </article>
+        <article class="inicio-projecto inicio-elevar">
+          <span class="inicio-projecto__area">Gestão</span>
+          <h4>StockFlow</h4>
+          <p>Controlo de inventário pensado para pequenos negócios.</p>
+        </article>
+        <article class="inicio-projecto inicio-elevar">
+          <span class="inicio-projecto__area">Comunidade</span>
+          <h4>Campus Link</h4>
+          <p>Agenda académica para actividades, clubes e anúncios do campus.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="inicio-seccao" id="comecar" aria-labelledby="titulo-comecar" data-revelar-inicio>
+    <div class="inicio-contentor inicio-seccao__interior">
+      <h2 class="inicio-titulo inicio-titulo--passos" id="titulo-comecar">Começar leva três passos</h2>
+      <ol class="inicio-grelha inicio-passos">
+        <li class="inicio-passo"><span class="inicio-passo__numero" aria-hidden="true">1</span><h3>Cria a tua conta</h3><p>Como estudante, antigo aluno ou empresa.</p></li>
+        <li class="inicio-passo"><span class="inicio-passo__numero" aria-hidden="true">2</span><h3>Completa o perfil</h3><p>Mostra competências e projectos, ou apresenta a empresa.</p></li>
+        <li class="inicio-passo"><span class="inicio-passo__numero" aria-hidden="true">3</span><h3>Faz a ligação</h3><p>Candidata-te a uma vaga ou publica uma oportunidade.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="inicio-chamada" aria-labelledby="titulo-chamada" data-revelar-inicio>
+    <div class="inicio-contentor inicio-chamada__interior">
+      <div>
+        <h2 class="inicio-titulo" id="titulo-chamada">Mostra o que sabes fazer.</h2>
+        <p class="inicio-chamada__texto">O teu próximo estágio pode começar num projecto que já fizeste.</p>
+      </div>
+      <div class="inicio-topo__accoes">
+        <a class="inicio-botao inicio-botao--branco" href="register.html?perfil=talento">Criar perfil</a>
+        <a class="inicio-botao inicio-botao--contorno" href="register.html?perfil=empresa">Sou uma empresa</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="inicio-rodape">
+    <div class="inicio-contentor inicio-rodape__interior">
+      <div class="inicio-rodape__marca">
+        <img class="inicio-marca__logo" src="../assets/images/logo-itc-sobre-azul.png" alt="ITC" width="88" height="43">
+        <span class="inicio-rodape__identidade"><span class="inicio-rodape__nome">Talent Hub</span><span>Instituto de Transportes e Comunicações</span></span>
+      </div>
+      <nav class="inicio-rodape__ligacoes" aria-label="Rodapé">
+        <a href="#explorar">Oportunidades</a>
+        <a href="login.html">Entrar</a>
+        <a href="https://www.itc.ac.mz" rel="noopener">itc.ac.mz ↗</a>
+      </nav>
+      <span>Projecto escolar de demonstração</span>
+    </div>
   </footer>
+
   <script src="../assets/js/dados-demo.js"></script>
   <script src="../assets/js/session-demo.js"></script>
   <script src="../assets/js/main.js?v=2"></script>
-  <script src="../assets/js/landing.js?v=2"></script>
+  <script src="../assets/js/landing.js?v=3"></script>
 </body>
 </html>
