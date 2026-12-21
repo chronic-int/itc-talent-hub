@@ -3,417 +3,219 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ITC Talent Hub — Plataforma de Empregabilidade e Portfólios Digitais para Estudantes Finalistas e Antigos Alunos do ITC.">
-  <title>ITC Talent Hub — Empregabilidade e Portfólios Digitais</title>
+  <meta name="description" content="ITC Talent Hub — a plataforma de empregabilidade do Instituto de Transportes e Comunicações.">
+  <title>ITC Talent Hub — Do ITC para o mercado de trabalho</title>
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/forms.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
-  <link rel="stylesheet" href="../assets/css/landing.css">
+  <link rel="stylesheet" href="../assets/css/landing.css?v=2">
 </head>
-<body class="pagina-publica pagina-inicio" data-raiz=".." data-pagina="inicio">
+<body class="pagina-publica pagina-inicio" id="inicio" data-raiz=".." data-pagina="inicio">
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
-  <header class="pagina-publica__cabecalho" data-componente="navbar"></header>
+  <header class="pagina-publica__cabecalho">
+    <nav class="navbar" aria-label="Navegação principal">
+      <a class="marca" href="#inicio" aria-label="ITC Talent Hub — Início">
+        <img class="inicio-logotipo" src="../assets/images/logo-itc-oficial.png" alt="ITC" width="87" height="32">
+        <span class="marca__texto">Talent Hub</span>
+      </a>
+      <button class="navbar__alternador" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir navegação">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <div class="navbar__conteudo" id="menu-principal">
+        <div class="navbar__links">
+          <a href="#inicio" aria-current="location">Início</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#explorar">Explorar</a>
+        </div>
+        <div class="navbar__accoes" data-accoes-publicas>
+          <a class="inicio-botao inicio-botao--texto" href="login.html">Entrar</a>
+          <a class="inicio-botao inicio-botao--principal" href="register.html">Criar conta</a>
+        </div>
+        <div class="navbar__accoes" data-accao-sessao hidden>
+          <a class="inicio-botao inicio-botao--principal" href="dashboard.html" data-navbar-area>Minha área</a>
+        </div>
+      </div>
+    </nav>
+  </header>
 
   <main id="conteudo">
-    <!-- 1. HERO SECTION -->
-    <section class="hero-editorial" aria-labelledby="titulo-hero">
-      <div class="contentor hero-editorial__grelha">
-        <div class="hero-editorial__conteudo">
-          <div class="indice-editorial">
-            <span>01</span>
-            <p>ITC · Ponte para o emprego</p>
+    <section class="inicio-hero" aria-labelledby="titulo-hero">
+      <div class="contentor inicio-hero__grelha">
+        <div class="inicio-hero__texto">
+          <h1 id="titulo-hero">Do ITC para o mercado de trabalho</h1>
+          <p>A plataforma de empregabilidade do Instituto de Transportes e Comunicações aproxima estudantes, finalistas e antigos alunos de empresas, projectos e oportunidades de estágio e primeiro emprego.</p>
+          <div class="inicio-hero__accoes">
+            <a class="inicio-botao inicio-botao--principal" href="opportunities/opportunities.html">Explorar oportunidades <span aria-hidden="true">→</span></a>
+            <a class="inicio-botao inicio-botao--contorno" href="register.html?perfil=talento" data-destino-sessao data-rotulo-sessao="Abrir a minha área">Criar perfil</a>
           </div>
-          <span class="selo-demonstracao"><span aria-hidden="true"></span> Ambiente demonstrativo · dados locais fictícios</span>
-          <h1 id="titulo-hero">Do ITC para o mercado de trabalho, <em>com provas reais.</em></h1>
-          <p class="hero-editorial__descricao">A plataforma oficial de empregabilidade e portfólios digitais que aproxima estudantes finalistas e antigos alunos do ITC das empresas parceiras — sem ruído de redes sociais.</p>
-          <div class="hero-editorial__accoes">
-            <a class="botao botao--primario" href="opportunities/opportunities.html">Explorar oportunidades <span aria-hidden="true">→</span></a>
-            <a class="botao botao--secundario" href="register.html" data-destino-sessao data-rotulo-sessao="Abrir a minha área">Criar perfil ou entrar</a>
-            <a class="ligacao-editorial" href="#como-funciona">Como funciona <span aria-hidden="true">↓</span></a>
-          </div>
-          <ul class="hero-editorial__provas" aria-label="Pilares da plataforma">
-            <li><span aria-hidden="true">01</span> Portfólio digital completo</li>
-            <li><span aria-hidden="true">02</span> Vagas verificadas de estágio e emprego</li>
-            <li><span aria-hidden="true">03</span> Candidaturas acompanhadas em tempo real</li>
-          </ul>
         </div>
-
-        <figure class="mapa-talento" data-revelar aria-labelledby="titulo-mapa-talento">
-          <figcaption class="mapa-talento__cabecalho">
-            <span><i aria-hidden="true"></i> Fluxo de empregabilidade</span>
-            <strong id="titulo-mapa-talento">Da formação técnica à contratação</strong>
-          </figcaption>
-          <div class="mapa-talento__superficie">
-            <svg class="mapa-talento__linhas" viewBox="0 0 560 500" aria-hidden="true">
-              <path class="mapa-talento__linha mapa-talento__linha--base" d="M66 78 C216 32 200 198 320 180 S454 92 503 142 C555 196 416 248 438 342 S284 452 204 390 S105 284 70 326"/>
-              <path class="mapa-talento__linha mapa-talento__linha--activa" d="M66 78 C216 32 200 198 320 180 S454 92 503 142 C555 196 416 248 438 342"/>
-              <circle cx="66" cy="78" r="5"/>
-              <circle cx="320" cy="180" r="5"/>
-              <circle cx="503" cy="142" r="5"/>
-              <circle cx="438" cy="342" r="7"/>
-              <circle cx="204" cy="390" r="5"/>
-              <circle cx="70" cy="326" r="5"/>
-            </svg>
-
-            <article class="no-percurso no-percurso--talento">
-              <span class="no-percurso__numero">01</span>
-              <span class="avatar avatar--pequeno" aria-hidden="true">AM</span>
-              <span><small>Talento ITC</small><strong>Amélia M.</strong></span>
-            </article>
-            <article class="no-percurso no-percurso--projecto">
-              <span class="no-percurso__numero">02</span>
-              <span><small>Portfólio digital</small><strong>MoveMaputo</strong></span>
-              <span class="no-percurso__estado">Verificado</span>
-            </article>
-            <article class="no-percurso no-percurso--oportunidade">
-              <span class="no-percurso__numero">03</span>
-              <span><small>Entrevista marcada</small><strong>MobiTech · Web</strong></span>
-              <span class="no-percurso__seta" aria-hidden="true">↗</span>
-            </article>
-
-            <div class="mapa-talento__legenda" aria-hidden="true">
-              <span>ITC MAPUTO</span><span>TALENTO</span><span>EMPRESAS</span>
-            </div>
-          </div>
-        </figure>
-      </div>
-
-      <div class="faixa-movimento" aria-hidden="true">
-        <div>
-          <span>PORTFÓLIOS DIGITAIS</span><i>◆</i><span>ESTÁGIOS</span><i>◆</i><span>PRIMEIRO EMPREGO</span><i>◆</i><span>EMPRESAS APROVADAS</span><i>◆</i><span>TALENTO ITC</span><i>◆</i>
-          <span>PORTFÓLIOS DIGITAIS</span><i>◆</i><span>ESTÁGIOS</span><i>◆</i><span>PRIMEIRO EMPREGO</span><i>◆</i><span>EMPRESAS APROVADAS</span><i>◆</i><span>TALENTO ITC</span><i>◆</i>
+        <div class="inicio-hero__rede" aria-hidden="true">
+          <canvas width="300" height="150" data-rede-mercado></canvas>
         </div>
       </div>
     </section>
 
-    <!-- 2. APRESENTAÇÃO DO ITC TALENT HUB -->
-    <section class="apresentacao-hub" id="sobre" aria-labelledby="titulo-apresentacao">
-      <div class="contentor apresentacao-hub__grelha">
-        <div class="apresentacao-hub__texto" data-revelar>
-          <span class="sobretitulo">Apresentação</span>
-          <h2 id="titulo-apresentacao">Uma ponte institucional entre o ITC e o tecido empresarial.</h2>
-          <p>O <strong>ITC Talent Hub</strong> centraliza portfólios académicos e técnicos, currículos estruturados e oportunidades reais de estágio ou primeiro emprego. Foi desenhado exclusivamente para empregabilidade — sem distracções, sem mensagens informais e com moderação administrativa activa.</p>
-          <p>Estudantes finalistas e antigos alunos apresentam competências comprovadas; empresas aprovadas publicam vagas e avaliam candidatos com objectividade.</p>
-          <div class="apresentacao-hub__pilares">
-            <div class="pilar-hub">
-              <strong>Talento</strong>
-              <small>Portfólio completo com experiências, certificados, idiomas e projectos.</small>
-            </div>
-            <div class="pilar-hub">
-              <strong>Empresa</strong>
-              <small>Validação institucional prévia, publicação de vagas e gestão de candidatos.</small>
-            </div>
-            <div class="pilar-hub">
-              <strong>Administração</strong>
-              <small>Aprovação de empresas, moderação de conteúdos, denúncias e auditoria.</small>
-            </div>
-          </div>
+    <section class="inicio-conhecer contentor" aria-labelledby="titulo-conhecer">
+      <div class="inicio-conhecer__texto">
+        <h2 id="titulo-conhecer">Conhece a plataforma</h2>
+        <p>Explora projectos desenvolvidos por estudantes do ITC, descobre oportunidades de carreira e liga-te a empresas que procuram talento qualificado.</p>
+        <div class="previa-perfis" role="group" aria-label="Perfil a explorar">
+          <button type="button" data-previa-perfil="talento" aria-pressed="true" aria-controls="previa-aplicacao">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v3"/></svg>
+            Talento
+          </button>
+          <button type="button" data-previa-perfil="empresa" aria-pressed="false" aria-controls="previa-aplicacao">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V3h12v18M9 7h2m2 0h2M9 11h2m2 0h2M10 21v-5h4v5"/></svg>
+            Empresa
+          </button>
         </div>
-
-        <aside class="ponte-visual" data-revelar aria-label="Estrutura dos perfis da plataforma">
-          <span class="ponte-visual__titulo">Ecossistema estruturado</span>
-          <div class="ponte-visual__no">
-            <div>
-              <strong>Estudantes &amp; Antigos Alunos</strong>
-              <small>Activam o perfil ITC, organizam competências e candidatam-se a vagas.</small>
-            </div>
-            <span class="ponte-visual__etiqueta">TALENTO</span>
-          </div>
-          <div class="ponte-visual__no">
-            <div>
-              <strong>Organizações Empregadoras</strong>
-              <small>Submetem registo para aprovação, publicam oportunidades e avaliam portfólios.</small>
-            </div>
-            <span class="ponte-visual__etiqueta">EMPRESA</span>
-          </div>
-          <div class="ponte-visual__no">
-            <div>
-              <strong>Coordenação &amp; Qualidade</strong>
-              <small>Valida empresas, analisa denúncias e preserva o histórico imutável de auditoria.</small>
-            </div>
-            <span class="ponte-visual__etiqueta">ADMIN</span>
-          </div>
-        </aside>
+        <p data-previa-descricao>Como talento, podes apresentar o teu perfil, partilhar o portfólio e acompanhar as tuas candidaturas.</p>
       </div>
-    </section>
 
-    <!-- 3. COMO FUNCIONA + INDICADORES DEMONSTRATIVOS -->
-    <section class="percurso-hub" id="como-funciona" aria-labelledby="titulo-percurso">
-      <div class="contentor">
-        <header class="cabecalho-editorial" data-revelar>
-          <div class="indice-editorial indice-editorial--escuro"><span>02</span><p>Como funciona</p></div>
-          <div>
-            <h2 id="titulo-percurso">Quatro passos claros.<br>Da activação à contratação.</h2>
-            <p>Cada perfil dispõe de um espaço dedicado com regras claras de validação, histórico e notificações persistentes.</p>
-          </div>
+      <div class="previa-aplicacao" id="previa-aplicacao" aria-label="Prévia interactiva da plataforma">
+        <header class="previa-aplicacao__topo">
+          <span class="previa-marca"><img class="inicio-logotipo" src="../assets/images/logo-itc-oficial.png" alt="" width="54" height="20"> Talent Hub</span>
+          <span class="previa-nota">Exemplos ilustrativos</span>
+          <span class="previa-identidade" data-previa-iniciais aria-hidden="true">AM</span>
         </header>
-
-        <ol class="percurso-hub__passos">
-          <li data-revelar>
-            <span class="percurso-hub__numero">01</span>
-            <div><h3>Activa ou cria o teu perfil</h3><p>Talentos criam ou activam a sua conta com curso, disponibilidade e estado de empregabilidade; empresas submetem o registo para aprovação.</p></div>
-            <span class="percurso-hub__icone" aria-hidden="true">◎</span>
-          </li>
-          <li data-revelar>
-            <span class="percurso-hub__numero">02</span>
-            <div><h3>Constrói o portfólio digital</h3><p>Adiciona projectos reais, experiências, formação académica, certificados, idiomas e competências técnicas e interpessoais.</p></div>
-            <span class="percurso-hub__icone" aria-hidden="true">◇</span>
-          </li>
-          <li data-revelar>
-            <span class="percurso-hub__numero">03</span>
-            <div><h3>Explora ou publica vagas</h3><p>Empresas aprovadas divulgam estágios e empregos com prazos definidos; talentos filtram oportunidades por tipo, modalidade e área.</p></div>
-            <span class="percurso-hub__icone" aria-hidden="true">⌁</span>
-          </li>
-          <li data-revelar>
-            <span class="percurso-hub__numero">04</span>
-            <div><h3>Acompanha todo o processo</h3><p>Candidaturas sem duplicação, estados actualizados pela empresa, notificações automáticas e moderação transparente.</p></div>
-            <span class="percurso-hub__icone" aria-hidden="true">↗</span>
-          </li>
-        </ol>
-
-        <div class="resumo-demonstracao resumo-demonstracao--indicadores" data-revelar aria-label="Indicadores de demonstração">
-          <p><span aria-hidden="true"></span> Indicadores de demonstração (dados locais fictícios)</p>
-          <dl>
-            <div><dt>Talentos registados</dt><dd data-indicador-landing="talentos">06</dd></div>
-            <div><dt>Empresas aprovadas</dt><dd data-indicador-landing="empresas">03</dd></div>
-            <div><dt>Oportunidades abertas</dt><dd data-indicador-landing="oportunidades">05</dd></div>
-            <div><dt>Projectos no portfólio</dt><dd data-indicador-landing="projectos">08</dd></div>
-          </dl>
+        <div class="previa-aplicacao__corpo">
+          <nav class="previa-menu" aria-label="Vistas da prévia" data-previa-menu></nav>
+          <div class="previa-painel" id="previa-painel" role="region" aria-labelledby="previa-titulo" data-previa-painel>
+            <h3 class="previa-titulo" id="previa-titulo" data-previa-titulo tabindex="-1" aria-live="polite">Projectos</h3>
+            <p class="previa-subtitulo" data-previa-subtitulo>Soluções desenvolvidas por estudantes do ITC.</p>
+            <div data-previa-conteudo></div>
+            <noscript><p>Activa o JavaScript para explorar a prévia interactiva. Podes também <a href="projects/projects.html">consultar os projectos</a>.</p></noscript>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. OPORTUNIDADES DE ESTÁGIO E EMPREGO -->
-    <section class="seccao landing-seccao landing-seccao--oportunidades" aria-labelledby="titulo-oportunidades">
-      <div class="contentor">
-        <header class="seccao__cabecalho seccao__cabecalho--editorial">
-          <div class="indice-editorial"><span>03</span><p>Vagas abertas</p></div>
-          <div>
-            <h2 id="titulo-oportunidades">Oportunidades de estágio e primeiro emprego.</h2>
-            <p>Vagas publicadas por empresas aprovadas na plataforma, com requisitos claros, modalidade e prazo de candidatura.</p>
-          </div>
-          <a class="ligacao-seccao" href="opportunities/opportunities.html">Explorar todas as vagas <span aria-hidden="true">↗</span></a>
-        </header>
-        <div class="grelha-cartoes grelha-destaques-oportunidades" data-lista="oportunidades-destaque"></div>
-      </div>
+    <section class="inicio-areas contentor" id="areas-profissionais" aria-labelledby="titulo-areas">
+      <header class="inicio-areas__cabecalho">
+        <h2 id="titulo-areas">Áreas profissionais</h2>
+        <p>Explora projectos e oportunidades em diferentes áreas.</p>
+      </header>
+      <ul class="inicio-areas__lista">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 3l-4 18"/></svg> Desenvolvimento Web</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="17" width="18" height="5" rx="1"/><path d="M6 5.5h1M6 12.5h1M6 19.5h1M11 5.5h7M11 12.5h7M11 19.5h7"/></svg> Redes e Sistemas</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M7 7V3h10v4M2 12h20M10 12v3h4v-3"/></svg> Gestão</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14H2v4h5v-6H3m18 2h1v4h-5v-6h4M19 18v2a2 2 0 0 1-2 2h-5"/></svg> Suporte Técnico</li>
+      </ul>
     </section>
 
-    <!-- 5. PROJECTOS EM DESTAQUE -->
-    <section class="seccao landing-seccao landing-seccao--projectos" aria-labelledby="titulo-projectos">
+    <section class="inicio-perfis" id="como-funciona" aria-labelledby="titulo-perfis">
       <div class="contentor">
-        <header class="seccao__cabecalho seccao__cabecalho--editorial">
-          <div class="indice-editorial"><span>04</span><p>Portfólios em destaque</p></div>
-          <div>
-            <h2 id="titulo-projectos">Projectos que comprovam competência técnica.</h2>
-            <p>Soluções desenvolvidas por estudantes e antigos alunos do ITC prontas para avaliação por equipas recrutadoras.</p>
-          </div>
-          <a class="ligacao-seccao" href="projects/projects.html">Explorar projectos <span aria-hidden="true">↗</span></a>
+        <header class="inicio-perfis__cabecalho">
+          <h2 id="titulo-perfis">Como funciona</h2>
+          <p>Vistas ilustrativas dos painéis.</p>
         </header>
-        <div class="grelha-cartoes grelha-destaques-projectos" data-lista="projectos-destaque"></div>
-      </div>
-    </section>
-
-    <!-- 6. BENEFÍCIOS PARA ESTUDANTES E ANTIGOS ALUNOS -->
-    <section class="seccao landing-seccao landing-seccao--beneficios-talento" aria-labelledby="titulo-beneficios-talento">
-      <div class="contentor">
-        <header class="seccao__cabecalho seccao__cabecalho--editorial">
-          <div class="indice-editorial"><span>05</span><p>Para Talentos</p></div>
-          <div>
-            <h2 id="titulo-beneficios-talento">Benefícios para estudantes finalistas e antigos alunos.</h2>
-            <p>Tudo o que precisas para transformar a tua formação no ITC numa apresentação profissional convincente.</p>
-          </div>
-          <a class="ligacao-seccao" href="register.html">Criar perfil de talento <span aria-hidden="true">→</span></a>
-        </header>
-
-        <div class="grelha-beneficios">
-          <article class="cartao-beneficio" data-revelar>
-            <span class="cartao-beneficio__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-            <h3>Portfólio digital completo</h3>
-            <p>Reúne resumo profissional, formação, experiências, certificados, idiomas, competências e ligações técnicas num só lugar.</p>
-          </article>
-          <article class="cartao-beneficio" data-revelar>
-            <span class="cartao-beneficio__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-            <h3>Provas concretas de trabalho</h3>
-            <p>Publica projectos académicos e pessoais com descrição técnica, tecnologias usadas e ligações de demonstração.</p>
-          </article>
-          <article class="cartao-beneficio" data-revelar>
-            <span class="cartao-beneficio__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-            <h3>Histórico de candidaturas</h3>
-            <p>Submete candidaturas num clique, guarda oportunidades favoritas e acompanha cada mudança de estado por notificação.</p>
-          </article>
-          <article class="cartao-beneficio" data-revelar>
-            <span class="cartao-beneficio__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-            <h3>Disponibilidade clara</h3>
-            <p>Indica se estás disponível para estágio, primeiro emprego ou projectos, facilitando a triagem pelas empresas.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. BENEFÍCIOS PARA EMPRESAS (FUNDO AZUL INSTITUCIONAL) -->
-    <section class="seccao landing-seccao landing-seccao--empresas" aria-labelledby="titulo-beneficios-empresa">
-      <div class="contentor">
-        <header class="seccao__cabecalho seccao__cabecalho--editorial">
-          <div class="indice-editorial"><span>06</span><p>Para Empresas</p></div>
-          <div>
-            <h2 id="titulo-beneficios-empresa">Benefícios para organizações que recrutam talento ITC.</h2>
-            <p>Recrutamento focado em competências técnicas reais, com aprovação administrativa que garante confiança na rede.</p>
-          </div>
-          <a class="ligacao-seccao" href="register.html">Registar empresa <span aria-hidden="true">→</span></a>
-        </header>
-
-        <div class="grelha-beneficios grelha-beneficios--escuro">
-          <article class="cartao-beneficio" data-revelar>
-            <span class="cartao-beneficio__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-            <h3>Empresas validadas</h3>
-            <p>A aprovação institucional garante que apenas organizações verificadas publicam oportunidades para os estudantes.</p>
-          </article>
-          <article class="cartao-beneficio" data-revelar>
-            <span class="cartao-beneficio__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-            <h3>Gestão simples de vagas</h3>
-            <p>Publica, edita ou encerra oportunidades em segundos e controla os prazos de recepção de candidaturas.</p>
-          </article>
-          <article class="cartao-beneficio" data-revelar>
-            <span class="cartao-beneficio__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-            <h3>Avaliação por portfólio</h3>
-            <p>Consulta os projectos, certificados e competências completas de cada candidato directamente na fila de avaliação.</p>
-          </article>
-          <article class="cartao-beneficio" data-revelar>
-            <span class="cartao-beneficio__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-            <h3>Estados controlados</h3>
-            <p>Actualiza candidaturas entre Enviada, Em análise, Entrevista, Seleccionada ou Não seleccionada com notificação automática.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. PRINCIPAIS CURSOS E ÁREAS PROFISSIONAIS DO ITC -->
-    <section class="seccao landing-seccao landing-seccao--cursos" id="cursos-itc" aria-labelledby="titulo-cursos">
-      <div class="contentor">
-        <header class="seccao__cabecalho seccao__cabecalho--editorial">
-          <div class="indice-editorial"><span>07</span><p>Formação ITC</p></div>
-          <div>
-            <h2 id="titulo-cursos">Áreas profissionais representadas na demonstração.</h2>
-            <p>Cursos técnicos do ITC presentes nos perfis de talento e projectos publicados nesta versão demonstrativa.</p>
-          </div>
-          <a class="ligacao-seccao" href="projects/projects.html">Ver projectos por área <span aria-hidden="true">↗</span></a>
-        </header>
-        <div class="grelha-cursos" data-lista="cursos-itc"></div>
-      </div>
-    </section>
-
-    <!-- 9. TESTEMUNHOS ILUSTRATIVOS (CONTEÚDO DEMONSTRATIVO) -->
-    <section class="seccao landing-seccao landing-seccao--testemunhos" aria-labelledby="titulo-testemunhos">
-      <div class="contentor">
-        <header class="seccao__cabecalho seccao__cabecalho--editorial">
-          <div class="indice-editorial"><span>08</span><p>Conteúdo demonstrativo</p></div>
-          <div>
-            <h2 id="titulo-testemunhos">Perspectivas ilustrativas de utilização.</h2>
-            <p>Exemplos fictícios criados para ilustrar como estudantes, antigos alunos e empresas utilizam a plataforma.</p>
-          </div>
-          <span class="badge badge--aviso">Conteúdo demonstrativo</span>
-        </header>
-
-        <div class="grelha-testemunhos">
-          <article class="cartao-testemunho" data-revelar>
-            <span class="badge badge--suave">Exemplo ilustrativo · Finalista</span>
-            <blockquote>“Organizar os meus projectos académicos com tecnologias e demonstrações tornou muito mais simples explicar o que sei fazer numa entrevista de estágio.”</blockquote>
-            <footer class="cartao-testemunho__autor">
-              <span class="avatar avatar--pequeno" aria-hidden="true">AM</span>
-              <div>
-                <strong>Amélia Mucavele (Perfil demo)</strong>
-                <small>Programação de Sistemas · 3.º ano</small>
+        <div class="inicio-perfis__grelha">
+          <article class="perfil-vitrine" data-carrossel="talento">
+            <div class="perfil-vitrine__visual">
+              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v3z"/></svg> Talento</h3>
+              <div class="perfil-vitrine__janela" data-slide-perfil></div>
+            </div>
+            <div class="perfil-vitrine__texto">
+              <div class="perfil-vitrine__controlos" role="group" aria-label="Vistas do painel de Talento">
+                <button type="button" data-slide-anterior aria-label="Vista anterior de Talento">‹</button>
+                <div class="perfil-vitrine__pontos" data-slide-pontos></div>
+                <button type="button" data-slide-seguinte aria-label="Vista seguinte de Talento">›</button>
               </div>
-            </footer>
+              <p>Descobre oportunidades, acompanha candidaturas, publica projectos e apresenta o teu perfil a empresas.</p>
+              <a class="inicio-botao inicio-botao--principal" href="register.html?perfil=talento">Criar conta</a>
+            </div>
           </article>
-
-          <article class="cartao-testemunho" data-revelar>
-            <span class="badge badge--suave">Exemplo ilustrativo · Antigo aluno</span>
-            <blockquote>“Mesmo depois de concluir o curso, manter o portfólio actualizado e acompanhar o estado das candidaturas num único painel evita perder prazos.”</blockquote>
-            <footer class="cartao-testemunho__autor">
-              <span class="avatar avatar--pequeno" aria-hidden="true">NB</span>
-              <div>
-                <strong>Nádia Bila (Perfil demo)</strong>
-                <small>Gestão de Sistemas · Antiga aluna</small>
+          <article class="perfil-vitrine" data-carrossel="empresa">
+            <div class="perfil-vitrine__visual">
+              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22h20M5 22V3h14v19M8 6h2m4 0h2M8 10h2m4 0h2M8 14h2m4 0h2M10 22v-4h4v4"/></svg> Empresa</h3>
+              <div class="perfil-vitrine__janela" data-slide-perfil></div>
+            </div>
+            <div class="perfil-vitrine__texto">
+              <div class="perfil-vitrine__controlos" role="group" aria-label="Vistas do painel de Empresa">
+                <button type="button" data-slide-anterior aria-label="Vista anterior de Empresa">‹</button>
+                <div class="perfil-vitrine__pontos" data-slide-pontos></div>
+                <button type="button" data-slide-seguinte aria-label="Vista seguinte de Empresa">›</button>
               </div>
-            </footer>
+              <p>Divulga oportunidades, acompanha candidaturas e encontra talento com competências alinhadas às tuas necessidades.</p>
+              <a class="inicio-botao inicio-botao--principal" href="register.html?perfil=empresa">Criar conta</a>
+            </div>
           </article>
-
-          <article class="cartao-testemunho" data-revelar>
-            <span class="badge badge--suave">Exemplo ilustrativo · Empresa</span>
-            <blockquote>“Avaliar primeiro os projectos reais e competências técnicas dos candidatos do ITC acelera a triagem para os nossos estágios supervisionados.”</blockquote>
-            <footer class="cartao-testemunho__autor">
-              <span class="avatar avatar--pequeno" aria-hidden="true">MT</span>
-              <div>
-                <strong>MobiTech (Empresa demo)</strong>
-                <small>Equipa de Recrutamento · Parceira</small>
+          <article class="perfil-vitrine" data-carrossel="administrador">
+            <div class="perfil-vitrine__visual">
+              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5l8-3Z"/><path d="m8 12 3 3 5-6"/></svg> Administrador</h3>
+              <div class="perfil-vitrine__janela" data-slide-perfil></div>
+            </div>
+            <div class="perfil-vitrine__texto">
+              <div class="perfil-vitrine__controlos" role="group" aria-label="Vistas do painel de Administrador">
+                <button type="button" data-slide-anterior aria-label="Vista anterior de Administrador">‹</button>
+                <div class="perfil-vitrine__pontos" data-slide-pontos></div>
+                <button type="button" data-slide-seguinte aria-label="Vista seguinte de Administrador">›</button>
               </div>
-            </footer>
+              <p>Acompanha a plataforma, modera conteúdos, controla contas sinalizadas e consulta os registos de auditoria.</p>
+              <a class="inicio-botao inicio-botao--principal" href="login.html#titulo-acessos-demo">Entrar como administrador</a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 10. PERGUNTAS FREQUENTES (FAQ) -->
-    <section class="seccao landing-seccao landing-seccao--faq" id="perguntas-frequentes" aria-labelledby="titulo-faq">
-      <div class="contentor">
-        <header class="seccao__cabecalho seccao__cabecalho--editorial">
-          <div class="indice-editorial"><span>09</span><p>Esclarecimentos</p></div>
-          <div>
-            <h2 id="titulo-faq">Perguntas frequentes.</h2>
-            <p>Respostas directas sobre perfis, aprovação de empresas, candidaturas e funcionamento desta demonstração.</p>
-          </div>
-        </header>
-
-        <div class="lista-faq">
-          <details class="item-faq" open>
-            <summary>Quem pode utilizar o ITC Talent Hub?</summary>
-            <div class="item-faq__resposta">A plataforma destina-se a <strong>estudantes finalistas e antigos alunos do ITC</strong> (perfil TALENTO), a <strong>empresas parceiras</strong> que divulgam estágios e empregos (perfil EMPRESA) e à equipa de gestão institucional (perfil ADMINISTRADOR). Visitantes sem conta podem consultar projectos, oportunidades e perfis públicos.</div>
-          </details>
-          <details class="item-faq">
-            <summary>Qualquer empresa pode publicar oportunidades imediatamente?</summary>
-            <div class="item-faq__resposta">Não. Após o registo, o perfil da empresa entra em estado <strong>Pendente</strong> e só pode publicar oportunidades depois de ser <strong>aprovada pela administração</strong>, garantindo segurança e qualidade das vagas apresentadas aos talentos.</div>
-          </details>
-          <details class="item-faq">
-            <summary>O ITC Talent Hub funciona como uma rede social?</summary>
-            <div class="item-faq__resposta">Não. O foco é exclusivamente profissional: criação de portfólios digitais, divulgação de oportunidades de estágio ou emprego e acompanhamento estruturado de candidaturas.</div>
-          </details>
-          <details class="item-faq">
-            <summary>Como funciona a persistência dos dados nesta fase?</summary>
-            <div class="item-faq__resposta">Nesta fase front-end, todas as alterações (perfis, projectos, vagas, candidaturas, favoritos, notificações, denúncias e auditoria) são guardadas localmente no navegador via <code>localStorage</code> e <code>sessionStorage</code>, mantendo os dados mesmo após actualizar a página, até à futura ligação com PHP e MySQL.</div>
-          </details>
-          <details class="item-faq">
-            <summary>Posso activar uma conta pré-registada de talento do ITC?</summary>
-            <div class="item-faq__resposta">Sim. Na página de registo existe o separador <strong>Activar Talento ITC</strong>, onde estudantes pré-registados na demonstração (como o registo de teste <code>edson.cossa@demo.itc.local</code> com código <code>ITC-2026-EC02</code>) podem concluir a activação e definir palavra-passe.</div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 11. CHAMADA FINAL -->
-    <section class="seccao seccao--compacta" aria-labelledby="titulo-chamada-final">
-      <div class="contentor chamada-final-premium" data-revelar>
-        <span class="chamada-final-premium__marca" aria-hidden="true">ITC / HUB / 2026</span>
-        <div class="chamada-final-premium__conteudo">
-          <span class="sobretitulo">Começa hoje</span>
-          <h2 id="titulo-chamada-final">Pronto para ligar o talento do ITC ao mercado de trabalho?</h2>
-          <p>Explora a demonstração completa como TALENTO, EMPRESA ou ADMINISTRADOR, ou cria um novo perfil no navegador.</p>
-          <div class="chamada-final-premium__accoes">
-            <a class="botao botao--primario" href="login.html" data-destino-sessao data-rotulo-sessao="Abrir a minha área">Entrar na demonstração <span aria-hidden="true">→</span></a>
-            <a class="ligacao-editorial" href="opportunities/opportunities.html">Ver oportunidades abertas <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <span class="chamada-final-premium__orbita" aria-hidden="true"><i></i><i></i><i></i></span>
+    <section class="inicio-explorar contentor" id="explorar" aria-labelledby="titulo-explorar">
+      <header class="inicio-explorar__cabecalho">
+        <h2 id="titulo-explorar">Explora oportunidades e projectos</h2>
+        <p>Conhece alguns exemplos do que podes encontrar na plataforma.</p>
+      </header>
+      <div class="inicio-explorar__grelha">
+        <article class="inicio-explorar__cartao">
+          <h3>Oportunidades</h3>
+          <ul data-explorar-oportunidades></ul>
+          <a class="inicio-ligacao" href="opportunities/opportunities.html">Todas as oportunidades <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="inicio-explorar__cartao">
+          <h3>Projectos</h3>
+          <ul data-explorar-projectos></ul>
+          <a class="inicio-ligacao" href="projects/projects.html">Todos os projectos <span aria-hidden="true">→</span></a>
+        </article>
       </div>
     </section>
   </main>
 
-  <div data-componente="footer"></div>
+  <footer class="inicio-rodape" id="sobre">
+    <div class="contentor inicio-rodape__grelha">
+      <div class="inicio-rodape__instituicao">
+        <a class="marca" href="#inicio" aria-label="ITC Talent Hub — Início">
+          <img class="inicio-logotipo" src="../assets/images/logo-itc-oficial.png" alt="ITC" width="87" height="32">
+          <span class="marca__texto">Talent Hub</span>
+        </a>
+        <p>Uma plataforma de empregabilidade para a comunidade do Instituto de Transportes e Comunicações, que aproxima formação, talento e oportunidades profissionais.</p>
+      </div>
+      <nav aria-label="Ligações da plataforma">
+        <h2>Plataforma</h2>
+        <a href="#inicio">Início</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#explorar">Explorar</a>
+        <a href="register.html" data-apenas-sem-sessao>Criar conta</a>
+        <a href="login.html" data-apenas-sem-sessao>Entrar</a>
+        <a href="dashboard.html" data-apenas-com-sessao hidden>Minha área</a>
+      </nav>
+      <nav aria-label="Recursos da plataforma">
+        <h2>Recursos</h2>
+        <a href="projects/projects.html">Projectos</a>
+        <a href="opportunities/opportunities.html">Oportunidades</a>
+        <a href="#areas-profissionais">Áreas profissionais</a>
+      </nav>
+      <nav aria-label="Ligações institucionais">
+        <h2>Instituição</h2>
+        <a href="https://www.itc.ac.mz/">Site do ITC</a>
+        <a href="https://www.itc.ac.mz/?p=2060">Cursos e qualificações</a>
+        <a href="https://www.itc.ac.mz/?p=382">Perguntas frequentes</a>
+      </nav>
+    </div>
+    <div class="contentor inicio-rodape__base">© <span data-ano></span> Instituto de Transportes e Comunicações (ITC).</div>
+  </footer>
   <script src="../assets/js/dados-demo.js"></script>
-  <script src="../assets/js/repositorio-local.js"></script>
-  <script src="../assets/js/servicos-hub.js"></script>
   <script src="../assets/js/session-demo.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js?v=2"></script>
+  <script src="../assets/js/landing.js?v=2"></script>
 </body>
 </html>

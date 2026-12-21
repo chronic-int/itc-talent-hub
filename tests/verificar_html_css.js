@@ -71,7 +71,7 @@ for (const caminhoHtml of ficheirosHtml) {
   }
 
   // Verificar links de CSS
-  const regexLinksCss = /<link[^>]+href=["']([^"']+\.css)["'][^>]*>/gi;
+  const regexLinksCss = /<link[^>]+href=["']([^"']+\.css)(?:[?#][^"']*)?["'][^>]*>/gi;
   const linksCss = [];
   let linksQuebrados = 0;
   while ((match = regexLinksCss.exec(conteudo)) !== null) {

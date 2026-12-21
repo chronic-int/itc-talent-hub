@@ -1,12 +1,7 @@
 "use strict";
 
 (function configurarAreaEmpresa() {
-  const candidatos = [
-    { nome: "Amélia Mucavele", iniciais: "AM", curso: "Programação de Sistemas", oportunidade: "Desenvolvimento Web", chave: "web", compatibilidade: 92, estado: "Em análise", filtro: "analise" },
-    { nome: "Nádia Bila", iniciais: "NB", curso: "Gestão de Sistemas", oportunidade: "Análise de Dados", chave: "dados", compatibilidade: 88, estado: "Entrevista", filtro: "entrevista" },
-    { nome: "Celso Mbanze", iniciais: "CM", curso: "Programação de Sistemas", oportunidade: "Desenvolvimento Web", chave: "web", compatibilidade: 84, estado: "Novo", filtro: "novo" },
-    { nome: "Lídia Matola", iniciais: "LM", curso: "Telecomunicações", oportunidade: "Análise de Dados", chave: "dados", compatibilidade: 73, estado: "Novo", filtro: "novo" }
-  ];
+  const candidatos = window.dadosDemonstracao.candidatosEmpresa;
 
   function criarElemento(etiqueta, classe, texto) {
     const elemento = document.createElement(etiqueta);

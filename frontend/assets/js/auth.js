@@ -231,6 +231,13 @@
   }
 
   function iniciar() {
+    const formularioRegisto = document.querySelector("[data-formulario='registo']");
+    if (formularioRegisto) {
+      const perfil = new URLSearchParams(window.location.search).get("perfil");
+      const opcao = Array.from(formularioRegisto.elements.perfil).find((campo) => campo.value === perfil);
+      if (opcao) opcao.checked = true;
+    }
+
     document.querySelectorAll("[data-perfil-demo]").forEach((botao) => {
       botao.addEventListener("click", () => entrarComoPerfilDemonstrativo(botao));
     });

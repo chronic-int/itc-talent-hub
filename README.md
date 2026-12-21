@@ -106,13 +106,13 @@ Não se deve desenvolver directamente em `main`. As regras completas encontram-s
 
 ## Execução local do front-end
 
-A partir da pasta `frontend`, iniciar um servidor HTTP local:
+A partir da raiz do repositório, iniciar o servidor HTTP local:
 
 ```powershell
-python -m http.server 8765 --bind 127.0.0.1
+python servidor_frontend.py
 ```
 
-Depois, abrir `http://127.0.0.1:8765/pages/index.html` ou `http://127.0.0.1:8765/pages/login.html`. O servidor local é necessário porque os componentes HTML partilhados são carregados por `fetch`.
+Depois, abrir `http://127.0.0.1:8765/pages/index.html` ou `http://127.0.0.1:8765/pages/login.html`. O servidor serve a pasta `frontend` no endereço local com `Cache-Control: no-store`. A página inicial tem uma revisão comum nos URLs do CSS e JavaScript específicos para invalidar cópias antigas. Os componentes HTML partilhados são carregados por `fetch`.
 
 As contas utilizam identidades e credenciais exclusivamente demonstrativas. Não guardar palavras-passe reais ou dados privados nos ficheiros do projecto.
 

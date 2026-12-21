@@ -67,7 +67,7 @@ As permissões no cliente melhoram a demonstração, mas não substituem autoriz
 - `components/navbar.html`: navegação pública e acesso à área da sessão activa;
 - `components/sidebar.html`: estrutura comum preenchida por `navigation.js`;
 - `components/mobile-navigation.html`: navegação pública, menus por perfil e folha móvel «Mais»;
-- `landing.css`: composição editorial da página inicial;
+- `landing.css` e `landing.js`: página inicial com identidade azul e branca, menu por secções, prévia interactiva de TALENTO e EMPRESA e carrosséis dos três perfis;
 - `session-demo.js`: autenticação local, sessão, perfil e protecção visual de rotas;
 - `rotas-internas.js`: matriz de áreas partilhadas e áreas específicas por perfil;
 - `area-autenticada.js`: troca do conteúdo central, histórico, foco e compatibilidade das ligações;
@@ -84,4 +84,5 @@ As permissões no cliente melhoram a demonstração, mas não substituem autoriz
 - nas áreas autenticadas, o cabeçalho móvel apresenta o contexto actual e o avatar;
 - os destinos secundários abrem numa folha «Mais» com controlo de foco e `Escape`;
 - em telemóvel, tabelas recebem rótulos de campo e os conteúdos adaptam-se à largura disponível;
-- a landing reorganiza a composição para leitura vertical em dispositivos móveis.
+- a página inicial usa duas colunas em desktop e reorganiza a prévia e os perfis em leitura vertical no telemóvel, com menu superior acessível. A prévia utiliza dados demonstrativos e encaminha o acesso para os fluxos existentes.
+- a revisão dos URLs de `landing.css` e `landing.js` deve avançar em conjunto quando estes ficheiros forem alterados. O canvas utiliza as dimensões do contentor e uma resolução limitada.

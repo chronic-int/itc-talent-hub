@@ -83,13 +83,19 @@ const mainCss = conteudos.get("main.css") || "";
 const componentsCss = conteudos.get("components.css") || "";
 const responsiveCss = conteudos.get("responsive.css") || "";
 const landingCss = conteudos.get("landing.css") || "";
+const landingHtml = fs.readFileSync(path.join(raiz, "frontend", "pages", "index.html"), "utf8");
+const revisaoCssLanding = landingHtml.match(/landing\.css\?v=([\w.-]+)"/)?.[1];
+const revisaoJsLanding = landingHtml.match(/landing\.js\?v=([\w.-]+)"/)?.[1];
 
 registar(mainCss.includes("--altura-navegacao-movel"), "O token de altura da navegação móvel existe");
 registar(componentsCss.includes(".navegacao-movel__item") && componentsCss.includes(".folha-movel__painel"), "Os componentes de navegação móvel e folha de opções têm estilos próprios");
 registar(responsiveCss.includes("@media (max-width: 720px)") && responsiveCss.includes("safe-area-inset-bottom"), "A navegação móvel respeita o ponto de quebra e a zona segura do dispositivo");
 registar(responsiveCss.includes("grid-template-columns: minmax(0, 1fr)"), "As grelhas móveis impedem excesso horizontal por tamanho intrínseco");
 registar(landingCss.includes("@media (prefers-reduced-motion: reduce)"), "A landing respeita a preferência de movimento reduzido");
-registar(landingCss.includes(".mapa-talento") && landingCss.includes(".percurso-hub"), "A identidade visual da landing está isolada em componentes próprios");
+registar(landingCss.includes(".pagina-inicio") && landingCss.includes(".inicio-hero__rede") &&
+  landingCss.includes(".previa-aplicacao") && landingCss.includes(".perfil-vitrine"), "A identidade visual da landing está isolada em componentes próprios");
+registar(Boolean(revisaoCssLanding) && revisaoCssLanding === revisaoJsLanding,
+  "O CSS e o JavaScript da landing partilham uma revisão de cache");
 
 console.log(`\nFicheiros CSS analisados: ${ficheirosCss.length}`);
 console.log(`Variáveis definidas: ${definicoes.size}`);

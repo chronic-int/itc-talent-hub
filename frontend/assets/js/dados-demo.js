@@ -795,6 +795,12 @@ window.dadosDemonstracao = Object.freeze({
     equipa: "24 colaboradores",
     oportunidadesActivas: 2
   },
+  candidatosEmpresa: [
+    { nome: "Amélia Mucavele", iniciais: "AM", curso: "Programação de Sistemas", oportunidade: "Desenvolvimento Web", chave: "web", compatibilidade: 92, estado: "Em análise", filtro: "analise" },
+    { nome: "Nádia Bila", iniciais: "NB", curso: "Gestão de Sistemas", oportunidade: "Análise de Dados", chave: "dados", compatibilidade: 88, estado: "Entrevista", filtro: "entrevista" },
+    { nome: "Celso Mbanze", iniciais: "CM", curso: "Programação de Sistemas", oportunidade: "Desenvolvimento Web", chave: "web", compatibilidade: 84, estado: "Novo", filtro: "novo" },
+    { nome: "Lídia Matola", iniciais: "LM", curso: "Telecomunicações", oportunidade: "Análise de Dados", chave: "dados", compatibilidade: 73, estado: "Novo", filtro: "novo" }
+  ],
   perfisPublicos: [
     { id: 1, tipo: "talento", nome: "Amélia Mucavele", iniciais: "AM", funcao: "Talento · Programação de Sistemas", titulo: "Programação de Sistemas · 3.º ano", localizacao: "Maputo, Moçambique", bio: "Construo produtos digitais úteis, orientados para problemas locais e experiências acessíveis.", competencias: ["Python", "JavaScript", "MySQL", "UI/UX"] },
     { id: 2, tipo: "talento", nome: "Edson Cossa", iniciais: "EC", funcao: "Talento · Redes de Computadores", titulo: "Redes de Computadores · 3.º ano", localizacao: "Maputo, Moçambique", bio: "Interesso-me por infra-estrutura, Linux e monitorização de redes em ambientes de aprendizagem.", competencias: ["Redes", "Linux", "JavaScript"] },
