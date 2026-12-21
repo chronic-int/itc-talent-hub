@@ -11,6 +11,7 @@ Estes documentos transformam as decisões do ITC Talent Hub em critérios aplic�
 - [Segurança](SECURITY.md): controlos proporcionais contra as ameaças relevantes para o MVP.
 - [Qualidade](QUALITY.md): critérios de conclusão e revisão.
 - [Regras para agentes](../../AGENTS.md): comportamento obrigatório de agentes e colaboradores automatizados.
+- [Instruções do Claude Code](../../CLAUDE.md): resumo destas regras em `.claude/rules/` e `.claude/skills/`. Em caso de diferença, prevalecem os documentos desta pasta.
 
 ## Referências
 
