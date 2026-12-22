@@ -156,15 +156,13 @@
     display: block;
     height: calc(var(--altura-navegacao-movel) + env(safe-area-inset-bottom));
     padding: 5px max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left));
-    border-top: 1px solid var(--dashboard-borda);
-    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid var(--nav-borda);
+    background: var(--nav-fundo);
     box-shadow: 0 -12px 36px rgba(34, 30, 30, 0.12);
     backdrop-filter: blur(18px);
   }
 
   .navegacao-movel--autenticada {
-    border-color: var(--dashboard-borda);
-    background: rgba(255, 255, 255, 0.97);
     box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.1);
   }
 

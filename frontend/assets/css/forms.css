@@ -212,6 +212,25 @@
   color: #E2E8F8;
 }
 
+.auth-visual .marca {
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--publico-superficie);
+}
+
+.auth-visual .marca__texto {
+  color: var(--itc-preto);
+}
+
+.auth-visual .sobretitulo {
+  color: var(--itc-azul-claro-texto);
+}
+
+.auth-visual .sobretitulo::before {
+  background: var(--itc-azul-claro-texto);
+}
+
 .auth-visual::before {
   position: absolute;
   top: 50%;
@@ -363,13 +382,22 @@
 .codigo-demo-caixa strong {
   display: block;
   margin-top: 4px;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-family: var(--fonte-mono);
   font-size: 1.05rem;
   letter-spacing: 0.08em;
 }
 
 .auth-formulario {
   width: min(100%, 560px);
+}
+
+.auth-pagina:not(.auth-pagina--login) .auth-formulario {
+  padding: 32px;
+  border: 1px solid var(--dashboard-borda);
+  border-top: 4px solid var(--itc-azul);
+  border-radius: var(--raio-grande);
+  background: var(--publico-superficie);
+  box-shadow: var(--sombra-card-publico);
 }
 
 .auth-formulario__topo {

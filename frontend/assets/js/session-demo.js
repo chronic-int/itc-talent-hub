@@ -255,6 +255,10 @@
     return true;
   }
 
+  function obterEstadoModeracao() {
+    return lerJson(chaveModeracao, { contas: {}, conteudos: {}, logs: [] });
+  }
+
   window.ITCSessaoDemo = {
     chaveModeracao,
     autenticar,
@@ -268,6 +272,7 @@
     limparDadosSessao,
     obterAreaInicial,
     obterDestinoDepoisLogin,
+    obterEstadoModeracao,
     obterSessao,
     obterUltimaArea,
     podeAcederCaminho,
