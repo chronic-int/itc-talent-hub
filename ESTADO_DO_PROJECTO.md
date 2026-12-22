@@ -25,7 +25,7 @@ Este é o documento oficial do estado actual do ITC Talent Hub. As decisões fun
 
 - **Fase 1:** alinhamento dos perfis, navegação e funcionalidades concluído; as áreas de feed e mentoria foram removidas.
 - **Fase 2A:** actualização da identidade visual aceite. As correcções autorizadas de contraste e pesquisa de candidaturas foram aplicadas e verificadas.
-- **Fase actual:** reconciliação documental e actualização pontual autorizada da página inicial, com composição azul e branca, prévia interactiva e navegação responsiva. O âmbito funcional dos três perfis e a identidade das restantes páginas mantêm-se.
+- **Fase actual:** reconciliação documental e actualização pontual autorizada da página inicial, com composição azul e branca, prévia interactiva e navegação responsiva. Em curso no ramo `feature/landing-demo-interactiva`: nova página inicial com demonstração interactiva de TALENTO e EMPRESA, a rever antes do merge. O âmbito funcional dos três perfis e a identidade das restantes páginas mantêm-se.
 - **Fase 2B:** ainda não tem âmbito aprovado ou definição documental. Não foi iniciada; exige um plano específico e aprovação antes de qualquer implementação.
 
 ### Fontes activas

@@ -28,6 +28,8 @@ A plataforma divide-se em **dois contextos intencionais e coesos**, ambos de bas
 
 O logótipo oficial deve ser apresentado sem alterações, mantendo a proporção original. Em superfícies azuis, usar uma base branca atrás do ficheiro para preservar a leitura do símbolo e da identificação preta.
 
+**Excepção provisória para superfícies escuras:** a página inicial usa `assets/images/logo-itc-sobre-azul.png`, versão com letras brancas e arco mais claro, no cabeçalho, na demonstração e no rodapé. O ficheiro oficial `logo-itc-oficial.png` não é alterado. Esta versão aguarda confirmação da equipa e não deve ser usada noutras páginas até lá. A página inicial tem também um tema azul-escuro próprio, com variáveis `--inicio-*` e `--demo-*` isoladas em `.pagina-inicio`.
+
 Evitar totalmente o aspecto de template SaaS genérico, blocos desconectados, portal escolar antigo ou cópia do LinkedIn.
 
 ---
@@ -57,6 +59,7 @@ Evitar totalmente o aspecto de template SaaS genérico, blocos desconectados, po
 ## Tipografia
 
 - Família principal: Inter, com alternativas sans-serif do sistema.
+- Página inicial: títulos em Archivo (largura 112%, peso 800) e restante texto em Inter. Os ficheiros `.woff2` (subconjunto latino, variáveis) ficam em `frontend/assets/fonts/` com as licenças OFL e são declarados com `@font-face` apenas em `landing.css`, sem pedidos a terceiros. As restantes páginas continuam a usar `--fonte-principal` sem carregar ficheiros de fonte.
 - Títulos fortes, curtos e com entrelinha controlada.
 - Corpo entre 14 e 16 px, conforme contexto e dispositivo.
 - Em todas as áreas: títulos em preto institucional, texto secundário em `#475569` e metadados em `#64748B`.
