@@ -99,7 +99,7 @@ As pastas vazias contêm `.gitkeep` apenas para poderem ser acompanhadas pelo Gi
 
 ## Estratégia Git
 
-- `main`: único ramo permanente, estável e publicado automaticamente na Vercel;
+- `main`: único ramo permanente, estável e publicado automaticamente no GitHub Pages;
 - `feature/*`, `fix/*` e `docs/*`: ramos temporários para alterações isoladas, eliminados depois da integração.
 
 Não se deve desenvolver directamente em `main`. As regras completas encontram-se em [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -145,6 +145,6 @@ Não é necessária instalação para o front-end. Nenhum backend é iniciado ne
 
 ## Publicação
 
-A demonstração pública está disponível em [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app). A Vercel publica exclusivamente o conteúdo estático de `frontend/` a partir de `main` e executa os três testes estáticos de HTML/CSS, integridade dos componentes e navegação móvel antes de cada Deployment.
+A demonstração pública está disponível em [https://chronic-int.github.io/itc-talent-hub/](https://chronic-int.github.io/itc-talent-hub/). O workflow `.github/workflows/pages.yml` corre, em cada push para `main`, os três testes estáticos de HTML/CSS, integridade dos componentes e navegação móvel, e só depois publica no GitHub Pages o conteúdo estático de `frontend/`. A raiz redirecciona para `pages/index.html`.
 
-O endereço da Vercel é público e contém apenas dados fictícios. O backend PHP, a base de dados MySQL, a autenticação real, os uploads persistentes e o processamento de formulários no servidor continuam inactivos.
+O endereço é público e contém apenas dados fictícios. O GitHub Pages não permite cabeçalhos HTTP próprios, por isso a indexação é bloqueada com `<meta name="robots">` em cada página. O backend PHP, a base de dados MySQL, a autenticação real, os uploads persistentes e o processamento de formulários no servidor continuam inactivos.
