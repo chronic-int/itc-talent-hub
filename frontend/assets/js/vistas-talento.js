@@ -96,7 +96,8 @@
     const dialogo = ui().abrirDialogo({
       titulo: "Candidatura",
       conteudo: [cabeca, el("strong", "", "Documentos pedidos"), documentos, mensagem, escolhaProjecto,
-        el("small", "texto-suave", "Ao enviar, a empresa vê o teu perfil e estes documentos."), erro, accoes]
+        el("small", "texto-suave", "Ao enviar, a empresa vê o teu perfil e estes documentos."), erro, accoes],
+      temAlteracoes: () => Object.keys(anexos).length > 0
     });
     accoes.append(botao("Cancelar", () => dialogo.fechar()), botao("Enviar candidatura", () => {
       const resultado = comunidade().submeterCandidatura(sessao, vaga.id, { mensagem: mensagem.value, documentos: anexos, projectoId });

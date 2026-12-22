@@ -35,7 +35,6 @@ console.log("=================================================================="
 const blocoPublico = componente.match(/data-navegacao-movel-publica[\s\S]*?data-navegacao-movel-perfil/)?.[0] || "";
 registar((blocoPublico.match(/data-nav=/g) || []).length === 3, "A navegação pública liga Início, Projectos e Oportunidades");
 registar(blocoPublico.includes("data-apenas-sem-sessao") && blocoPublico.includes("data-apenas-com-sessao"), "O destino de sessão adapta-se ao estado da sessão");
-registar(!componente.includes("data-folha-movel"), "A navegação móvel não usa folha de opções: o menu inteiro fica na barra");
 
 const contratosPerfil = {
   talento: ["dashboard", "projectos", "perfil", "oportunidades", "candidaturas"],
@@ -82,7 +81,23 @@ const publicasSemAutenticacao = paginasPublicas.every((pagina) => {
 registar(publicasSemAutenticacao, "Visitantes podem consultar as páginas públicas sem autenticação");
 
 registar(main.includes("carregarNavegacaoMovel") && main.includes("components/mobile-navigation.html"), "O componente é injectado pelo núcleo comum da interface");
-registar(navegacao.includes("obterItens(sessao.tipo).map((item) => criarLigacaoMovel"), "A barra móvel autenticada mostra todos os itens do menu do perfil");
+// A barra de baixo autenticada tem cinco separadores fixos e todas as áreas do menu ficam acessíveis,
+// na barra ou em «Mais». Só o administrador precisa de «Mais».
+const contextoNavegacao = { window: {}, document: { addEventListener() {} } };
+vm.runInNewContext(navegacao, contextoNavegacao);
+const modNavegacao = contextoNavegacao.window.ITCNavegacao;
+registar(Boolean(modNavegacao?.obterSeparadoresMoveis), "A navegação expõe os separadores móveis de cada perfil");
+Object.entries(contratosPerfil).forEach(([perfil, areas]) => {
+  const separadores = modNavegacao ? modNavegacao.obterSeparadoresMoveis(perfil) : [];
+  const alcancaveis = separadores.flatMap((separador) => (separador.mais ? separador.itens.map((item) => item.area) : [separador.area]));
+  const comMais = separadores.some((separador) => separador.mais);
+  registar(separadores.length === 5 && separadores.every((separador) => separador.rotulo && separador.chaveIcone),
+    `${perfil}: a barra de baixo tem cinco separadores com ícone e nome`);
+  registar(areas.every((area) => alcancaveis.includes(area)) && alcancaveis.length === areas.length,
+    `${perfil}: todas as áreas do menu ficam acessíveis na barra de baixo, sem repetições`);
+  registar(comMais === (perfil === "administrador"), `${perfil}: ${perfil === "administrador" ? "as áreas restantes ficam em «Mais»" : "não precisa de «Mais»"}`);
+  registar(areas.every((area) => modNavegacao.indiceSeparador(perfil, area) >= 0), `${perfil}: cada área acende um separador da barra`);
+});
 registar(main.includes("pagina-autenticacao"), "Login e registo ficam fora da navegação inferior");
 registar(main.includes("configurarBotaoSair") && navegacao.includes("terminarSessao"), "O botão Sair do cabeçalho termina a sessão também no telemóvel");
 

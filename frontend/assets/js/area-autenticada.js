@@ -62,6 +62,25 @@
     return { html: origem.innerHTML, classes: origem.className };
   }
 
+  // Cada separador da barra de baixo guarda a sua posição; um detalhe ou um perfil começa sempre no topo.
+  const posicoesSeparadores = new Map();
+  const AREA_PERFIL_OUTRO = "ver-perfil";
+
+  function indiceSeparador(sessao, area) {
+    return window.ITCNavegacao?.indiceSeparador(sessao.tipo, area) ?? -1;
+  }
+
+  // O conteúdo entra do lado do separador escolhido; um perfil entra pela direita e, ao voltar, pela esquerda.
+  function ladoDeEntrada(sessao, anterior, area) {
+    if (!anterior || anterior === area) return "";
+    if (area === AREA_PERFIL_OUTRO) return "direita";
+    if (anterior === AREA_PERFIL_OUTRO) return "esquerda";
+    const de = indiceSeparador(sessao, anterior);
+    const para = indiceSeparador(sessao, area);
+    if (de < 0 || para < 0 || de === para) return "";
+    return para > de ? "direita" : "esquerda";
+  }
+
   async function mostrarArea(area, parametros = {}, opcoes = {}) {
     if (navegacaoEmCurso) return;
     const sessao = obterSessao();
@@ -81,6 +100,8 @@
     const principal = document.querySelector("#conteudo");
     if (!principal) return;
     navegacaoEmCurso = true;
+    const anterior = corpo.dataset.areaActual;
+    if (anterior && indiceSeparador(sessao, anterior) >= 0) posicoesSeparadores.set(anterior, window.scrollY);
     principal.setAttribute("aria-busy", "true");
     principal.classList.add("app-conteudo--a-carregar");
 
@@ -88,16 +109,21 @@
       const vista = await obterConteudo(rota, parametros);
       // A marcação provém exclusivamente das páginas internas versionadas do projecto.
       principal.innerHTML = vista.html;
-      principal.className = `app-conteudo app-conteudo--vista ${vista.classes}`.trim();
+      const lado = ladoDeEntrada(sessao, anterior, area);
+      principal.className = `app-conteudo app-conteudo--vista ${lado ? `app-conteudo--entra-${lado}` : ""} ${vista.classes}`.replace(/\s+/g, " ").trim();
       principal.id = "conteudo";
       aplicarVisibilidadePorPerfil(principal, sessao.tipo);
       principal.removeAttribute("aria-busy");
-      if (!opcoes.historico) actualizarHistorico(sessao, area, parametros, opcoes.substituir);
+      if (!opcoes.historico) {
+        await window.ITCPainel?.historicoPronto();
+        actualizarHistorico(sessao, area, parametros, opcoes.substituir);
+      }
       window.ITCSessaoDemo.definirUltimaArea(area);
       anunciarVista(rota, area);
       principal.querySelector("h1")?.setAttribute("tabindex", "-1");
       if (opcoes.focar !== false) principal.querySelector("h1")?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "auto" });
+      const separador = !Object.keys(parametros).length && indiceSeparador(sessao, area) >= 0;
+      window.scrollTo({ top: separador ? posicoesSeparadores.get(area) || 0 : 0, behavior: "auto" });
     } catch (erro) {
       principal.classList.remove("app-conteudo--a-carregar");
       principal.removeAttribute("aria-busy");
@@ -127,6 +153,8 @@
     if (!sessao) return;
     document.addEventListener("click", tratarLigacao);
     window.addEventListener("popstate", () => {
+      // O «voltar» fecha primeiro um painel aberto no telemóvel.
+      if (window.ITCPainel?.tratarVoltar()) return;
       if (!obterSessao()) {
         window.ITCSessaoDemo.protegerPagina();
         return;

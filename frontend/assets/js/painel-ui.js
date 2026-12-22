@@ -128,10 +128,31 @@
 
   // ---------- Diálogos ----------
 
-  let dialogoAberto = null;
+  // Até 760 px os diálogos abrem como painel que sobe de baixo, com pega, botões fixos e fecho ao puxar.
+  const ecraMovel = () => window.matchMedia("(max-width: 760px)").matches;
+  const movimentoReduzido = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DISTANCIA_FECHO = 90;
+  const CAMPOS_EDITAVEIS = "input:not([type='file']):not([type='checkbox']):not([type='radio']), textarea, select";
 
-  function abrirDialogo({ titulo, conteudo, largura = "", aoFechar }) {
-    fecharDialogo();
+  let dialogoAberto = null;
+  // O painel ocupa um passo do histórico para o botão «voltar» do telemóvel o fechar primeiro.
+  let ignorarProximoVoltar = false;
+  let historicoPendente = null;
+  let resolverHistorico = null;
+
+  // Os botões e a mensagem de erro passam para um rodapé, que no telemóvel fica fixo em baixo.
+  function agruparRodape(janela) {
+    const accoes = [...janela.children].filter((filho) => filho.classList.contains("dialogo-painel__accoes")).pop();
+    if (!accoes) return null;
+    const rodape = el("div", "dialogo-painel__rodape");
+    [...janela.children].filter((filho) => filho === accoes || filho.classList.contains("erro-painel")).forEach((filho) => rodape.append(filho));
+    janela.append(rodape);
+    return rodape;
+  }
+
+  function abrirDialogo({ titulo, conteudo, largura = "", aoFechar, temAlteracoes }) {
+    const herdaHistorico = Boolean(dialogoAberto?.noHistorico);
+    if (dialogoAberto) dialogoAberto.fechar({ substituir: true });
     const origem = document.activeElement;
     const chaveOrigem = origem?.dataset?.chaveFoco;
     const veu = el("div", "veu-painel");
@@ -140,18 +161,62 @@
     janela.setAttribute("aria-modal", "true");
     janela.setAttribute("aria-label", titulo);
     janela.tabIndex = -1;
-    janela.append(...conteudo);
+    const pega = el("div", "dialogo-painel__pega");
+    pega.setAttribute("aria-hidden", "true");
+    janela.append(pega, ...conteudo);
+    const rodape = agruparRodape(janela);
+    const aviso = el("p", "dialogo-painel__aviso", "Tens alterações por guardar. Usa «Cancelar» para as descartar.");
+    aviso.setAttribute("role", "status");
+    aviso.hidden = true;
+    (rodape || janela).prepend(aviso);
     veu.append(janela);
     document.body.append(veu);
     document.body.classList.add("dialogo-painel-aberto");
 
-    function fechar() {
-      veu.remove();
-      document.body.classList.remove("dialogo-painel-aberto");
+    const valoresIniciais = new Map([...janela.querySelectorAll(CAMPOS_EDITAVEIS)].map((campo) => [campo, campo.value]));
+    let ficheirosEscolhidos = false;
+    janela.addEventListener("change", (evento) => {
+      if (evento.target.type === "file") ficheirosEscolhidos = true;
+    });
+    const porGuardar = () => Boolean(temAlteracoes?.()) || ficheirosEscolhidos
+      || [...janela.querySelectorAll(CAMPOS_EDITAVEIS)].some((campo) => valoresIniciais.has(campo) && campo.value !== valoresIniciais.get(campo));
+
+    function avisar() {
+      aviso.hidden = false;
+      janela.classList.remove("dialogo-painel--abanar");
+      void janela.offsetWidth;
+      janela.classList.add("dialogo-painel--abanar");
+    }
+
+    function fechar({ substituir = false, peloVoltar = false } = {}) {
+      if (dialogoAberto?.janela !== janela) return;
       document.removeEventListener("keydown", teclado, true);
       dialogoAberto = null;
+      if (substituir || !ecraMovel() || movimentoReduzido()) veu.remove();
+      else {
+        veu.classList.add("veu-painel--a-sair");
+        window.setTimeout(() => veu.remove(), 200);
+      }
+      if (!document.querySelector(".veu-painel:not(.veu-painel--a-sair)") && !substituir) document.body.classList.remove("dialogo-painel-aberto");
+      // Só recua o histórico se o passo do painel ainda for o actual (uma navegação entretanto já o deixou para trás).
+      if (estado.noHistorico && !substituir && !peloVoltar && window.history.state?.folha) {
+        ignorarProximoVoltar = true;
+        historicoPendente = new Promise((resolver) => { resolverHistorico = resolver; });
+        // Se o navegador não chegar a avisar, a navegação seguinte não fica presa.
+        window.setTimeout(() => terminarRecuo(), 400);
+        window.history.back();
+      }
       aoFechar?.();
-      devolverFoco(origem, chaveOrigem);
+      if (!substituir) devolverFoco(origem, chaveOrigem);
+    }
+
+    // Tocar fora ou puxar não deita fora o que foi escrito: avisa e deixa o painel aberto.
+    function pedirFecho() {
+      if (ecraMovel() && porGuardar()) {
+        avisar();
+        return;
+      }
+      fechar();
     }
 
     function teclado(evento) {
@@ -176,13 +241,67 @@
       }
     }
 
+    // Puxar o painel pela pega: acompanha o dedo e fecha a partir de 90 px.
+    let inicioPuxar = null;
+    pega.addEventListener("pointerdown", (evento) => {
+      if (!ecraMovel()) return;
+      inicioPuxar = evento.clientY;
+      pega.setPointerCapture(evento.pointerId);
+      janela.classList.add("dialogo-painel--a-puxar");
+    });
+    pega.addEventListener("pointermove", (evento) => {
+      if (inicioPuxar === null) return;
+      janela.style.setProperty("--puxado", `${Math.max(0, evento.clientY - inicioPuxar)}px`);
+    });
+    const largar = (evento) => {
+      if (inicioPuxar === null) return;
+      const distancia = evento.clientY - inicioPuxar;
+      inicioPuxar = null;
+      janela.classList.remove("dialogo-painel--a-puxar");
+      janela.style.removeProperty("--puxado");
+      if (distancia > DISTANCIA_FECHO) pedirFecho();
+    };
+    pega.addEventListener("pointerup", largar);
+    pega.addEventListener("pointercancel", largar);
+
     veu.addEventListener("click", (evento) => {
-      if (evento.target === veu) fechar();
+      if (evento.target === veu) pedirFecho();
     });
     document.addEventListener("keydown", teclado, true);
-    dialogoAberto = { fechar, janela };
+
+    const estado = { fechar, janela, noHistorico: herdaHistorico };
+    if (!herdaHistorico && ecraMovel()) {
+      window.history.pushState({ ...(window.history.state || {}), folha: true }, "", window.location.href);
+      estado.noHistorico = true;
+    }
+    dialogoAberto = estado;
     (janela.querySelector("textarea, input, button") || janela).focus();
     return dialogoAberto;
+  }
+
+  // Chamado pela área autenticada em cada «voltar»: devolve true se o painel tratou o evento.
+  function terminarRecuo() {
+    ignorarProximoVoltar = false;
+    historicoPendente = null;
+    resolverHistorico?.();
+    resolverHistorico = null;
+  }
+
+  function tratarVoltar() {
+    if (ignorarProximoVoltar) {
+      terminarRecuo();
+      return true;
+    }
+    if (dialogoAberto?.noHistorico) {
+      dialogoAberto.fechar({ peloVoltar: true });
+      return true;
+    }
+    return false;
+  }
+
+  // Uma navegação espera que o recuo do histórico pedido ao fechar um painel termine antes de juntar o seu passo.
+  function historicoPronto() {
+    return historicoPendente || Promise.resolve();
   }
 
   // Se a vista se redesenhou entretanto, o foco volta ao botão equivalente ou ao título da página.
@@ -240,10 +359,8 @@
       largura: "estreito",
       conteudo: [el("h2", "dialogo-painel__titulo", titulo), el("p", "texto-suave", texto), erro, accoes]
     });
-    accoes.append(botao("Cancelar", () => {
-      dialogo.fechar();
-      aoCancelar?.();
-    }), botao(rotulo, () => {
+    // Com aoCancelar, o diálogo anterior substitui este e herda o seu passo no histórico.
+    accoes.append(botao("Cancelar", () => (aoCancelar ? aoCancelar() : dialogo.fechar())), botao(rotulo, () => {
       if (executar(aoConfirmar(), { erroEm: erro, sucesso })) dialogo.fechar();
     }, { variante: "perigo" }));
   }
@@ -437,7 +554,7 @@
 
   window.ITCPainel = {
     el, botao, botaoTexto, etiqueta, avatar, caixa, vazio, linha, lista, filtros, mensagemErro, mostrarErro, executar,
-    abrirDialogo, fecharDialogo, confirmar, pedirJustificacao, lerImagem, campoFicheiro, arteProjecto, ilustracao, banner,
+    abrirDialogo, fecharDialogo, tratarVoltar, historicoPronto, confirmar, pedirJustificacao, lerImagem, campoFicheiro, arteProjecto, ilustracao, banner,
     irPara, verPerfil, parametro, estado, registarVista, redesenhar, vistaActual: () => vistaActual
   };
 })();

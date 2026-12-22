@@ -592,8 +592,123 @@
     });
     document.addEventListener("vista:pronta", () => {
       campo.value = "";
+      fecharPesquisaMovel();
       fecharNotificacoes();
     });
+  }
+
+  // --- CABEÇALHO NO TELEMÓVEL (até 760 px): título, pesquisa e conta ---
+
+  const AREAS_FEED = ["dashboard", "empresa-dashboard", "feed"];
+  const ICONE_PESQUISA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  const ICONE_FECHAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  const ICONE_VOLTAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+
+  function botaoIcone(classe, rotulo, icone) {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = `botao-cabecalho ${classe}`;
+    botao.setAttribute("aria-label", rotulo);
+    // Ícones fixos da interface, sem conteúdo introduzido pelo utilizador.
+    botao.innerHTML = icone;
+    return botao;
+  }
+
+  function fecharPesquisaMovel() {
+    const campo = seleccionar(".app-cabecalho .app-pesquisa input[type='search']");
+    if (!corpo.classList.contains("pesquisa-movel-aberta")) return;
+    corpo.classList.remove("pesquisa-movel-aberta");
+    seleccionar("[data-abrir-pesquisa]")?.setAttribute("aria-expanded", "false");
+    if (campo?.value) {
+      campo.value = "";
+      filtrarPagina("");
+    }
+  }
+
+  function abrirConta(sessao) {
+    const ui = window.ITCPainel;
+    if (!ui) return;
+    const cabeca = ui.el("div", "conta-movel");
+    const avatar = ui.el("span", "avatar-painel", sessao.iniciais);
+    avatar.setAttribute("aria-hidden", "true");
+    const texto = ui.el("span", "conta-movel__texto");
+    texto.append(ui.el("strong", "dialogo-painel__titulo", sessao.nome), ui.el("span", "texto-suave", sessao.funcao));
+    cabeca.append(avatar, texto);
+    const sair = ui.botao("Sair", () => window.ITCSessaoDemo?.terminarSessao(), { variante: "perigo-contorno" });
+    ui.abrirDialogo({ titulo: "Conta", largura: "estreito", conteudo: [cabeca, sair] });
+  }
+
+  function configurarCabecalhoMovel(sessao) {
+    const cabecalho = seleccionar(".app-cabecalho");
+    const inicio = seleccionar(".app-cabecalho__inicio");
+    const accoes = seleccionar(".app-cabecalho__accoes");
+    if (!cabecalho || !inicio || !accoes || cabecalho.dataset.cabecalhoMovel === "true") return;
+    cabecalho.dataset.cabecalhoMovel = "true";
+
+    const voltar = botaoIcone("botao-cabecalho--voltar", "Voltar", ICONE_VOLTAR);
+    voltar.addEventListener("click", () => window.history.back());
+
+    const marca = document.createElement("a");
+    marca.className = "app-cabecalho__marca";
+    marca.href = window.ITCSessaoDemo.criarUrlArea(sessao, window.ITCSessaoDemo.obterAreaInicial(sessao.tipo));
+    marca.setAttribute("aria-label", "ITC Talent Hub, Feed");
+    const logotipo = document.createElement("img");
+    logotipo.src = `${raiz}/assets/images/logo-itc-sobre-azul.png`;
+    logotipo.alt = "";
+    logotipo.width = 149;
+    logotipo.height = 72;
+    const nome = document.createElement("span");
+    nome.textContent = "Talent Hub";
+    marca.append(logotipo, nome);
+
+    // O título repete o h1 da página, que fica só para leitores de ecrã: por isso não é anunciado.
+    const titulo = document.createElement("span");
+    titulo.className = "app-cabecalho__titulo";
+    titulo.dataset.cabecalhoTitulo = "true";
+    titulo.setAttribute("aria-hidden", "true");
+
+    const fecharPesquisa = botaoIcone("botao-cabecalho--fechar-pesquisa", "Fechar a pesquisa", ICONE_FECHAR);
+    fecharPesquisa.addEventListener("click", () => {
+      fecharPesquisaMovel();
+      seleccionar("[data-abrir-pesquisa]")?.focus();
+    });
+    inicio.prepend(voltar, marca, titulo);
+    inicio.append(fecharPesquisa);
+
+    const pesquisar = botaoIcone("botao-cabecalho--pesquisa", "Pesquisar nesta página", ICONE_PESQUISA);
+    pesquisar.dataset.abrirPesquisa = "true";
+    pesquisar.setAttribute("aria-expanded", "false");
+    pesquisar.addEventListener("click", () => {
+      corpo.classList.add("pesquisa-movel-aberta");
+      pesquisar.setAttribute("aria-expanded", "true");
+      seleccionar(".app-cabecalho .app-pesquisa input[type='search']")?.focus();
+    });
+
+    const conta = document.createElement("button");
+    conta.type = "button";
+    conta.className = "botao-conta";
+    conta.setAttribute("aria-label", `Conta de ${sessao.nome}`);
+    conta.textContent = sessao.iniciais;
+    conta.addEventListener("click", () => abrirConta(sessao));
+    accoes.prepend(pesquisar);
+    accoes.append(conta);
+
+    seleccionar(".app-cabecalho .app-pesquisa input[type='search']")?.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape" && corpo.classList.contains("pesquisa-movel-aberta")) {
+        evento.stopPropagation();
+        fecharPesquisaMovel();
+        pesquisar.focus();
+      }
+    });
+  }
+
+  function actualizarCabecalhoMovel() {
+    const titulo = seleccionar("[data-cabecalho-titulo]");
+    if (!titulo) return;
+    const area = corpo.dataset.areaActual || "";
+    titulo.textContent = seleccionar("#conteudo h1")?.textContent.trim() || "";
+    corpo.classList.toggle("cabecalho-com-marca", AREAS_FEED.includes(area));
+    corpo.classList.toggle("cabecalho-com-voltar", area === "ver-perfil");
   }
 
   function configurarSessaoInterface() {
@@ -627,6 +742,7 @@
       configurarSinoNotificacoes();
       configurarBotaoSair();
       configurarPesquisaNaPagina();
+      configurarCabecalhoMovel(sessao);
     }
 
     seleccionarTodos("[data-apenas-sem-sessao]").forEach((elemento) => { elemento.hidden = Boolean(sessao); });
@@ -839,7 +955,10 @@
     configurarSessaoInterface();
     preencherFaixaNumeros();
     revelarElementos(document.querySelector("#conteudo") || document);
+    // O perfil de outra pessoa troca o h1 ao desenhar-se, depois deste aviso.
+    window.requestAnimationFrame(actualizarCabecalhoMovel);
   });
+  document.addEventListener("dados:alterados", () => window.requestAnimationFrame(actualizarCabecalhoMovel));
   // As vistas dos dashboards mudam dados sem recarregar: a faixa e os contadores acompanham.
   document.addEventListener("dados:alterados", () => {
     preencherFaixaNumeros();

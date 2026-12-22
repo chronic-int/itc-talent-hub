@@ -230,9 +230,18 @@
     }
 
     const aberto = estadoFeed.abertos.has(id);
+    // A animação corre só depois de um toque em «gostar», não sempre que o feed se redesenha.
+    const botaoGosto = botao(`${publicacao.gostei ? "♥" : "♡"} ${publicacao.gostos}`, () => {
+      estadoFeed.gostoAnimado = publicacao.gostei ? null : id;
+      accao(comunidade().alternarGosto)();
+    }, { variante: "fantasma", pressionado: publicacao.gostei, rotuloAcessivel: `Gostar · ${publicacao.gostos}`, chave: `gosto-${id}` });
+    if (estadoFeed.gostoAnimado === id && publicacao.gostei) {
+      botaoGosto.classList.add("botao-gosto--animado");
+      estadoFeed.gostoAnimado = null;
+    }
     const accoes = el("div", "publicacao__accoes");
     accoes.append(
-      botao(`${publicacao.gostei ? "♥" : "♡"} ${publicacao.gostos}`, accao(comunidade().alternarGosto), { variante: "fantasma", pressionado: publicacao.gostei, rotuloAcessivel: `Gostar · ${publicacao.gostos}`, chave: `gosto-${id}` }),
+      botaoGosto,
       botao(`Comentar · ${publicacao.comentarios.length}`, () => {
         if (aberto) estadoFeed.abertos.delete(id);
         else estadoFeed.abertos.add(id);
@@ -638,7 +647,7 @@
     const cabeca = el("div", "");
     cabeca.append(el("h2", "dialogo-painel__titulo", "As tuas competências"), contagem);
     const accoes = el("div", "dialogo-painel__accoes");
-    const dialogo = ui().abrirDialogo({ titulo: "As tuas competências", conteudo: [cabeca, escolha, adicionar, efeito, erro, accoes] });
+    const dialogo = ui().abrirDialogo({ titulo: "As tuas competências", conteudo: [cabeca, escolha, adicionar, efeito, erro, accoes], temAlteracoes: () => escolhidas.join("|") !== perfil.competencias.join("|") });
     accoes.append(botao("Cancelar", () => dialogo.fechar()), botao("Guardar", () => {
       if (!escolhidas.length) {
         mostrarErro(erro, "Escolhe pelo menos uma competência.");
@@ -713,10 +722,12 @@
   // Criar e editar usam o mesmo diálogo; o rascunho sobrevive à confirmação de apagar, se esta for cancelada.
   function abrirFormularioProjecto(sessao, projecto = null, rascunhoAnterior = null) {
     const { el, botao, campoFicheiro, mensagemErro, mostrarErro, executar } = ui();
-    const rascunho = rascunhoAnterior || {
-      titulo: projecto?.titulo || "", resumo: projecto?.resumo || "", descricao: projecto?.descricao || "",
-      area: projecto?.area || "", tecnologias: [...(projecto?.tecnologias || [])], repositorio: projecto?.repositorio || "", capa: projecto?.capa || ""
-    };
+    const rascunhoDe = (origem) => ({
+      titulo: origem?.titulo || "", resumo: origem?.resumo || "", descricao: origem?.descricao || "",
+      area: origem?.area || "", tecnologias: [...(origem?.tecnologias || [])], repositorio: origem?.repositorio || "", capa: origem?.capa || ""
+    });
+    const rascunho = rascunhoAnterior || rascunhoDe(projecto);
+    const original = JSON.stringify(rascunhoDe(projecto));
     const erro = mensagemErro();
     const limparErro = () => mostrarErro(erro, "");
 
@@ -793,7 +804,7 @@
     }
     const accoes = el("div", "dialogo-painel__accoes");
     conteudo.push(erro, accoes);
-    const dialogo = ui().abrirDialogo({ titulo: projecto ? "Editar projecto" : "Novo projecto", conteudo });
+    const dialogo = ui().abrirDialogo({ titulo: projecto ? "Editar projecto" : "Novo projecto", conteudo, temAlteracoes: () => JSON.stringify(rascunho) !== original });
     accoes.append(botao("Cancelar", () => dialogo.fechar()), botao(projecto ? "Guardar" : "Adicionar", () => {
       const resultado = projecto ? hub().actualizarProjecto(sessao, projecto.id, rascunho) : hub().criarProjecto(sessao, rascunho);
       if (!executar(resultado, { erroEm: erro, sucesso: projecto ? "Projecto actualizado." : "Projecto adicionado." })) return;

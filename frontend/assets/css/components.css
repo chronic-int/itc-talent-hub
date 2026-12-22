@@ -3515,3 +3515,100 @@ p.caixa.caixa__vazio {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   BARRA DE TOPO E PAINÉIS DO TELEMÓVEL
+   Os elementos só aparecem até 760 px (responsive.css); no computador o diálogo fica como estava.
+   ========================================================================== */
+
+.botao-cabecalho,
+.botao-conta,
+.app-cabecalho__marca,
+.app-cabecalho__titulo,
+.dialogo-painel__pega,
+.navegacao-movel__paragem {
+  display: none;
+}
+
+.navegacao-movel__lista {
+  --separador-activo: 0;
+}
+
+.dialogo-painel {
+  --puxado: 0px;
+}
+
+.dialogo-painel__rodape {
+  display: contents;
+}
+
+.dialogo-painel__aviso {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--raio-pequeno);
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.dialogo-painel__aviso[hidden] {
+  display: none;
+}
+
+.conta-movel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.conta-movel__texto {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.lista-mais {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+}
+
+.lista-mais__item {
+  display: flex;
+  min-height: 48px;
+  padding: 0 12px;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--raio-pequeno);
+  color: var(--dashboard-texto-titulo);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lista-mais__item:hover,
+.lista-mais__item:focus-visible {
+  background: var(--itc-azul-suave);
+  color: var(--itc-azul-hover);
+}
+
+.lista-mais__item[aria-current="page"] {
+  background: var(--itc-azul-suave);
+  color: var(--itc-azul-hover);
+}
+
+.lista-mais__contador {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--itc-azul);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 22px;
+  text-align: center;
+}

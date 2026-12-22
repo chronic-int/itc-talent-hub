@@ -16,6 +16,7 @@
     denuncias: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
     auditoria: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
     acessos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    mais: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>',
     publicar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'
   };
 
@@ -61,6 +62,29 @@
     ]
   };
 
+  // Telemóvel (até 760 px): cinco separadores fixos. O administrador tem mais áreas do que cabem e junta as
+  // restantes em «Mais»; todas as áreas do menu continuam acessíveis.
+  const barraMovel = {
+    talento: { separadores: [{ area: "dashboard" }, { area: "oportunidades" }, { area: "projectos" }, { area: "candidaturas" }, { area: "perfil" }] },
+    empresa: { separadores: [{ area: "empresa-dashboard" }, { area: "candidatos" }, { area: "publicar-oportunidade" }, { area: "talentos" }, { area: "empresa-perfil" }] },
+    administrador: {
+      separadores: [{ area: "administracao", rotulo: "Geral" }, { area: "contas-sinalizadas", rotulo: "Contas", chaveIcone: "talentos" }, { area: "moderacao" }, { area: "denuncias" }],
+      mais: ["empresas", "auditoria", "acessos", "feed"]
+    }
+  };
+  const SEPARADORES_MOVEIS = 5;
+
+  function obterSeparadoresMoveis(perfil) {
+    const configuracao = barraMovel[perfil];
+    if (!configuracao) return [];
+    const itens = obterItens(perfil);
+    const separadores = configuracao.separadores.map((separador) => ({ ...itens.find((item) => item.area === separador.area), ...separador }));
+    if (configuracao.mais) {
+      separadores.push({ mais: true, rotulo: "Mais", chaveIcone: "mais", itens: configuracao.mais.map((area) => itens.find((item) => item.area === area)) });
+    }
+    return separadores;
+  }
+
   function criarIcone(chaveIcone) {
     const contentor = document.createElement("span");
     contentor.className = "icone-linha";
@@ -99,14 +123,62 @@
     return ligacao;
   }
 
-  function criarLigacaoMovel(item, sessao, areaActual) {
-    const ligacao = document.createElement("a");
-    ligacao.className = "navegacao-movel__item";
-    ligacao.href = window.ITCSessaoDemo.criarUrlArea(sessao, item.area);
-    ligacao.dataset.area = item.area;
-    ligacao.textContent = item.rotulo;
-    marcarActivo(ligacao, item.area === areaActual);
-    return ligacao;
+  function criarSeparadorMovel(separador, sessao) {
+    const elemento = document.createElement(separador.mais ? "button" : "a");
+    elemento.className = "navegacao-movel__item";
+    const icone = document.createElement("span");
+    icone.className = "navegacao-movel__icone";
+    icone.setAttribute("aria-hidden", "true");
+    icone.innerHTML = iconesSvg[separador.chaveIcone] || iconesSvg.feed;
+    const rotulo = document.createElement("span");
+    rotulo.textContent = separador.rotulo;
+    elemento.append(icone, rotulo);
+
+    const contadores = separador.mais ? separador.itens.map((item) => item.contador).filter(Boolean) : [separador.contador].filter(Boolean);
+    if (contadores.length) {
+      const bolha = document.createElement("span");
+      bolha.className = "navegacao-movel__bolha";
+      bolha.dataset.contadorSoma = contadores.join(" ");
+      bolha.hidden = true;
+      elemento.append(bolha);
+    }
+
+    if (separador.mais) {
+      elemento.type = "button";
+      elemento.dataset.separadorMais = "true";
+      elemento.addEventListener("click", () => abrirMais(separador, sessao));
+    } else {
+      elemento.href = window.ITCSessaoDemo.criarUrlArea(sessao, separador.area);
+      elemento.dataset.area = separador.area;
+    }
+    return elemento;
+  }
+
+  // «Mais» abre as áreas restantes num painel; as ligações seguem o encaminhamento normal da área autenticada.
+  function abrirMais(separador, sessao) {
+    const ui = window.ITCPainel;
+    if (!ui) return;
+    const areaActual = document.body.dataset.areaActual;
+    const lista = ui.el("ul", "lista-mais");
+    separador.itens.forEach((item) => {
+      const linha = ui.el("li", "");
+      const ligacao = ui.el("a", "lista-mais__item", item.rotulo);
+      ligacao.href = window.ITCSessaoDemo.criarUrlArea(sessao, item.area);
+      marcarActivo(ligacao, item.area === areaActual);
+      if (item.contador) {
+        const bolha = ui.el("span", "lista-mais__contador");
+        bolha.dataset.contador = item.contador;
+        bolha.hidden = true;
+        ligacao.append(bolha);
+      }
+      linha.append(ligacao);
+      lista.append(linha);
+    });
+    const dialogo = ui.abrirDialogo({ titulo: "Mais", largura: "estreito", conteudo: [ui.el("h2", "dialogo-painel__titulo", "Mais"), lista] });
+    lista.addEventListener("click", (evento) => {
+      if (evento.target.closest("a")) dialogo.fechar();
+    });
+    actualizarContadores();
   }
 
   function obterItens(perfil) {
@@ -153,6 +225,11 @@
       elemento.textContent = String(valor);
       elemento.hidden = valor === 0;
     });
+    document.querySelectorAll("[data-contador-soma]").forEach((elemento) => {
+      const valor = elemento.dataset.contadorSoma.split(" ").reduce((soma, chave) => soma + (Number(valores[chave]) || 0), 0);
+      elemento.textContent = String(valor);
+      elemento.hidden = valor === 0;
+    });
   }
 
   function configurarEncolherMenu() {
@@ -187,17 +264,34 @@
     });
   }
 
-  // No telemóvel o menu passa para uma barra no fundo com todos os itens, que desliza na horizontal.
+  // Índice do separador de uma área: uma área de «Mais» acende «Mais»; outras (perfil de outra pessoa) não mudam a barra.
+  function indiceSeparador(perfil, area) {
+    const areaNormalizada = obterItem(perfil, area)?.area || area;
+    return obterSeparadoresMoveis(perfil).findIndex((separador) => (separador.mais ? separador.itens.some((item) => item.area === areaNormalizada) : separador.area === areaNormalizada));
+  }
+
   function preencherNavegacaoMovel(sessao, areaActual) {
     const publica = document.querySelector("[data-navegacao-movel-publica]");
     const perfil = document.querySelector("[data-navegacao-movel-perfil]");
     if (!perfil) return;
 
-    perfil.replaceChildren(...obterItens(sessao.tipo).map((item) => criarLigacaoMovel(item, sessao, areaActual)));
+    const paragem = document.createElement("span");
+    paragem.className = "navegacao-movel__paragem";
+    paragem.setAttribute("aria-hidden", "true");
+    perfil.replaceChildren(paragem, ...obterSeparadoresMoveis(sessao.tipo).map((separador) => criarSeparadorMovel(separador, sessao)));
     perfil.hidden = false;
     if (publica) publica.hidden = true;
     document.querySelector("[data-navegacao-movel]")?.classList.add("navegacao-movel--autenticada");
-    perfil.querySelector(".activo")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+
+    // Tocar no separador já activo volta ao cimo, em vez de recarregar a área.
+    perfil.addEventListener("click", (evento) => {
+      const ligacao = evento.target.closest("a[data-area]");
+      if (!ligacao || ligacao.getAttribute("aria-current") !== "page" || evento.button !== 0) return;
+      evento.preventDefault();
+      const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduzido ? "auto" : "smooth" });
+    });
+    actualizarItemActivo(areaActual);
   }
 
   function actualizarItemActivo(area) {
@@ -205,9 +299,17 @@
     if (!sessao) return;
     const areaNormalizada = obterItem(sessao.tipo, area)?.area || area;
 
-    document.querySelectorAll("[data-navegacao-perfil] [data-area], [data-navegacao-movel-perfil] [data-area]").forEach((ligacao) => {
+    document.querySelectorAll("[data-navegacao-perfil] [data-area]").forEach((ligacao) => {
       marcarActivo(ligacao, ligacao.dataset.area === areaNormalizada);
     });
+
+    const barra = document.querySelector("[data-navegacao-movel-perfil]");
+    const indice = indiceSeparador(sessao.tipo, area);
+    if (!barra || indice < 0) return;
+    [...barra.querySelectorAll(".navegacao-movel__item")].forEach((separador, posicao) => {
+      marcarActivo(separador, posicao === indice);
+    });
+    barra.style.setProperty("--separador-activo", String(indice));
   }
 
   function preencherSidebar() {
@@ -246,6 +348,8 @@
       terminar.addEventListener("click", () => window.ITCSessaoDemo?.terminarSessao());
     }
   }
+
+  window.ITCNavegacao = { obterItens, obterSeparadoresMoveis, indiceSeparador, SEPARADORES_MOVEIS };
 
   document.addEventListener("componentes:prontos", preencherSidebar);
   document.addEventListener("vista:pronta", (evento) => {
