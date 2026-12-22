@@ -20,49 +20,15 @@
       <div class="app-cabecalho__accoes"><a class="botao botao--texto botao--pequeno" href="edit-profile.html">Editar perfil</a><span class="avatar avatar--pequeno" aria-label="Amélia Mucavele">AM</span></div>
     </header>
     <main class="app-conteudo" id="conteudo">
-      <section class="perfil-cabecalho" data-revelar>
-        <span class="avatar avatar--perfil" data-perfil="iniciais">AM</span>
-        <div>
-          <span class="badge badge--estado">Disponível para estágio</span>
-          <h1 data-perfil="nome">Amélia Mucavele</h1>
-          <p><span data-perfil="curso">Programação de Sistemas</span> · <span data-perfil="ano">3.º ano</span></p>
-          <p data-perfil="localizacao">Maputo, Moçambique</p>
-          <div class="perfil-cabecalho__meta" data-perfil="competencias"></div>
-        </div>
-        <div class="perfil-cabecalho__accoes"><a class="botao botao--primario" href="edit-profile.html">Editar perfil</a></div>
-      </section>
-
-      <div class="perfil-grelha">
-        <div>
-          <section class="painel">
-            <header class="painel__cabecalho"><h2>Sobre</h2></header>
-            <div class="painel__corpo"><p class="texto-secundario sem-margem" data-perfil="bio"></p></div>
-          </section>
-          <section class="seccao seccao--compacta" aria-labelledby="perfil-projectos">
-            <header class="seccao__cabecalho"><div><span class="sobretitulo">Portfólio</span><h2 id="perfil-projectos">Projectos publicados</h2></div><a class="botao botao--primario" href="../projects/create-project.html">Novo projecto</a></header>
-            <div class="grelha-cartoes grelha-cartoes--dupla" data-lista="perfil-projectos"></div>
-          </section>
-        </div>
-        <aside>
-          <section class="painel">
-            <header class="painel__cabecalho"><h2>Ligações</h2></header>
-            <div class="painel__corpo lista-actividade">
-              <a class="item-actividade" href="https://example.com" target="_blank" rel="noopener"><span class="item-actividade__icone" aria-hidden="true">&lt;/&gt;</span><span><strong>GitHub</strong><small data-perfil="github"></small></span><span aria-hidden="true">↗</span></a>
-              <a class="item-actividade" href="https://example.com" target="_blank" rel="noopener"><span class="item-actividade__icone" aria-hidden="true">◎</span><span><strong>Portfólio</strong><small data-perfil="portfolio"></small></span><span aria-hidden="true">↗</span></a>
-            </div>
-          </section>
-          <section class="painel painel--separado">
-            <header class="painel__cabecalho"><h2>Perfil</h2><span class="badge badge--suave">84%</span></header>
-            <div class="painel__corpo"><p class="texto-secundario">Adiciona experiência e uma ligação de demonstração para completar o perfil.</p><a class="botao botao--secundario botao--bloco" href="edit-profile.html">Completar perfil</a></div>
-          </section>
-        </aside>
-      </div>
+      <header class="cabeca-pagina"><h1>Perfil</h1></header>
+      <div class="vista" data-vista="perfil" data-perfil-proprio="true"><p class="caixa caixa__vazio">A carregar…</p></div>
     </main>
   </div>
   <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/repositorio-local.js"></script>
+  <script src="../../assets/js/servicos-hub.js"></script>
   <script src="../../assets/js/session-demo.js"></script>
   <script src="../../assets/js/main.js"></script>
   <script src="../../assets/js/navigation.js"></script>
-  <script src="../../assets/js/profile.js"></script>
 </body>
 </html>

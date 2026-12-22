@@ -35,12 +35,12 @@ console.log("=================================================================="
 const blocoPublico = componente.match(/data-navegacao-movel-publica[\s\S]*?data-navegacao-movel-perfil/)?.[0] || "";
 registar((blocoPublico.match(/data-nav=/g) || []).length === 3, "A navegação pública liga Início, Projectos e Oportunidades");
 registar(blocoPublico.includes("data-apenas-sem-sessao") && blocoPublico.includes("data-apenas-com-sessao"), "O destino de sessão adapta-se ao estado da sessão");
-registar(componente.includes('role="dialog"') && componente.includes('aria-modal="true"'), "A folha de opções está identificada como diálogo modal");
+registar(!componente.includes("data-folha-movel"), "A navegação móvel não usa folha de opções: o menu inteiro fica na barra");
 
 const contratosPerfil = {
-  talento: ["dashboard", "perfil", "projectos", "oportunidades", "candidaturas"],
-  empresa: ["empresa-dashboard", "empresa-perfil", "publicar-oportunidade", "candidatos", "projectos"],
-  administrador: ["administracao", "moderacao", "contas-sinalizadas", "auditoria", "projectos", "oportunidades"]
+  talento: ["dashboard", "projectos", "perfil", "oportunidades", "candidaturas"],
+  empresa: ["empresa-dashboard", "empresa-perfil", "candidatos", "publicar-oportunidade", "talentos"],
+  administrador: ["administracao", "contas-sinalizadas", "empresas", "moderacao", "denuncias", "auditoria", "acessos", "feed"]
 };
 
 Object.entries(contratosPerfil).forEach(([perfil, areas]) => {
@@ -82,9 +82,9 @@ const publicasSemAutenticacao = paginasPublicas.every((pagina) => {
 registar(publicasSemAutenticacao, "Visitantes podem consultar as páginas públicas sem autenticação");
 
 registar(main.includes("carregarNavegacaoMovel") && main.includes("components/mobile-navigation.html"), "O componente é injectado pelo núcleo comum da interface");
-registar(main.includes('evento.key === "Escape"') && main.includes("accionadorActual?.focus()"), "A folha suporta Escape e devolução do foco");
+registar(navegacao.includes("obterItens(sessao.tipo).map((item) => criarLigacaoMovel"), "A barra móvel autenticada mostra todos os itens do menu do perfil");
 registar(main.includes("pagina-autenticacao"), "Login e registo ficam fora da navegação inferior");
-registar(navegacao.includes("data-terminar-sessao-movel") && navegacao.includes("terminarSessao"), "A folha oferece terminação de sessão funcional");
+registar(main.includes("configurarBotaoSair") && navegacao.includes("terminarSessao"), "O botão Sair do cabeçalho termina a sessão também no telemóvel");
 
 function obterFicheirosRecursivos(diretorio) {
   return fs.readdirSync(diretorio, { withFileTypes: true }).flatMap((entrada) => {
@@ -94,7 +94,8 @@ function obterFicheirosRecursivos(diretorio) {
 }
 
 const ficheirosInterface = obterFicheirosRecursivos(pastaFrontend).filter((ficheiro) => /\.(html|js)$/i.test(ficheiro));
-const referenciasRemovidas = /pages\/feed\.html|assets\/js\/feed\.js|pages\/mentorship\/|assets\/js\/mentorship\.js|\bfeed\b|\bmentor(?:ia|es)?\b|\bSUPER_ADMIN\b|\bADMIN_OPERACIONAL\b|\bAUDITOR\b/i;
+// O feed voltou ao âmbito com o protótipo dos dashboards (pages/community/feed.html); a mentoria continua fora.
+const referenciasRemovidas = /pages\/feed\.html|assets\/js\/feed\.js|pages\/mentorship\/|assets\/js\/mentorship\.js|\bmentor(?:ia|es)?\b|\bSUPER_ADMIN\b|\bADMIN_OPERACIONAL\b|\bAUDITOR\b/i;
 const ficheirosComReferenciasRemovidas = ficheirosInterface.filter((ficheiro) => referenciasRemovidas.test(fs.readFileSync(ficheiro, "utf8")));
 registar(ficheirosComReferenciasRemovidas.length === 0, ficheirosComReferenciasRemovidas.length
   ? `A interface ainda contém referências removidas: ${ficheirosComReferenciasRemovidas.map((ficheiro) => path.relative(raiz, ficheiro)).join(", ")}`
@@ -105,7 +106,7 @@ registar(
     && !fs.existsSync(path.join(pastaFrontend, "assets", "js", "feed.js"))
     && !fs.existsSync(path.join(pastaFrontend, "assets", "js", "mentorship.js"))
     && !fs.existsSync(path.join(pastaFrontend, "pages", "mentorship")),
-  "Os módulos e páginas de feed e mentoria foram removidos"
+  "Os módulos antigos de feed e de mentoria não regressam"
 );
 
 if (falhas > 0) {

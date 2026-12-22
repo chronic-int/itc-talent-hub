@@ -93,6 +93,21 @@ Candidaturas de TALENTO a oportunidades:
 - `status`;
 - `created_at`.
 
+### Entidades que a demonstração já usa
+
+A demonstração do front-end guarda estas colecções no navegador. Ficam aqui como proposta para o esquema:
+
+- `posts` (publicações): `id`, `author_type`, `author_id`, `tipo` (Projecto, Conquista, Pergunta, Evento, Vaga), `texto`, `project_id`, `opportunity_id`, dados de sondagem e de evento, `estado_moderacao`, `created_at`;
+- `post_likes`, `post_saves`, `poll_votes`, `event_participants`: ligação N–N entre utilizador e publicação;
+- `comments`: `id`, `post_id`, `author_id`, `texto`, `created_at`;
+- `opportunity_documents`: documentos pedidos por uma vaga (o CV é sempre pedido);
+- `application_documents`: `application_id`, `nome`, `ficheiro`, `tipo`, `anexado_em`. O ficheiro vai para armazenamento privado no servidor, com tipo e tamanho limitados;
+- `applications` ganha `projecto_id` (projecto destacado) e `nota_privada`, visível só à empresa dona da vaga;
+- `saved_talents`: `company_id`, `talent_id`;
+- `reports` (denúncias): `id`, `post_id` ou alvo, `reporter_id`, `motivo`, `estado`;
+- `sessions`: `id`, `user_id`, `origem`, `iniciada_em`, `suspeita`;
+- `audit_logs`: `id`, `actor`, `categoria`, `accao`, `alvo`, `motivo`, `estado_anterior`, `estado_novo`, `created_at`. Só se acrescentam linhas; nunca se alteram nem apagam.
+
 O papel ADMINISTRADOR dá acesso às funções administrativas do âmbito actual. Não está decidido se o modelo futuro precisará de uma entidade de perfil administrativo própria. A representação persistente da auditoria também fica pendente do desenho do esquema.
 
 ## Relações conceptuais

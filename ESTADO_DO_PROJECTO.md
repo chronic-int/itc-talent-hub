@@ -9,7 +9,7 @@ Este é o documento oficial do estado actual do ITC Talent Hub. As decisões fun
 - Os únicos perfis autenticados são **TALENTO**, **EMPRESA** e **ADMINISTRADOR**.
 - **Visitante** designa apenas uma pessoa sem autenticação; não é um perfil ou tipo de conta.
 - Mentor, Auditor, Super Administrador e Administrador Operacional não são perfis do âmbito actual.
-- Feed/comunidade e mentoria não fazem parte do produto actual.
+- A mentoria não faz parte do produto actual. O feed da comunidade voltou ao âmbito com o plano dos dashboards: é a página inicial do talento e da empresa e uma área do administrador.
 - A auditoria continua a ser uma funcionalidade administrativa demonstrativa; não existe um perfil Auditor.
 - As páginas públicas continuam acessíveis sem autenticação.
 
@@ -26,6 +26,7 @@ Este é o documento oficial do estado actual do ITC Talent Hub. As decisões fun
 - **Fase 1:** alinhamento dos perfis, navegação e funcionalidades concluído; as áreas de feed e mentoria foram removidas.
 - **Fase 2A:** actualização da identidade visual aceite. As correcções autorizadas de contraste e pesquisa de candidaturas foram aplicadas e verificadas.
 - **Fase actual:** reconciliação documental e actualização pontual autorizada da página inicial, com composição azul e branca, prévia interactiva e navegação responsiva. Em curso no ramo `feature/landing-demo-interactiva`: nova página inicial com demonstração interactiva de TALENTO e EMPRESA, a rever antes do merge. O âmbito funcional dos três perfis e a identidade das restantes páginas mantêm-se.
+- **Dashboards (ramo `feature/dashboards`):** a Fase 1 (base comum) está no commit `204c93d`. As Fases 2 a 5 do plano dos dashboards foram implementadas sem commit, à espera de revisão: feed, perfis, galeria, vagas e candidaturas com documentos para o talento; vagas, quadro, análise e talentos para a empresa; visão geral, utilizadores, empresas, conteúdo, denúncias, auditoria e acessos para o administrador. Os dados demonstrativos passaram à versão 3 (`itcTalentHubDadosV3`), por isso os dados antigos do navegador são substituídos.
 - **Fase 2B:** ainda não tem âmbito aprovado ou definição documental. Não foi iniciada; exige um plano específico e aprovação antes de qualquer implementação.
 
 ### Fontes activas

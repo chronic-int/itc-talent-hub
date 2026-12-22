@@ -118,11 +118,25 @@ const htmlCandidaturas = fs.readFileSync(
 const matchPrincipalCandidaturas = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(htmlCandidaturas);
 const principalCandidaturas = matchPrincipalCandidaturas ? matchPrincipalCandidaturas[1] : "";
 
-if (principalCandidaturas.includes("data-pesquisa-candidaturas")) {
-  console.log("✓ A pesquisa de candidaturas está dentro do fragmento carregado pelo router.");
+// A lista é desenhada pela vista do painel e filtrada pela pesquisa do cabeçalho; o contentor tem de vir no fragmento.
+if (principalCandidaturas.includes('data-vista="candidaturas"')) {
+  console.log("✓ O contentor das candidaturas está dentro do fragmento carregado pelo router.");
 } else {
-  console.error("✖ A pesquisa de candidaturas tem de permanecer dentro do elemento main.");
+  console.error("✖ O contentor das candidaturas tem de permanecer dentro do elemento main.");
   totalFalhas++;
+}
+
+// As páginas privadas partilham uma só fonte de dados demonstrativa, carregada antes da sessão.
+const ordemDados = ["dados-demo.js", "repositorio-local.js", "servicos-hub.js", "session-demo.js"];
+for (const caminhoHtml of ficheirosHtml) {
+  const conteudo = fs.readFileSync(caminhoHtml, "utf8");
+  if (!conteudo.includes('data-privada="true"')) continue;
+  const posicoes = ordemDados.map((ficheiro) => conteudo.indexOf(`assets/js/${ficheiro}`));
+  const emOrdem = posicoes.every((posicao, indice) => posicao >= 0 && (indice === 0 || posicao > posicoes[indice - 1]));
+  if (!emOrdem) {
+    console.error(`✖ ${path.relative(raiz, caminhoHtml).replace(/\\/g, "/")} tem de carregar ${ordemDados.join(", ")} por esta ordem.`);
+    totalFalhas++;
+  }
 }
 
 if (totalFalhas === 0) {

@@ -20,32 +20,15 @@
       <div class="app-cabecalho__accoes"><span class="badge badge--suave">Área de empresa</span><span class="avatar avatar--pequeno" data-utilizador-iniciais aria-label="Empresa actual">MT</span></div>
     </header>
     <main class="app-conteudo" id="conteudo">
-      <header class="pagina-topo"><div><span class="sobretitulo">Recrutamento</span><h1>Publicar oportunidade.</h1><p>Apresenta a função com clareza para receber candidaturas mais relevantes.</p></div></header>
-      <form class="formulario formulario-pagina" data-formulario="oportunidade" novalidate>
-        <section class="formulario-seccao">
-          <header class="formulario-seccao__titulo"><h2>Informação principal</h2><p>Campos assinalados são obrigatórios.</p></header>
-          <div class="formulario__linha">
-            <div class="formulario__grupo"><label for="titulo">Título da oportunidade *</label><input id="titulo" name="titulo" maxlength="90" autocomplete="off" placeholder="Ex.: Estágio em Desenvolvimento Web" required><span class="formulario__erro" data-erro="titulo"></span></div>
-            <div class="formulario__grupo"><label for="empresa">Empresa *</label><input id="empresa" name="empresa" maxlength="80" autocomplete="organization" placeholder="Nome da organização" required><span class="formulario__erro" data-erro="empresa"></span></div>
-          </div>
-          <div class="formulario__linha">
-            <div class="formulario__grupo"><label for="tipo">Tipo *</label><select id="tipo" name="tipo" required><option value="">Seleccionar</option><option>Estágio</option><option>Primeiro emprego</option><option>Projecto</option><option>Programa</option></select><span class="formulario__erro" data-erro="tipo"></span></div>
-            <div class="formulario__grupo"><label for="modalidade">Modalidade *</label><select id="modalidade" name="modalidade" required><option value="">Seleccionar</option><option>Presencial</option><option>Híbrido</option><option>Remoto</option></select><span class="formulario__erro" data-erro="modalidade"></span></div>
-          </div>
-          <div class="formulario__linha">
-            <div class="formulario__grupo"><label for="localizacao">Localização *</label><input id="localizacao" name="localizacao" maxlength="70" placeholder="Ex.: Maputo" required><span class="formulario__erro" data-erro="localizacao"></span></div>
-            <div class="formulario__grupo"><label for="prazo">Prazo de candidatura *</label><input id="prazo" name="prazo" type="date" required><span class="formulario__erro" data-erro="prazo"></span></div>
-          </div>
-        </section>
-        <section class="formulario-seccao">
-          <header class="formulario-seccao__titulo"><h2>Descrição e competências</h2><p>Evita dados pessoais ou informação confidencial.</p></header>
-          <div class="formulario__grupo"><label for="descricao">Descrição *</label><textarea id="descricao" name="descricao" maxlength="1800" placeholder="Responsabilidades, contexto e condições da oportunidade" required></textarea><span class="formulario__erro" data-erro="descricao"></span></div>
-          <div class="formulario__grupo"><label for="competencias">Competências *</label><input id="competencias" name="competencias" maxlength="160" placeholder="HTML, JavaScript, Comunicação" required><span class="formulario__ajuda">Separa cada competência por vírgula.</span><span class="formulario__erro" data-erro="competencias"></span></div>
-        </section>
-        <div class="formulario__accoes"><a class="botao botao--secundario" href="opportunities.html">Cancelar</a><button class="botao botao--primario" type="submit">Publicar oportunidade</button></div>
-      </form>
+      <header class="cabeca-pagina"><h1>Vagas da empresa</h1><p>Publica vagas e abre ou fecha as que já tens.</p></header>
+      <div class="vista" data-vista="vagas-empresa"><p class="caixa caixa__vazio">A carregar…</p></div>
     </main>
   </div>
-  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/session-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/navigation.js"></script><script src="../../assets/js/opportunities.js"></script>
+  <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/repositorio-local.js"></script>
+  <script src="../../assets/js/servicos-hub.js"></script>
+  <script src="../../assets/js/session-demo.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/navigation.js"></script>
 </body>
 </html>

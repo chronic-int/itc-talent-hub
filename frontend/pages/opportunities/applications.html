@@ -17,30 +17,15 @@
       <div class="app-cabecalho__accoes"><a class="botao botao--texto botao--pequeno" href="opportunities.html">Explorar oportunidades</a><span class="avatar avatar--pequeno" aria-label="Amélia Mucavele">AM</span></div>
     </header>
     <main class="app-conteudo" id="conteudo">
-      <header class="pagina-topo">
-        <div><span class="sobretitulo">Percurso profissional</span><h1>As tuas candidaturas.</h1><p>Acompanha cada processo e prepara com antecedência os próximos passos.</p></div>
-        <a class="botao botao--primario" href="opportunities.html">Encontrar oportunidades</a>
-      </header>
-      <section class="grelha-metricas" aria-label="Resumo das candidaturas">
-        <article class="metrica"><span class="metrica__icone" aria-hidden="true">□</span><small>Total</small><strong>04</strong></article>
-        <article class="metrica"><span class="metrica__icone" aria-hidden="true">○</span><small>Em análise</small><strong>01</strong></article>
-        <article class="metrica"><span class="metrica__icone" aria-hidden="true">◎</span><small>Entrevistas</small><strong>01</strong></article>
-        <article class="metrica"><span class="metrica__icone" aria-hidden="true">✓</span><small>Enviadas</small><strong>01</strong></article>
-      </section>
-      <section class="painel">
-        <header class="painel__cabecalho"><h2>Histórico</h2><div class="tabs" role="tablist" aria-label="Filtrar candidaturas"><button class="tab" type="button" role="tab" aria-selected="true" data-estado-candidaturas="">Todas</button><button class="tab" type="button" role="tab" aria-selected="false" data-estado-candidaturas="activas">Activas</button><button class="tab" type="button" role="tab" aria-selected="false" data-estado-candidaturas="concluidas">Concluídas</button></div></header>
-        <div class="painel__corpo">
-          <div class="filtros" role="search">
-            <label class="filtros__pesquisa"><span class="sr-only">Pesquisar candidaturas</span><input type="search" maxlength="80" data-pesquisa-candidaturas placeholder="Pesquisar candidaturas"></label>
-          </div>
-          <div class="tabela-responsiva">
-            <table class="tabela"><thead><tr><th>Oportunidade</th><th>Empresa</th><th>Data</th><th>Estado</th><th><span class="sr-only">Acção</span></th></tr></thead><tbody data-lista="candidaturas"></tbody></table>
-            <div class="estado-vazio estado-vazio--compacto" data-estado-vazio="candidaturas" hidden><h3>Nenhuma candidatura neste filtro</h3><p>Selecciona outro estado ou explora novas oportunidades.</p></div>
-          </div>
-        </div>
-      </section>
+      <header class="cabeca-pagina"><h1>Candidaturas</h1><p>O percurso de cada candidatura.</p></header>
+      <div class="vista" data-vista="candidaturas"><p class="caixa caixa__vazio">A carregar…</p></div>
     </main>
   </div>
-  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/session-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/navigation.js"></script><script src="../../assets/js/opportunities.js"></script>
+  <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/repositorio-local.js"></script>
+  <script src="../../assets/js/servicos-hub.js"></script>
+  <script src="../../assets/js/session-demo.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/navigation.js"></script>
 </body>
 </html>

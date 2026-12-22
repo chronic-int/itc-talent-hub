@@ -88,7 +88,7 @@ const revisaoCssLanding = landingHtml.match(/landing\.css\?v=([\w.-]+)"/)?.[1];
 const revisaoJsLanding = landingHtml.match(/landing\.js\?v=([\w.-]+)"/)?.[1];
 
 registar(mainCss.includes("--altura-navegacao-movel"), "O token de altura da navegação móvel existe");
-registar(componentsCss.includes(".navegacao-movel__item") && componentsCss.includes(".folha-movel__painel"), "Os componentes de navegação móvel e folha de opções têm estilos próprios");
+registar(componentsCss.includes(".navegacao-movel__item") && /\.navegacao-movel--autenticada \.navegacao-movel__lista \{[^}]*overflow-x: auto/.test(componentsCss), "A navegação móvel tem estilos próprios e a barra autenticada desliza na horizontal");
 registar(responsiveCss.includes("@media (max-width: 720px)") && responsiveCss.includes("safe-area-inset-bottom"), "A navegação móvel respeita o ponto de quebra e a zona segura do dispositivo");
 registar(responsiveCss.includes("grid-template-columns: minmax(0, 1fr)"), "As grelhas móveis impedem excesso horizontal por tamanho intrínseco");
 registar(landingCss.includes("@media (prefers-reduced-motion: reduce)"), "A landing respeita a preferência de movimento reduzido");

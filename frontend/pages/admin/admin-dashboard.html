@@ -11,88 +11,29 @@
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
   <div class="app-shell">
     <div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
-    <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar registos</span><input type="search" placeholder="Pesquisar registos" disabled></label></div><div class="app-cabecalho__accoes"><span class="badge badge--aviso">Modo demonstrativo</span><span class="avatar avatar--pequeno" data-utilizador-iniciais aria-label="Administrador">AD</span></div></header>
-    <main class="app-conteudo app-conteudo--admin" id="conteudo">
-      <header class="pagina-topo"><div><span class="sobretitulo">Perfil ADMINISTRADOR</span><h1>Administração.</h1><p>Gestão de projectos e oportunidades públicos, contas sinalizadas e auditoria.</p></div><a class="botao botao--secundario" href="audit-logs.html">Consultar auditoria</a></header>
-      <section class="grelha-metricas" aria-label="Métricas da plataforma">
-        <article class="metrica"><span class="metrica__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><small>Utilizadores</small><strong>146</strong></article>
-        <article class="metrica"><span class="metrica__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><small>Projectos</small><strong>38</strong></article>
-        <article class="metrica"><span class="metrica__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><small>Oportunidades</small><strong>17</strong></article>
-        <article class="metrica metrica--prioridade"><span class="metrica__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><small>Para rever</small><strong>05</strong></article>
-      </section>
-      <div class="grelha-dashboard">
-        <section class="painel">
-          <header class="painel__cabecalho">
-            <h2>Fila de moderação</h2>
-            <span class="badge badge--aviso">Conteúdos públicos</span>
-          </header>
-          <div class="painel__corpo lista-actividade">
-            <div class="item-actividade">
-              <span class="item-actividade__icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              </span>
-              <span>
-                <strong>Projectos e oportunidades</strong>
-                <small>Consulta e gere conteúdo público</small>
-              </span>
-              <a class="botao botao--secundario botao--pequeno" href="moderation.html">Rever</a>
-            </div>
-            <div class="item-actividade">
-              <span class="item-actividade__icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-              </span>
-              <span>
-                <strong>Empresa Teste 4</strong>
-                <small>Oportunidades duplicadas · há 1 hora</small>
-              </span>
-              <a class="botao botao--secundario botao--pequeno" href="suspicious-accounts.html">Rever</a>
-            </div>
-            <div class="item-actividade">
-              <span class="item-actividade__icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-              </span>
-              <span>
-                <strong>Conta Nova 17</strong>
-                <small>Actividade sinalizada · ontem</small>
-              </span>
-              <a class="botao botao--secundario botao--pequeno" href="suspicious-accounts.html">Rever</a>
-            </div>
-          </div>
-        </section>
-        <aside class="painel">
-          <header class="painel__cabecalho">
-            <h2>Limites administrativos</h2>
-          </header>
-          <div class="painel__corpo pilha-accoes">
-            <div class="resumo-chave"><small>Conteúdo aprovado</small><strong>96%</strong></div>
-            <div class="barra-progresso" aria-label="96 por cento aprovado"><span class="barra-progresso__valor barra-progresso__valor--96"></span></div>
-            <div class="resumo-chave"><small>Última revisão</small><strong>Hoje, 10:42</strong></div>
-            <div class="nota-demonstracao">
-              <strong>Privacidade preservada</strong>
-              <p>O administrador não altera palavras-passe, emails, contactos privados, nem entra em contas alheias.</p>
-            </div>
-          </div>
-        </aside>
-      </div>
-      <section class="seccao seccao--compacta">
-        <header class="seccao__cabecalho">
-          <div>
-            <span class="sobretitulo">Crescimento</span>
-            <h2>Actividade dos últimos 7 dias</h2>
-          </div>
-        </header>
-        <div class="painel painel__corpo grafico-actividade" aria-label="Gráfico demonstrativo de actividade semanal">
-          <span data-dia="Seg">42</span>
-          <span data-dia="Ter">58</span>
-          <span data-dia="Qua">51</span>
-          <span data-dia="Qui">73</span>
-          <span data-dia="Sex">67</span>
-          <span data-dia="Sáb">84</span>
-          <span data-dia="Dom">62</span>
-        </div>
-      </section>
+    <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar nesta página</span><input type="search" maxlength="80" placeholder="Pesquisar nesta página"></label></div><div class="app-cabecalho__accoes"></div></header>
+    <main class="app-conteudo" id="conteudo">
+      <header class="cabeca-pagina"><h1>Visão geral</h1><p>Actividade mais recente em todo o sistema.</p></header>
+      <section class="faixa-numeros" aria-label="Números da plataforma" data-faixa-numeros></section>
+      <div class="vista" data-vista="geral"><p class="caixa caixa__vazio">A carregar…</p></div>
     </main>
   </div>
-  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/session-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/rotas-internas.js"></script><script src="../../assets/js/navigation.js"></script><script src="../../assets/js/projects.js"></script><script src="../../assets/js/opportunities.js"></script><script src="../../assets/js/admin.js"></script><script src="../../assets/js/perfil-publico.js"></script><script src="../../assets/js/area-autenticada.js"></script>
+  <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/repositorio-local.js"></script>
+  <script src="../../assets/js/servicos-hub.js"></script>
+  <script src="../../assets/js/servicos-comunidade.js"></script>
+  <script src="../../assets/js/session-demo.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/rotas-internas.js"></script>
+  <script src="../../assets/js/navigation.js"></script>
+  <script src="../../assets/js/painel-ui.js"></script>
+  <script src="../../assets/js/vistas-comunidade.js"></script>
+  <script src="../../assets/js/vistas-talento.js"></script>
+  <script src="../../assets/js/vistas-empresa.js"></script>
+  <script src="../../assets/js/vistas-admin.js"></script>
+  <script src="../../assets/js/projects.js"></script>
+  <script src="../../assets/js/opportunities.js"></script>
+  <script src="../../assets/js/perfil-publico.js"></script>
+  <script src="../../assets/js/area-autenticada.js"></script>
 </body>
 </html>

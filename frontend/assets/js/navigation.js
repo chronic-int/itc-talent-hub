@@ -1,86 +1,111 @@
 "use strict";
 
 (function configurarNavegacaoPorPerfil() {
+  // Ícones fixos da interface: não incluem conteúdo introduzido pelo utilizador.
   const iconesSvg = {
-    dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+    feed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
     perfil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
     projectos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-    oportunidades: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+    vagas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
     candidaturas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-    administracao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-    moderacao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
-    "contas-sinalizadas": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>',
-    auditoria: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
-    mais: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'
+    candidatos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>',
+    talentos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    geral: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+    empresas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg>',
+    conteudo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    denuncias: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+    auditoria: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+    acessos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    publicar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'
   };
 
+  // Menus do protótipo aprovado. As áreas ainda sem conteúdo abrem uma página que indica a fase em que chegam.
   const menus = {
     talento: [
       { grupo: "Meu espaço", itens: [
-        { area: "dashboard", chaveIcone: "dashboard", rotulo: "Dashboard", rotuloMovel: "Início", ordemMovel: 1 },
-        { area: "perfil", chaveIcone: "perfil", rotulo: "Perfil" },
-        { area: "projectos", chaveIcone: "projectos", rotulo: "Projectos", rotuloMovel: "Projectos", ordemMovel: 2 }
+        { area: "dashboard", chaveIcone: "feed", rotulo: "Feed" },
+        { area: "projectos", chaveIcone: "projectos", rotulo: "Projectos" },
+        { area: "perfil", chaveIcone: "perfil", rotulo: "Perfil" }
       ] },
       { grupo: "Carreira", itens: [
-        { area: "oportunidades", chaveIcone: "oportunidades", rotulo: "Oportunidades", rotuloMovel: "Vagas", ordemMovel: 3 },
-        { area: "candidaturas", chaveIcone: "candidaturas", rotulo: "Candidaturas", rotuloMovel: "Candidaturas", ordemMovel: 4 }
+        { area: "oportunidades", chaveIcone: "vagas", rotulo: "Vagas" },
+        { area: "candidaturas", chaveIcone: "candidaturas", rotulo: "Candidaturas", contador: "candidaturasDoTalento" }
       ] }
     ],
     empresa: [
       { grupo: "Empresa", itens: [
-        { area: "empresa-dashboard", chaveIcone: "dashboard", rotulo: "Dashboard", rotuloMovel: "Início", ordemMovel: 1 },
-        { area: "empresa-perfil", chaveIcone: "perfil", rotulo: "Perfil da empresa" }
+        { area: "empresa-dashboard", chaveIcone: "feed", rotulo: "Feed" },
+        { area: "empresa-perfil", chaveIcone: "perfil", rotulo: "Perfil" }
       ] },
       { grupo: "Recrutamento", itens: [
-        { area: "publicar-oportunidade", chaveIcone: "oportunidades", rotulo: "Publicar oportunidade", rotuloMovel: "Vagas", ordemMovel: 2 },
-        { area: "candidatos", chaveIcone: "candidaturas", rotulo: "Candidatos", rotuloMovel: "Candidatos", ordemMovel: 3 },
-        { area: "projectos", chaveIcone: "projectos", rotulo: "Descobrir talento", rotuloMovel: "Talentos", ordemMovel: 4 }
+        { area: "candidatos", chaveIcone: "candidatos", rotulo: "Candidatos", contador: "candidaturasPorVer" },
+        { area: "publicar-oportunidade", chaveIcone: "vagas", rotulo: "Vagas" },
+        { area: "talentos", chaveIcone: "talentos", rotulo: "Talentos" }
       ] }
     ],
     administrador: [
-      { grupo: "Administração", itens: [
-        { area: "administracao", chaveIcone: "administracao", rotulo: "Visão geral", rotuloMovel: "Início", ordemMovel: 1 },
-        { area: "moderacao", chaveIcone: "moderacao", rotulo: "Moderação", ordemMovel: 2 },
-        { area: "contas-sinalizadas", chaveIcone: "contas-sinalizadas", rotulo: "Contas sinalizadas", rotuloMovel: "Contas", ordemMovel: 3 },
-        { area: "auditoria", chaveIcone: "auditoria", rotulo: "Logs e auditoria", rotuloMovel: "Auditoria", ordemMovel: 4 }
+      { grupo: "Sistema", itens: [
+        { area: "administracao", chaveIcone: "geral", rotulo: "Visão geral" },
+        { area: "contas-sinalizadas", chaveIcone: "perfil", rotulo: "Utilizadores" },
+        { area: "empresas", chaveIcone: "empresas", rotulo: "Empresas", contador: "empresasPorAprovar" },
+        { area: "moderacao", chaveIcone: "conteudo", rotulo: "Conteúdo" },
+        { area: "denuncias", chaveIcone: "denuncias", rotulo: "Denúncias", contador: "denunciasAbertas" }
       ] },
-      { grupo: "Conteúdo", itens: [
-        { area: "projectos", chaveIcone: "projectos", rotulo: "Projectos" },
-        { area: "oportunidades", chaveIcone: "oportunidades", rotulo: "Oportunidades" }
+      { grupo: "Segurança", itens: [
+        { area: "auditoria", chaveIcone: "auditoria", rotulo: "Auditoria" },
+        { area: "acessos", chaveIcone: "acessos", rotulo: "Acessos" }
+      ] },
+      { grupo: "Comunidade", itens: [
+        { area: "feed", chaveIcone: "publicar", rotulo: "Feed" }
       ] }
     ]
   };
 
-  const rotulosContextuais = {
-    projecto: "Detalhe do projecto",
-    oportunidade: "Detalhe da oportunidade",
-    "perfil-publico": "Perfil público",
-    "editar-perfil": "Editar perfil",
-    "criar-projecto": "Publicar projecto"
-  };
+  function criarIcone(chaveIcone) {
+    const contentor = document.createElement("span");
+    contentor.className = "icone-linha";
+    contentor.setAttribute("aria-hidden", "true");
+    contentor.innerHTML = iconesSvg[chaveIcone] || iconesSvg.feed;
+    return contentor;
+  }
+
+  function marcarActivo(ligacao, activa) {
+    ligacao.classList.toggle("activo", activa);
+    if (activa) ligacao.setAttribute("aria-current", "page");
+    else ligacao.removeAttribute("aria-current");
+  }
 
   function criarLigacao(item, sessao, areaActual) {
     const ligacao = document.createElement("a");
     ligacao.className = "sidebar__item";
-    ligacao.href = window.ITCSessaoDemo.criarUrlArea(sessao, item.area, item.parametros);
+    ligacao.href = window.ITCSessaoDemo.criarUrlArea(sessao, item.area);
     ligacao.dataset.area = item.area;
+    ligacao.title = item.rotulo;
 
-    const iconeContentor = document.createElement("span");
-    iconeContentor.className = "icone-linha";
-    iconeContentor.setAttribute("aria-hidden", "true");
-    iconeContentor.innerHTML = iconesSvg[item.chaveIcone] || iconesSvg.dashboard;
+    const texto = document.createElement("span");
+    texto.className = "sidebar__item-texto";
+    texto.textContent = item.rotulo;
+    ligacao.append(criarIcone(item.chaveIcone), texto);
 
-    const textoRotulo = document.createElement("span");
-    textoRotulo.className = "sidebar__item-texto";
-    textoRotulo.textContent = item.rotulo;
-
-    ligacao.append(iconeContentor, textoRotulo);
-
-    if (item.area === areaActual) {
-      ligacao.classList.add("activo");
-      ligacao.setAttribute("aria-current", "page");
+    if (item.contador) {
+      const contador = document.createElement("span");
+      contador.className = "sidebar__contador";
+      contador.dataset.contador = item.contador;
+      contador.hidden = true;
+      ligacao.append(contador);
     }
 
+    marcarActivo(ligacao, item.area === areaActual);
+    return ligacao;
+  }
+
+  function criarLigacaoMovel(item, sessao, areaActual) {
+    const ligacao = document.createElement("a");
+    ligacao.className = "navegacao-movel__item";
+    ligacao.href = window.ITCSessaoDemo.criarUrlArea(sessao, item.area);
+    ligacao.dataset.area = item.area;
+    ligacao.textContent = item.rotulo;
+    marcarActivo(ligacao, item.area === areaActual);
     return ligacao;
   }
 
@@ -92,133 +117,98 @@
     const equivalencias = {
       "criar-projecto": "projectos",
       "editar-perfil": "perfil",
-      "empresa-candidatos": "candidatos",
-      "empresa-oportunidades": "publicar-oportunidade"
+      oportunidade: "oportunidades"
     };
     const areaNormalizada = equivalencias[area] || area;
     return obterItens(perfil).find((item) => item.area === areaNormalizada);
   }
 
-  function criarIcone(chaveIcone, classe = "navegacao-movel__icone") {
-    const contentor = document.createElement("span");
-    contentor.className = classe;
-    contentor.setAttribute("aria-hidden", "true");
-    // Os SVG pertencem à configuração interna e não incluem conteúdo introduzido pelo utilizador.
-    contentor.innerHTML = iconesSvg[chaveIcone] || iconesSvg.dashboard;
-    return contentor;
-  }
-
-  function criarLigacaoMovel(item, sessao, areaActual) {
-    const ligacao = document.createElement("a");
-    ligacao.className = "navegacao-movel__item";
-    ligacao.href = window.ITCSessaoDemo.criarUrlArea(sessao, item.area, item.parametros);
-    ligacao.dataset.area = item.area;
-
-    const rotulo = document.createElement("span");
-    rotulo.textContent = item.rotuloMovel || item.rotulo;
-    ligacao.append(criarIcone(item.chaveIcone), rotulo);
-
-    if (item.area === areaActual) {
-      ligacao.classList.add("activo");
-      ligacao.setAttribute("aria-current", "page");
+  // Os contadores vêm da mesma fonte de dados demonstrativa usada pelas páginas (ITCHubServicos).
+  function calcularContadores(sessao) {
+    const servicos = window.ITCHubServicos;
+    if (!servicos) return {};
+    if (sessao.tipo === "talento") {
+      return { candidaturasDoTalento: servicos.listarCandidaturasDoTalento(sessao.perfilId).length };
     }
-    return ligacao;
-  }
-
-  function criarLigacaoFolha(item, sessao, areaActual) {
-    const ligacao = document.createElement("a");
-    ligacao.className = "folha-movel__item";
-    ligacao.href = window.ITCSessaoDemo.criarUrlArea(sessao, item.area, item.parametros);
-    ligacao.dataset.area = item.area;
-
-    const texto = document.createElement("span");
-    texto.className = "folha-movel__item-texto";
-    const rotulo = document.createElement("strong");
-    rotulo.textContent = item.rotulo;
-    const apoio = document.createElement("small");
-    apoio.textContent = "Abrir esta área";
-    texto.append(rotulo, apoio);
-
-    const seta = document.createElement("span");
-    seta.className = "folha-movel__seta";
-    seta.setAttribute("aria-hidden", "true");
-    seta.textContent = "→";
-    ligacao.append(criarIcone(item.chaveIcone, "folha-movel__icone"), texto, seta);
-
-    if (item.area === areaActual) {
-      ligacao.classList.add("activo");
-      ligacao.setAttribute("aria-current", "page");
+    if (sessao.tipo === "empresa") {
+      const empresa = servicos.obterEmpresaDaSessao(sessao);
+      return {
+        candidaturasPorVer: empresa
+          ? servicos.listarCandidaturasDaEmpresa(empresa.id).filter((candidatura) => candidatura.estado === "Enviada").length
+          : 0
+      };
     }
-    return ligacao;
-  }
-
-  function preencherTituloCabecalho(sessao, areaActual) {
-    const inicio = document.querySelector(".app-cabecalho__inicio");
-    if (!inicio) return;
-    let titulo = inicio.querySelector("[data-app-titulo]");
-    if (!titulo) {
-      titulo = document.createElement("strong");
-      titulo.className = "app-cabecalho__titulo";
-      titulo.dataset.appTitulo = "true";
-      inicio.append(titulo);
+    if (sessao.tipo === "administrador") {
+      const indicadores = servicos.obterIndicadoresPlataforma();
+      return { empresasPorAprovar: indicadores.empresasPendentes, denunciasAbertas: indicadores.denunciasPendentes };
     }
-    const item = obterItem(sessao.tipo, areaActual);
-    titulo.textContent = rotulosContextuais[areaActual] || item?.rotuloMovel || item?.rotulo || "Minha área";
+    return {};
   }
 
+  function actualizarContadores() {
+    const sessao = window.ITCSessaoDemo?.obterSessao();
+    if (!sessao) return;
+    const valores = calcularContadores(sessao);
+    document.querySelectorAll("[data-contador]").forEach((elemento) => {
+      const valor = Number(valores[elemento.dataset.contador]) || 0;
+      elemento.textContent = String(valor);
+      elemento.hidden = valor === 0;
+    });
+  }
+
+  function configurarEncolherMenu() {
+    const botao = document.querySelector("[data-encolher-menu]");
+    const estrutura = document.querySelector(".app-shell");
+    if (!botao || !estrutura || botao.dataset.configurado === "true") return;
+    botao.dataset.configurado = "true";
+    const chave = "itcTalentHubMenuEncolhido";
+
+    function aplicar(encolhido) {
+      estrutura.classList.toggle("app-shell--menu-encolhido", encolhido);
+      botao.setAttribute("aria-pressed", String(encolhido));
+      botao.title = encolhido ? "Abrir menu" : "Encolher menu";
+    }
+
+    let guardado = false;
+    try {
+      guardado = localStorage.getItem(chave) === "true";
+    } catch {
+      guardado = false;
+    }
+    aplicar(guardado);
+
+    botao.addEventListener("click", () => {
+      const encolhido = !estrutura.classList.contains("app-shell--menu-encolhido");
+      aplicar(encolhido);
+      try {
+        localStorage.setItem(chave, String(encolhido));
+      } catch {
+        // a preferência fica só nesta página
+      }
+    });
+  }
+
+  // No telemóvel o menu passa para uma barra no fundo com todos os itens, que desliza na horizontal.
   function preencherNavegacaoMovel(sessao, areaActual) {
     const publica = document.querySelector("[data-navegacao-movel-publica]");
     const perfil = document.querySelector("[data-navegacao-movel-perfil]");
-    const mais = document.querySelector("[data-navegacao-movel-mais]");
-    if (!perfil || !mais) return;
+    if (!perfil) return;
 
-    const itens = obterItens(sessao.tipo);
-    const primarios = itens.filter((item) => item.ordemMovel).sort((a, b) => a.ordemMovel - b.ordemMovel);
-    const secundarios = itens.filter((item) => !item.ordemMovel);
-    const botaoMais = document.createElement("button");
-    botaoMais.className = "navegacao-movel__item";
-    botaoMais.type = "button";
-    botaoMais.dataset.abrirFolha = "mais";
-    botaoMais.dataset.areaMais = "true";
-    botaoMais.setAttribute("aria-expanded", "false");
-    botaoMais.setAttribute("aria-controls", "folha-menu-movel");
-    botaoMais.append(criarIcone("mais"), Object.assign(document.createElement("span"), { textContent: "Mais" }));
-
-    const itemActual = obterItem(sessao.tipo, areaActual);
-    if (!itemActual?.ordemMovel) {
-      botaoMais.classList.add("activo");
-      botaoMais.setAttribute("aria-current", "page");
-    }
-
-    perfil.replaceChildren(...primarios.map((item) => criarLigacaoMovel(item, sessao, areaActual)), botaoMais);
-    mais.replaceChildren(...secundarios.map((item) => criarLigacaoFolha(item, sessao, areaActual)));
+    perfil.replaceChildren(...obterItens(sessao.tipo).map((item) => criarLigacaoMovel(item, sessao, areaActual)));
     perfil.hidden = false;
     if (publica) publica.hidden = true;
     document.querySelector("[data-navegacao-movel]")?.classList.add("navegacao-movel--autenticada");
-    preencherTituloCabecalho(sessao, areaActual);
+    perfil.querySelector(".activo")?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 
   function actualizarItemActivo(area) {
     const sessao = window.ITCSessaoDemo?.obterSessao();
     if (!sessao) return;
-    const itemActual = obterItem(sessao.tipo, area);
-    const areaNormalizada = itemActual?.area || area;
+    const areaNormalizada = obterItem(sessao.tipo, area)?.area || area;
 
-    document.querySelectorAll("[data-navegacao-perfil] [data-area], [data-navegacao-movel-perfil] [data-area], [data-navegacao-movel-mais] [data-area]").forEach((ligacao) => {
-      const activa = ligacao.dataset.area === areaNormalizada;
-      ligacao.classList.toggle("activo", activa);
-      if (activa) ligacao.setAttribute("aria-current", "page");
-      else ligacao.removeAttribute("aria-current");
+    document.querySelectorAll("[data-navegacao-perfil] [data-area], [data-navegacao-movel-perfil] [data-area]").forEach((ligacao) => {
+      marcarActivo(ligacao, ligacao.dataset.area === areaNormalizada);
     });
-
-    const botaoMais = document.querySelector("[data-area-mais]");
-    if (botaoMais) {
-      const activa = !itemActual?.ordemMovel;
-      botaoMais.classList.toggle("activo", activa);
-      if (activa) botaoMais.setAttribute("aria-current", "page");
-      else botaoMais.removeAttribute("aria-current");
-    }
-    preencherTituloCabecalho(sessao, areaNormalizada);
   }
 
   function preencherSidebar() {
@@ -246,6 +236,8 @@
     if (funcaoEl) funcaoEl.textContent = sessao.funcao;
 
     preencherNavegacaoMovel(sessao, areaActual);
+    configurarEncolherMenu();
+    actualizarContadores();
 
     const marca = document.querySelector("[data-sidebar-marca]");
     if (marca) marca.href = window.ITCSessaoDemo.criarUrlArea(sessao, window.ITCSessaoDemo.obterAreaInicial(sessao.tipo));
@@ -254,13 +246,12 @@
       terminar.dataset.configurado = "true";
       terminar.addEventListener("click", () => window.ITCSessaoDemo?.terminarSessao());
     }
-    const terminarMovel = document.querySelector("[data-terminar-sessao-movel]");
-    if (terminarMovel && terminarMovel.dataset.configurado !== "true") {
-      terminarMovel.dataset.configurado = "true";
-      terminarMovel.addEventListener("click", () => window.ITCSessaoDemo?.terminarSessao());
-    }
   }
 
   document.addEventListener("componentes:prontos", preencherSidebar);
-  document.addEventListener("vista:pronta", (evento) => actualizarItemActivo(evento.detail?.area));
+  document.addEventListener("vista:pronta", (evento) => {
+    actualizarItemActivo(evento.detail?.area);
+    actualizarContadores();
+  });
+  document.addEventListener("dados:alterados", actualizarContadores);
 })();

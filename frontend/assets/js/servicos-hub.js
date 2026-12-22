@@ -1,7 +1,9 @@
 "use strict";
 
 (function configurarServicosHub() {
-  const ESTADOS_CANDIDATURA = Object.freeze(["Enviada", "Em análise", "Entrevista", "Seleccionada", "Não seleccionada"]);
+  // "Em decisão" é a coluna Resposta do quadro de candidatos antes de a empresa decidir.
+  const ESTADOS_CANDIDATURA = Object.freeze(["Enviada", "Em análise", "Entrevista", "Em decisão", "Seleccionada", "Não seleccionada"]);
+  const JUSTIFICACAO_MINIMA = 5;
   const ESTADOS_EMPRESA = Object.freeze(["Pendente", "Aprovada", "Rejeitada"]);
   const ESTADOS_DENUNCIA = Object.freeze(["Pendente", "Em análise", "Resolvida", "Arquivada"]);
   const CHAVE_RECUPERACAO_DEMO = "itcTalentHubRecuperacaoDemo";
@@ -74,12 +76,13 @@
     });
   }
 
-  function adicionarLogAuditoria(dados, { administrador, accao, alvo, motivo, estadoAnterior, estadoNovo, resultado = "Sucesso" }) {
+  function adicionarLogAuditoria(dados, { administrador, actor, accao, alvo, motivo, estadoAnterior, estadoNovo, resultado = "Sucesso", categoria = "Administração" }) {
     if (!Array.isArray(dados.logsAuditoria)) dados.logsAuditoria = [];
     dados.logsAuditoria.unshift({
       id: repo().proximoId(dados, "log"),
       data: dataHoraActual(),
-      administrador: administrador || "Administração ITC",
+      actor: actor || administrador || "Administração ITC",
+      categoria,
       accao,
       alvo,
       resultado,
@@ -890,7 +893,8 @@
       prazo,
       publicadaEm: dataHojeIso(),
       estado: "Aberta",
-      estadoModeracao: "Publicado"
+      estadoModeracao: "Publicado",
+      documentos: ["CV", ...(payload.documentos || []).filter((nome) => nome !== "CV")]
     };
 
     dados.oportunidades.unshift(nova);
@@ -1316,8 +1320,8 @@
       return { sucesso: false, erro: "Estado de denúncia inválido." };
     }
     const decisao = String(decisaoAdministrativa || "").trim();
-    if (decisao.length < 12) {
-      return { sucesso: false, erro: "Regista uma decisão administrativa com pelo menos 12 caracteres." };
+    if (decisao.length < JUSTIFICACAO_MINIMA) {
+      return { sucesso: false, erro: `Escreve uma justificação com pelo menos ${JUSTIFICACAO_MINIMA} caracteres.` };
     }
 
     const dados = repo().lerBase();
@@ -1394,8 +1398,8 @@
       return { sucesso: false, erro: "Estado de aprovação inválido." };
     }
     const motivoLimpo = String(motivo || "").trim();
-    if (motivoLimpo.length < 10) {
-      return { sucesso: false, erro: "Indica uma justificação com pelo menos 10 caracteres." };
+    if (motivoLimpo.length < JUSTIFICACAO_MINIMA) {
+      return { sucesso: false, erro: `Escreve uma justificação com pelo menos ${JUSTIFICACAO_MINIMA} caracteres.` };
     }
 
     const dados = repo().lerBase();
@@ -1435,8 +1439,8 @@
       return { sucesso: false, erro: "Acção exclusiva do administrador." };
     }
     const motivoLimpo = String(motivo || "").trim();
-    if (motivoLimpo.length < 12) {
-      return { sucesso: false, erro: "Escreve uma justificação com pelo menos 12 caracteres." };
+    if (motivoLimpo.length < JUSTIFICACAO_MINIMA) {
+      return { sucesso: false, erro: `Escreve uma justificação com pelo menos ${JUSTIFICACAO_MINIMA} caracteres.` };
     }
     const mapa = { ocultar: "Ocultado", remover: "Removido", restaurar: "Publicado" };
     const novoEstado = mapa[acao];
@@ -1488,10 +1492,10 @@
       return { sucesso: false, erro: "Acção exclusiva do administrador." };
     }
     const motivoLimpo = String(motivo || "").trim();
-    if (motivoLimpo.length < 12) {
-      return { sucesso: false, erro: "Escreve uma justificação com pelo menos 12 caracteres." };
+    if (motivoLimpo.length < JUSTIFICACAO_MINIMA) {
+      return { sucesso: false, erro: `Escreve uma justificação com pelo menos ${JUSTIFICACAO_MINIMA} caracteres.` };
     }
-    const mapa = { suspender: "Suspensa temporariamente", banir: "Banida", reactivar: "Activa" };
+    const mapa = { suspender: "Suspensa temporariamente", banir: "Banida", reactivar: "Activa", libertar: "Activa" };
     const novoEstado = mapa[acao];
     if (!novoEstado) return { sucesso: false, erro: "Acção inválida." };
 
@@ -1508,7 +1512,7 @@
 
     adicionarLogAuditoria(dados, {
       administrador: sessao.nome,
-      accao: `${acao[0].toUpperCase()}${acao.slice(1)} conta`,
+      accao: { suspender: "Suspendeu a conta", banir: "Baniu a conta", reactivar: "Reactivou a conta", libertar: "Libertou a conta" }[acao],
       alvo: utilizador.nome,
       motivo: motivoLimpo,
       estadoAnterior: anterior,
@@ -1688,6 +1692,11 @@
     ESTADOS_CANDIDATURA,
     ESTADOS_EMPRESA,
     ESTADOS_DENUNCIA,
+    JUSTIFICACAO_MINIMA,
+    adicionarNotificacao,
+    adicionarLogAuditoria,
+    dataHoraActual,
+    dataHojeIso,
     normalizarEmail,
     validarEmail,
     validarUrlSegura,
@@ -1722,6 +1731,7 @@
     criarOportunidade,
     actualizarOportunidade,
     alterarEstadoOportunidade,
+    calcularCompatibilidade,
     candidatarOportunidade,
     jaCandidatado,
     listarCandidaturasDoTalento,

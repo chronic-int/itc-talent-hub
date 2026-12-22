@@ -4,7 +4,6 @@
   const chaveSessao = "itcTalentHubSessaoDemo";
   const chaveRotaPretendida = "itcTalentHubRotaPretendida";
   const chaveFeedback = "itcTalentHubFeedbackSessao";
-  const chaveModeracao = "itcTalentHubModeracaoDemo";
   const chaveUltimaArea = "itcTalentHubUltimaArea";
   const prefixosAplicacao = ["itcTalentHubSessao", "itcTalentHubRota", "itcTalentHubFeedback", "itcTalentHubModeracao", "itcTalentHubUltima", "itcTalentHubRecuperacao", "itc-"];
   const areasIniciais = {
@@ -162,6 +161,10 @@
       { teste: /\/pages\/opportunities\/applications\.html$/, perfis: ["talento"] },
       { teste: /\/pages\/opportunities\/create-opportunity\.html$/, perfis: ["empresa"] },
       { teste: /\/pages\/projects\/create-project\.html$/, perfis: ["talento"] },
+      { teste: /\/pages\/community\/feed\.html$/, perfis: ["talento", "empresa", "administrador"] },
+      { teste: /\/pages\/community\/member\.html$/, perfis: ["talento", "empresa", "administrador"] },
+      { teste: /\/pages\/projects\/portfolio\.html$/, perfis: ["talento"] },
+      { teste: /\/pages\/opportunities\/vacancies\.html$/, perfis: ["talento"] },
       { teste: /\/pages\/community\/public-profile\.html$/, perfis: ["talento", "empresa", "administrador"] }
     ];
     return regras.find((regra) => regra.teste.test(caminho))?.perfis || null;
@@ -256,7 +259,6 @@
   }
 
   window.ITCSessaoDemo = {
-    chaveModeracao,
     autenticar,
     autenticarDemo,
     actualizarSessao,
