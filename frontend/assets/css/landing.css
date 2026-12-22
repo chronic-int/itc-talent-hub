@@ -1568,7 +1568,10 @@ button.inicio-quadro__toque:hover {
   vector-effect: non-scaling-stroke;
 }
 
+/* Posicionada para ficar à frente das linhas: o SVG é conteúdo substituído e seria pintado por cima do fundo. */
 .inicio-final__ponto {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 16px;
   height: 16px;
