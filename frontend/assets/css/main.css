@@ -61,6 +61,18 @@
   --dashboard-sidebar-texto: #C9D6EA;
   --dashboard-sidebar-rotulo: #8EA6C9;
   --dashboard-sidebar-contador: #73B4FF;
+  /* Vistas dos dashboards: ilustrações dos projectos, quadro de candidatos e diálogos. */
+  --painel-arte-1: #10243D;
+  --painel-arte-2: #293B78;
+  --painel-arte-3: #172348;
+  --painel-arte-traco: #73B4FF;
+  --painel-arte-linha: #27436A;
+  --painel-quadro-bg: #E9ECF4;
+  --painel-pressionado: #E4E9F6;
+  --painel-veu: rgba(11, 27, 46, 0.55);
+  --painel-linha-suave: #ECEFF5;
+  --painel-capa-linha: #3D65A0;
+  --painel-capa-ponto: #C8E6FF;
   --dashboard-largura-sidebar: 248px;
   --dashboard-largura-sidebar-encolhida: 76px;
 

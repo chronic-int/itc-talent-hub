@@ -570,6 +570,12 @@
     }
   }
 
+  // Depois de uma vista se redesenhar, o termo que está no campo volta a filtrar os novos elementos.
+  function reaplicarPesquisa() {
+    const campo = seleccionar(".app-cabecalho .app-pesquisa input[type='search']");
+    if (campo?.value) filtrarPagina(campo.value);
+  }
+
   function configurarPesquisaNaPagina() {
     const campo = seleccionar(".app-cabecalho .app-pesquisa input[type='search']");
     if (!campo || campo.dataset.pesquisaConfigurada === "true") return;
@@ -739,7 +745,6 @@
         { valor: candidaturas.length, rotulo: candidaturas.length === 1 ? "candidatura" : "candidaturas", area: "candidaturas" },
         { valor: candidaturas.filter((item) => item.estado === "Entrevista").length, rotulo: "em entrevista", area: "candidaturas" },
         { valor: `${hub.calcularPercentagemPerfil(talento, projectos.length)}%`, rotulo: "do perfil completo", area: "perfil" },
-        { valor: projectos.length, rotulo: projectos.length === 1 ? "projecto" : "projectos", area: "projectos" },
         { valor: hub.listarFavoritosDoTalento(talento.id).length, rotulo: "vagas guardadas", area: "oportunidades" }
       ];
     }
@@ -753,17 +758,19 @@
         { valor: hub.listarOportunidadesDaEmpresa(empresa.id).filter((item) => (item.estado || "Aberta") === "Aberta").length, rotulo: "vagas abertas", area: "publicar-oportunidade" },
         { valor: porVer, rotulo: "candidaturas por ver", area: "candidatos", tom: porVer ? "aviso" : "" },
         { valor: candidaturas.filter((item) => item.estado === "Entrevista").length, rotulo: "em entrevista", area: "candidatos" },
-        { valor: candidaturas.length, rotulo: "candidaturas no total", area: "candidatos" }
+        { valor: window.ITCComunidade?.contarTalentosGuardados(sessao) || 0, rotulo: "talentos guardados", area: "talentos" }
       ];
     }
 
     if (sessao.tipo === "administrador") {
-      const indicadores = hub.obterIndicadoresPlataforma();
+      const resumo = window.ITCComunidade?.obterResumoAdmin(sessao);
+      if (!resumo) return [];
       return [
-        { valor: indicadores.totalUtilizadores, rotulo: "contas", area: "contas-sinalizadas" },
-        { valor: indicadores.empresasPendentes, rotulo: "empresas por aprovar", area: "empresas", tom: indicadores.empresasPendentes ? "aviso" : "" },
-        { valor: indicadores.denunciasPendentes, rotulo: "denúncias abertas", area: "denuncias", tom: indicadores.denunciasPendentes ? "erro" : "" },
-        { valor: indicadores.projectos + indicadores.oportunidades, rotulo: "conteúdos publicados", area: "moderacao" }
+        { valor: resumo.contas, rotulo: "contas", area: "contas-sinalizadas" },
+        { valor: resumo.empresasPorAprovar, rotulo: "empresas por aprovar", area: "empresas", tom: resumo.empresasPorAprovar ? "aviso" : "" },
+        { valor: resumo.denunciasAbertas, rotulo: "denúncias abertas", area: "denuncias", tom: resumo.denunciasAbertas ? "erro" : "" },
+        { valor: resumo.sessoes, rotulo: "sessões activas", area: "acessos" },
+        { valor: resumo.conteudos, rotulo: "conteúdos", area: "moderacao" }
       ];
     }
 
@@ -823,7 +830,8 @@
     criarCartaoOportunidade,
     actualizarBadgeNotificacoes,
     revelarElementos,
-    mostrarToast
+    mostrarToast,
+    reaplicarPesquisa
   };
 
   document.addEventListener("DOMContentLoaded", iniciar);
@@ -831,5 +839,10 @@
     configurarSessaoInterface();
     preencherFaixaNumeros();
     revelarElementos(document.querySelector("#conteudo") || document);
+  });
+  // As vistas dos dashboards mudam dados sem recarregar: a faixa e os contadores acompanham.
+  document.addEventListener("dados:alterados", () => {
+    preencherFaixaNumeros();
+    actualizarBadgeNotificacoes();
   });
 })();

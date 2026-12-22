@@ -20,34 +20,44 @@ Quando existe sessão, as páginas funcionais são abertas no `<main>` do dashbo
 | `pages/opportunities/opportunities.html` | Todos | Explorar oportunidades |
 | `pages/opportunities/opportunity-details.html` | Todos | Consultar uma oportunidade |
 | `pages/community/public-profile.html` | Todos | Consultar portfólio de TALENTO ou perfil público de EMPRESA |
+| `pages/community/feed.html` | Os três perfis | Publicar, comentar, votar e guardar publicações |
+| `pages/community/member.html` | Os três perfis | Ver o perfil de outro membro (`?area=ver-perfil&tipo=…&id=…`) |
 
 ## Área TALENTO
 
 | Página | Acção principal |
 |---|---|
-| `pages/dashboard.html` | Acompanhar perfil, projectos e carreira |
-| `pages/profile/profile.html` | Consultar o perfil e portfólio |
+| `pages/dashboard.html` | Feed, com as candidaturas e as vagas compatíveis ao lado |
+| `pages/profile/profile.html` | Perfil próprio: banner, foto, edição, publicações, projectos e sobre |
+| `pages/projects/portfolio.html` | Galeria de projectos e «Partilhar no feed» |
+| `pages/opportunities/vacancies.html` | Vagas com compatibilidade e candidatura com documentos |
 | `pages/profile/edit-profile.html` | Editar o próprio perfil |
 | `pages/projects/create-project.html` | Publicar um projecto |
-| `pages/opportunities/applications.html` | Acompanhar as próprias candidaturas |
+| `pages/opportunities/applications.html` | Acompanhar o percurso das candidaturas (Enviada, Análise, Entrevista, Resposta) |
 
 ## Área EMPRESA
 
 | Página | Acção principal |
 |---|---|
-| `pages/company/company-dashboard.html` | Acompanhar recrutamento e oportunidades |
-| `pages/company/company-profile.html` | Consultar a apresentação pública da empresa |
-| `pages/company/candidates.html` | Filtrar e avaliar candidatos |
-| `pages/opportunities/create-opportunity.html` | Publicar uma oportunidade |
+| `pages/company/company-dashboard.html` | Feed, com as candidaturas recentes ao lado |
+| `pages/company/company-profile.html` | Perfil da empresa: banner, logótipo, vagas e sobre |
+| `pages/company/candidates.html` | Quadro de candidaturas (arrastar ou setas) e análise com documentos e nota privada |
+| `pages/company/talents.html` | Procurar e guardar talentos |
+| `pages/opportunities/create-opportunity.html` | Vagas da empresa: publicar, fechar e reabrir, escolher os documentos pedidos |
 
 ## Área administrativa
 
 | Página | Acção principal |
 |---|---|
-| `pages/admin/admin-dashboard.html` | Consultar o estado geral e atalhos de segurança |
-| `pages/admin/moderation.html` | Ocultar, remover ou restaurar projectos e oportunidades |
-| `pages/admin/suspicious-accounts.html` | Suspender, banir ou reactivar acessos |
-| `pages/admin/audit-logs.html` | Consultar o histórico imutável da demonstração |
+| `pages/admin/admin-dashboard.html` | Visão geral: números e actividade recente |
+| `pages/admin/suspicious-accounts.html` | Utilizadores: suspender, libertar, reactivar, aprovar ou rejeitar |
+| `pages/admin/companies.html` | Aprovar ou suspender empresas |
+| `pages/admin/moderation.html` | Conteúdo: ocultar ou restaurar publicações, projectos e vagas |
+| `pages/admin/reports.html` | Resolver denúncias |
+| `pages/admin/audit-logs.html` | Auditoria filtrada por categoria |
+| `pages/admin/access.html` | Sessões activas e limites do administrador |
+
+Todas as decisões do administrador pedem uma justificação, que fica no registo de auditoria. O administrador não vê palavras-passe, documentos de candidatura nem notas privadas das empresas; quando uma empresa abre uma candidatura, a auditoria só regista que houve consulta.
 
 ## Permissões demonstrativas
 
@@ -72,8 +82,9 @@ As permissões no cliente melhoram a demonstração, mas não substituem autoriz
 - `rotas-internas.js`: matriz de áreas partilhadas e áreas específicas por perfil;
 - `area-autenticada.js`: troca do conteúdo central, histórico, foco e compatibilidade das ligações;
 - `perfil-publico.js`: campos públicos permitidos e portfólios demonstrativos;
-- `company.js`: dashboard e candidatos da empresa;
-- `admin.js`: moderação, contas sinalizadas e auditoria;
+- `painel-ui.js` (`ITCPainel`): registo de vistas, elementos comuns, janelas com foco preso e justificação, leitura de imagens limitada (PNG, JPEG, WebP até 5 MB);
+- `servicos-comunidade.js` (`ITCComunidade`): regras do feed, perfis, candidaturas com documentos, quadro da empresa e acções do administrador;
+- `vistas-comunidade.js`, `vistas-talento.js`, `vistas-empresa.js`, `vistas-admin.js`: o desenho de cada vista. Cada página interior tem `<div class="vista" data-vista="…">` e a vista volta a desenhar-se quando os dados mudam (`dados:alterados`);
 - `main.js`: componentes, cartões, mensagens e controlos acessíveis;
 - `navigation.js`: configuração única dos destinos da sidebar, barra inferior, folha «Mais» e título contextual.
 

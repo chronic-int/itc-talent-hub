@@ -25,6 +25,7 @@ A plataforma divide-se em **dois contextos intencionais e coesos**, ambos de bas
 2. **Contexto Autenticado (Dashboards de TALENTO, EMPRESA e ADMINISTRADOR):**
    * Espaço de trabalho ergonómico (*Clean Professional Workspace* — fundo `#F7F8FC`).
    * Barra lateral azul-escura (`--dashboard-sidebar-bg`, `#0B1B2E`), com texto claro, item activo em azul institucional `#364C93` e contadores discretos; encolhe para só ícones e, no telemóvel, passa para uma barra no fundo com todos os itens em texto, que desliza na horizontal. Fundo das áreas autenticadas `#F4F5F8`, conteúdo em caixas brancas com borda fina, números numa só faixa e listas compactas. Decisão do plano dos dashboards (Fase 1).
+   * Capas de projectos, banners e ilustrações do feed são desenhos SVG gerados (traços sobre azul-escuro), com cores das variáveis `--painel-arte-*`; não se usam fotografias genéricas. Janelas de diálogo têm véu `--painel-veu`, foco preso e fecham com `Escape`; as animações de entrada desligam-se com movimento reduzido.
    * Cartões de métricas e tabelas em branco (`#FFFFFF`) com elevação suave e bordas subtis.
 
 O logótipo oficial deve ser apresentado sem alterações, mantendo a proporção original. Em superfícies azuis, usar uma base branca atrás do ficheiro para preservar a leitura do símbolo e da identificação preta.

@@ -10,13 +10,16 @@
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
   <div class="app-shell"><div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
     <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar conteúdo</span><input type="search" maxlength="80" placeholder="Pesquisar conteúdo" data-pesquisa-moderacao></label></div><div class="app-cabecalho__accoes"><span class="badge badge--aviso">Acções auditadas</span><span class="avatar avatar--pequeno" data-utilizador-iniciais>AD</span></div></header>
-    <main class="app-conteudo app-conteudo--admin" id="conteudo">
-      <header class="pagina-topo"><div><span class="sobretitulo">Perfil ADMINISTRADOR</span><h1>Gestão de conteúdo</h1><p>Oculta, remove ou restaura projectos e oportunidades públicos. Todas as decisões exigem uma justificação.</p></div><a class="botao botao--secundario" href="audit-logs.html">Ver logs</a></header>
-      <div class="filtros"><button class="activo" type="button" data-filtro-moderacao="todos" aria-pressed="true">Todos</button><button type="button" data-filtro-moderacao="ocultos" aria-pressed="false">Ocultos ou removidos</button></div>
-      <section class="lista-moderacao" data-lista-moderacao aria-live="polite"></section>
+    <main class="app-conteudo" id="conteudo">
+      <header class="cabeca-pagina"><h1>Conteúdo</h1></header>
+      <div class="vista" data-vista="conteudo"><p class="caixa caixa__vazio">A carregar…</p></div>
     </main>
   </div>
-  <dialog class="dialogo" data-dialogo-moderacao><form class="formulario" method="dialog" data-formulario-moderacao><header><div><span class="sobretitulo">Decisão administrativa</span><h2 data-dialogo-titulo>Confirmar acção</h2></div><button class="dialogo__fechar" type="button" data-fechar-dialogo aria-label="Fechar">×</button></header><p data-dialogo-descricao></p><div class="formulario__grupo"><label for="motivo-moderacao">Justificação obrigatória</label><textarea id="motivo-moderacao" name="motivo" minlength="12" maxlength="240" required placeholder="Indica o risco ou a regra aplicável."></textarea><span class="formulario__erro" data-erro-dialogo></span></div><div class="formulario__accoes"><button class="botao botao--secundario" type="button" data-fechar-dialogo>Cancelar</button><button class="botao botao--primario" type="submit">Confirmar</button></div></form></dialog>
-  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/repositorio-local.js"></script><script src="../../assets/js/servicos-hub.js"></script><script src="../../assets/js/session-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/navigation.js"></script><script src="../../assets/js/admin.js"></script>
+  <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/repositorio-local.js"></script>
+  <script src="../../assets/js/servicos-hub.js"></script>
+  <script src="../../assets/js/session-demo.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/navigation.js"></script>
 </body>
 </html>

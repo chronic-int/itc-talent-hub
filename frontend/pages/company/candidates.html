@@ -11,11 +11,15 @@
   <div class="app-shell"><div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
     <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar candidatos</span><input type="search" maxlength="80" placeholder="Pesquisar candidato" data-pesquisa-candidatos></label></div><div class="app-cabecalho__accoes"><span class="avatar avatar--pequeno" data-utilizador-iniciais>MT</span></div></header>
     <main class="app-conteudo" id="conteudo">
-      <header class="pagina-topo"><div><span class="sobretitulo">Recrutamento</span><h1>Candidatos</h1><p>Organiza candidaturas sem expor dados privados fora do processo de recrutamento.</p></div><a class="botao botao--secundario" href="../opportunities/create-opportunity.html">Ver oportunidades</a></header>
-      <div class="filtros"><label>Oportunidade <select data-filtro-oportunidade><option value="todas">Todas</option><option value="web">Desenvolvimento Web</option><option value="dados">Análise de Dados</option></select></label><label>Estado <select data-filtro-candidato><option value="todos">Todos</option><option value="novo">Novo</option><option value="analise">Em análise</option><option value="entrevista">Entrevista</option></select></label></div>
-      <section class="painel"><header class="painel__cabecalho"><h2>Fila de avaliação</h2><span class="badge badge--suave" data-total-candidatos>0 candidatos</span></header><div class="painel__corpo painel__corpo--sem-padding"><div class="tabela-responsiva"><table class="tabela"><thead><tr><th>Candidato</th><th>Oportunidade</th><th>Compatibilidade</th><th>Estado</th><th>Acção</th></tr></thead><tbody data-lista-candidatos></tbody></table></div></div></section>
+      <header class="cabeca-pagina"><h1>Candidatos</h1><p>Arrasta o cartão ou usa as setas para mudar o estado.</p></header>
+      <div class="vista" data-vista="quadro"><p class="caixa caixa__vazio">A carregar…</p></div>
     </main>
   </div>
-  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/repositorio-local.js"></script><script src="../../assets/js/servicos-hub.js"></script><script src="../../assets/js/session-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/navigation.js"></script><script src="../../assets/js/company.js"></script>
+  <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/repositorio-local.js"></script>
+  <script src="../../assets/js/servicos-hub.js"></script>
+  <script src="../../assets/js/session-demo.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/navigation.js"></script>
 </body>
 </html>

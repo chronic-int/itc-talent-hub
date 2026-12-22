@@ -1,8 +1,9 @@
 "use strict";
 
 (function configurarRepositorioLocal() {
-  const CHAVE_ARMAZENAMENTO = "itcTalentHubDadosV2";
-  const VERSAO_ESQUEMA = 2;
+  // A versão 3 acrescenta o feed, as sessões, os documentos das candidaturas e os talentos guardados.
+  const CHAVE_ARMAZENAMENTO = "itcTalentHubDadosV3";
+  const VERSAO_ESQUEMA = 3;
   let cacheMemoria = null;
 
   function clonar(valor) {
@@ -97,14 +98,41 @@
     const origem = window.dadosDemonstracao || {};
     const talentos = clonar(origem.talentos || []);
     const empresas = clonar(origem.empresas || []);
-    const utilizadores = clonar(origem.contasDemo || []);
+    const utilizadores = clonar([...(origem.contasDemo || []), ...(origem.contasComunidade || [])]);
     const projectos = clonar(origem.projectos || []);
-    const oportunidades = clonar(origem.oportunidades || []);
-    const candidaturas = clonar(origem.candidaturas || []);
+    const documentosPedidos = origem.documentosPorOportunidade || {};
+    const oportunidades = clonar(origem.oportunidades || []).map((oportunidade) => ({
+      ...oportunidade,
+      documentos: clonar(documentosPedidos[oportunidade.id] || ["CV"])
+    }));
+    // Só ficam o nome, o tipo e a data de cada documento, nunca o conteúdo.
+    const candidaturas = clonar(origem.candidaturas || []).map((candidatura) => {
+      const oportunidade = oportunidades.find((item) => item.id === candidatura.oportunidadeId);
+      return {
+        ...candidatura,
+        projectoId: null,
+        notaPrivada: "",
+        documentos: (oportunidade?.documentos || ["CV"]).map((nome) => ({
+          nome,
+          ficheiro: `exemplo-${nome.toLocaleLowerCase("pt-PT").replace(/\s+/g, "-")}.pdf`,
+          tipo: "application/pdf",
+          anexadoEm: candidatura.data
+        }))
+      };
+    });
+    const publicacoes = clonar(origem.publicacoes || []).map((publicacao) => ({
+      gostosPor: [],
+      guardadaPor: [],
+      denunciadaPor: [],
+      fotos: [],
+      estadoModeracao: "Publicado",
+      ...publicacao
+    }));
+    const sessoesActivas = clonar(origem.sessoesActivas || []);
     const favoritos = clonar(origem.favoritos || []);
     const notificacoes = clonar(origem.notificacoes || []);
     const denuncias = clonar(origem.denuncias || []);
-    const logsAuditoria = clonar(origem.logsAuditoria || []);
+    const logsAuditoria = clonar(origem.logsAuditoria || []).map((registo) => ({ ...registo, actor: registo.actor || registo.administrador })).sort((a, b) => String(b.data).localeCompare(String(a.data)));
 
     return {
       versao: VERSAO_ESQUEMA,
@@ -119,6 +147,9 @@
       notificacoes,
       denuncias,
       logsAuditoria,
+      publicacoes,
+      sessoesActivas,
+      talentosGuardados: [],
       contadores: {
         talento: talentos.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0),
         empresa: empresas.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0),
@@ -128,7 +159,10 @@
         favorito: favoritos.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0),
         notificacao: notificacoes.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0),
         denuncia: denuncias.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0),
-        log: logsAuditoria.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0)
+        log: logsAuditoria.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0),
+        publicacao: publicacoes.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0),
+        comentario: publicacoes.reduce((max, item) => Math.max(max, ...(item.comentarios || []).map((c) => Number(c.id) || 0)), 0),
+        sessao: sessoesActivas.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0)
       }
     };
   }
@@ -143,6 +177,8 @@
       && Array.isArray(dados.projectos)
       && Array.isArray(dados.oportunidades)
       && Array.isArray(dados.candidaturas)
+      && Array.isArray(dados.publicacoes)
+      && Array.isArray(dados.sessoesActivas)
     );
   }
 

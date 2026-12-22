@@ -12,6 +12,10 @@
   const rotasPorPerfil = {
     talento: {
       dashboard: { pagina: "dashboard", caminho: "pages/dashboard.html", titulo: "Feed" },
+      // Dentro da área do talento, projectos e vagas abrem as vistas pessoais (galeria e compatibilidade).
+      projectos: { pagina: "projectos", caminho: "pages/projects/portfolio.html", titulo: "Os teus projectos" },
+      oportunidades: { pagina: "oportunidades", caminho: "pages/opportunities/vacancies.html", titulo: "Vagas" },
+      "ver-perfil": { pagina: "perfil", caminho: "pages/community/member.html", titulo: "Perfil" },
       perfil: { pagina: "perfil", caminho: "pages/profile/profile.html", titulo: "Perfil" },
       "editar-perfil": { pagina: "perfil", caminho: "pages/profile/edit-profile.html", titulo: "Editar perfil" },
       "criar-projecto": { pagina: "projectos", caminho: "pages/projects/create-project.html", titulo: "Publicar projecto" },
@@ -20,9 +24,10 @@
     empresa: {
       "empresa-dashboard": { pagina: "empresa-dashboard", caminho: "pages/company/company-dashboard.html", titulo: "Feed" },
       "empresa-perfil": { pagina: "empresa-perfil", caminho: "pages/company/company-profile.html", titulo: "Perfil da empresa" },
-      "publicar-oportunidade": { pagina: "empresa-oportunidades", caminho: "pages/opportunities/create-opportunity.html", titulo: "Publicar oportunidade" },
+      "publicar-oportunidade": { pagina: "empresa-oportunidades", caminho: "pages/opportunities/create-opportunity.html", titulo: "Vagas da empresa" },
       candidatos: { pagina: "empresa-candidatos", caminho: "pages/company/candidates.html", titulo: "Candidatos" },
-      talentos: { pagina: "empresa-talentos", caminho: "pages/company/talents.html", titulo: "Talentos" }
+      talentos: { pagina: "empresa-talentos", caminho: "pages/company/talents.html", titulo: "Talentos" },
+      "ver-perfil": { pagina: "empresa-perfil", caminho: "pages/community/member.html", titulo: "Perfil" }
     },
     administrador: {
       administracao: { pagina: "administracao", caminho: "pages/admin/admin-dashboard.html", titulo: "Visão geral" },
@@ -32,7 +37,8 @@
       empresas: { pagina: "empresas", caminho: "pages/admin/companies.html", titulo: "Empresas" },
       denuncias: { pagina: "denuncias", caminho: "pages/admin/reports.html", titulo: "Denúncias" },
       acessos: { pagina: "acessos", caminho: "pages/admin/access.html", titulo: "Acessos e segurança" },
-      feed: { pagina: "feed", caminho: "pages/community/feed.html", titulo: "Feed" }
+      feed: { pagina: "feed", caminho: "pages/community/feed.html", titulo: "Feed" },
+      "ver-perfil": { pagina: "feed", caminho: "pages/community/member.html", titulo: "Perfil" }
     }
   };
 
@@ -59,6 +65,9 @@
     { teste: /\/pages\/admin\/reports\.html$/, area: "denuncias" },
     { teste: /\/pages\/admin\/access\.html$/, area: "acessos" },
     { teste: /\/pages\/community\/feed\.html$/, area: "feed" },
+    { teste: /\/pages\/community\/member\.html$/, area: "ver-perfil" },
+    { teste: /\/pages\/projects\/portfolio\.html$/, area: "projectos" },
+    { teste: /\/pages\/opportunities\/vacancies\.html$/, area: "oportunidades" },
     { teste: /\/pages\/community\/public-profile\.html$/, area: "perfil-publico" }
   ];
 

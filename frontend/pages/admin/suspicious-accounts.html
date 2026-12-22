@@ -10,21 +10,16 @@
   <a class="saltar-conteudo" href="#conteudo">Saltar para o conteúdo</a>
   <div class="app-shell"><div data-componente="sidebar"></div><div class="fundo-sidebar" data-fundo-sidebar></div>
     <header class="app-cabecalho"><div class="app-cabecalho__inicio"><button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button><label class="app-pesquisa"><span class="sr-only">Pesquisar conta</span><input type="search" maxlength="80" placeholder="Pesquisar conta sinalizada" data-pesquisa-contas></label></div><div class="app-cabecalho__accoes"><span class="badge badge--aviso">Acesso limitado</span><span class="avatar avatar--pequeno" data-utilizador-iniciais>AD</span></div></header>
-    <main class="app-conteudo app-conteudo--admin" id="conteudo">
-      <header class="pagina-topo"><div><span class="sobretitulo">Protecção da plataforma</span><h1>Contas sinalizadas</h1><p>Suspende, bane ou reactiva acessos suspeitos sem alterar os dados privados das contas.</p></div><a class="botao botao--secundario" href="audit-logs.html">Ver auditoria</a></header>
-      <aside class="nota-limites">
-        <strong>O administrador não tem permissão para:</strong>
-        <ul class="nota-limites__lista">
-          <li>Ver ou alterar palavras-passe</li>
-          <li>Modificar emails ou contactos</li>
-          <li>Entrar na sessão de outros utilizadores</li>
-          <li>Apagar definitivamente contas da plataforma</li>
-        </ul>
-      </aside>
-      <section class="painel"><header class="painel__cabecalho"><h2>Fila de análise</h2><span class="badge badge--suave" data-total-contas>0 contas</span></header><div class="painel__corpo painel__corpo--sem-padding"><div class="tabela-responsiva"><table class="tabela"><thead><tr><th>Conta</th><th>Risco</th><th>Motivo</th><th>Estado</th><th>Acções</th></tr></thead><tbody data-lista-contas></tbody></table></div></div></section>
+    <main class="app-conteudo" id="conteudo">
+      <header class="cabeca-pagina"><h1>Utilizadores</h1></header>
+      <div class="vista" data-vista="utilizadores"><p class="caixa caixa__vazio">A carregar…</p></div>
     </main>
   </div>
-  <dialog class="dialogo" data-dialogo-moderacao><form class="formulario" method="dialog" data-formulario-moderacao><header><div><span class="sobretitulo">Controlo de acesso</span><h2 data-dialogo-titulo>Confirmar acção</h2></div><button class="dialogo__fechar" type="button" data-fechar-dialogo aria-label="Fechar">×</button></header><p data-dialogo-descricao></p><div class="formulario__grupo"><label for="motivo-conta">Justificação obrigatória</label><textarea id="motivo-conta" name="motivo" minlength="12" maxlength="240" required placeholder="Descreve os indícios que sustentam a decisão."></textarea><span class="formulario__erro" data-erro-dialogo></span></div><div class="formulario__accoes"><button class="botao botao--secundario" type="button" data-fechar-dialogo>Cancelar</button><button class="botao botao--primario" type="submit">Confirmar</button></div></form></dialog>
-  <script src="../../assets/js/dados-demo.js"></script><script src="../../assets/js/repositorio-local.js"></script><script src="../../assets/js/servicos-hub.js"></script><script src="../../assets/js/session-demo.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/navigation.js"></script><script src="../../assets/js/admin.js"></script>
+  <script src="../../assets/js/dados-demo.js"></script>
+  <script src="../../assets/js/repositorio-local.js"></script>
+  <script src="../../assets/js/servicos-hub.js"></script>
+  <script src="../../assets/js/session-demo.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/navigation.js"></script>
 </body>
 </html>

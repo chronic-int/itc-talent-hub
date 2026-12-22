@@ -355,6 +355,7 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/movemaputo",
       demonstracao: "https://example.com/movemaputo/demo",
       visual: "movimento",
+      visualizacoes: 248,
       destaque: true,
       estadoModeracao: "Publicado"
     },
@@ -376,6 +377,7 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/stockflow",
       demonstracao: "https://example.com/stockflow/demo",
       visual: "dados",
+      visualizacoes: 96,
       destaque: true,
       estadoModeracao: "Publicado"
     },
@@ -397,6 +399,7 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/campus-link",
       demonstracao: "https://example.com/campus-link/demo",
       visual: "rede",
+      visualizacoes: 131,
       destaque: true,
       estadoModeracao: "Publicado"
     },
@@ -418,6 +421,7 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/energia-clara",
       demonstracao: "https://example.com/energia-clara/demo",
       visual: "energia",
+      visualizacoes: 74,
       destaque: true,
       estadoModeracao: "Publicado"
     },
@@ -439,6 +443,7 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/netwatch-lab",
       demonstracao: "https://example.com/netwatch-lab/demo",
       visual: "rede",
+      visualizacoes: 58,
       destaque: false,
       estadoModeracao: "Publicado"
     },
@@ -460,6 +465,7 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/fila-zero",
       demonstracao: "https://example.com/fila-zero/demo",
       visual: "movimento",
+      visualizacoes: 112,
       destaque: false,
       estadoModeracao: "Publicado"
     },
@@ -481,6 +487,7 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/bolsa-itc",
       demonstracao: "https://example.com/bolsa-itc/demo",
       visual: "dados",
+      visualizacoes: 87,
       destaque: false,
       estadoModeracao: "Publicado"
     },
@@ -502,6 +509,7 @@ window.dadosDemonstracao = Object.freeze({
       repositorio: "https://example.com/oficina-segura",
       demonstracao: "https://example.com/oficina-segura/demo",
       visual: "energia",
+      visualizacoes: 65,
       destaque: false,
       estadoModeracao: "Publicado"
     }
@@ -716,6 +724,21 @@ window.dadosDemonstracao = Object.freeze({
       historicoEstados: [
         { estado: "Enviada", data: "2026-11-13", nota: "Candidatura submetida." }
       ]
+    },
+    {
+      id: 7,
+      oportunidadeId: 1,
+      talentoId: 5,
+      titulo: "Estágio em Desenvolvimento Web",
+      empresa: "MobiTech",
+      mensagem: "Construo painéis claros para problemas do dia-a-dia e quero crescer numa equipa web.",
+      compatibilidade: 70,
+      estado: "Enviada",
+      data: "2026-11-15",
+      actualizadaEm: "2026-11-15",
+      historicoEstados: [
+        { estado: "Enviada", data: "2026-11-15", nota: "Candidatura submetida pelo talento." }
+      ]
     }
   ],
   favoritos: [
@@ -879,10 +902,47 @@ window.dadosDemonstracao = Object.freeze({
     { id: "talento-edson", nome: "Edson Cossa", tipo: "Talento", iniciais: "EC", risco: "Baixo", motivo: "Conta pré-registada a aguardar activação de talento", estado: "Activa", sinalizadaEm: "2026-11-12" },
     { id: "empresa-teste-4", nome: "Empresa Teste 4", tipo: "Empresa", iniciais: "E4", risco: "Elevado", motivo: "Oportunidades duplicadas sem validação institucional", estado: "Suspensa temporariamente", sinalizadaEm: "2026-11-10" }
   ],
+  // Documentos que cada vaga pede na candidatura (o CV é sempre pedido).
+  documentosPorOportunidade: {
+    1: ["CV", "Declaração de matrícula"],
+    2: ["CV"],
+    3: ["CV"],
+    4: ["CV", "Certificado de notas"],
+    5: ["CV", "Carta de recomendação"],
+    6: ["CV", "Declaração de matrícula"]
+  },
+  // Contas da comunidade sem acesso demonstrativo (não têm palavra-passe): servem a administração.
+  contasComunidade: [
+    { id: "talento-nadia", perfilId: 3, tipo: "talento", nome: "Nádia Bila", iniciais: "NB", funcao: "Talento · Gestão de Sistemas", email: "nadia.bila@demo.itc.local", estado: "Activa", activada: true },
+    { id: "talento-celso", perfilId: 4, tipo: "talento", nome: "Celso Mbanze", iniciais: "CM", funcao: "Talento · Programação de Sistemas", email: "celso.mbanze@demo.itc.local", estado: "Activa", activada: true },
+    { id: "talento-lidia", perfilId: 5, tipo: "talento", nome: "Lídia Matola", iniciais: "LM", funcao: "Talento · Telecomunicações", email: "lidia.matola@demo.itc.local", estado: "Activa", activada: true },
+    { id: "talento-tomas", perfilId: 6, tipo: "talento", nome: "Tomás Macuácua", iniciais: "TM", funcao: "Talento · Redes de Computadores", email: "tomas.macuacua@demo.itc.local", estado: "Activa", activada: true },
+    { id: "talento-nova-17", perfilId: null, tipo: "talento", nome: "Conta Nova 17", iniciais: "CN", funcao: "Talento · registo recente", email: "nova17@exemplo.co.mz", estado: "Sinalizada", activada: true },
+    { id: "empresa-conecta", perfilId: 2, tipo: "empresa", nome: "Conecta Moçambique", iniciais: "CM", funcao: "Empresa · Telecomunicações", email: "rh@conecta.demo.local", estado: "Activa", activada: true },
+    { id: "empresa-bluewave", perfilId: 3, tipo: "empresa", nome: "BlueWave Systems", iniciais: "BW", funcao: "Empresa · Sistemas", email: "rh@bluewave.demo.local", estado: "Activa", activada: true },
+    { id: "empresa-teste-4", perfilId: 4, tipo: "empresa", nome: "Empresa Teste 4", iniciais: "E4", funcao: "Empresa · registo por aprovar", email: "teste4@exemplo.co.mz", estado: "Activa", activada: true }
+  ],
+  // Publicações do feed. Autores identificados por tipo e id; "instituto" é a conta da Administração ITC.
+  publicacoes: [
+    { id: 1, autorTipo: "empresa", autorId: 1, tipo: "Vaga", texto: "Abrimos um estágio em Desenvolvimento Web em Maputo. Mostrem-nos projectos vossos!", criadaEm: "2026-11-15 08:10", gostosBase: 14, oportunidadeId: 1, comentarios: [{ id: 1, autorTipo: "talento", autorId: 4, texto: "É possível fazer em regime híbrido?", criadoEm: "2026-11-15 09:02" }] },
+    { id: 2, autorTipo: "talento", autorId: 3, tipo: "Conquista", texto: "Terminei o meu primeiro painel de dados com informação de bolsas de estudo.", criadaEm: "2026-11-14 18:20", gostosBase: 31, ilustracao: "grafico", comentarios: [] },
+    { id: 3, autorTipo: "instituto", autorId: 1, tipo: "Evento", texto: "Feira de projectos aberta a estudantes e empresas.", criadaEm: "2026-11-14 11:00", gostosBase: 40, evento: { nome: "Feira de projectos ITC", data: "2027-01-22" }, comentarios: [] },
+    { id: 4, autorTipo: "talento", autorId: 4, tipo: "Pergunta", texto: "O que querem aprender na próxima sessão do clube?", criadaEm: "2026-11-13 16:45", gostosBase: 9, sondagem: { opcoes: [{ texto: "Git e GitHub", votosBase: 12 }, { texto: "Bases de dados", votosBase: 8 }] }, comentarios: [] },
+    { id: 5, autorTipo: "talento", autorId: 1, tipo: "Projecto", texto: "O MoveMaputo já mostra rotas e paragens. Procuro opiniões sobre o mapa.", criadaEm: "2026-11-12 10:30", gostosBase: 22, ilustracao: "mapa", projectoId: 1, comentarios: [] }
+  ],
+  // Sessões abertas no momento (dados fictícios) para a área de acessos do administrador.
+  sessoesActivas: [
+    { id: 1, utilizadorId: "admin-demo", nome: "Administração ITC", dispositivo: "Chrome · Windows · Maputo", inicio: "agora", suspeita: false },
+    { id: 2, utilizadorId: "empresa-demo", nome: "MobiTech", dispositivo: "Edge · Windows · Matola", inicio: "há 20 min", suspeita: false },
+    { id: 3, utilizadorId: "talento-nova-17", nome: "Conta Nova 17", dispositivo: "Android · origem desconhecida", inicio: "há 5 min", suspeita: true }
+  ],
   logsAuditoria: [
-    { id: 1, data: "2026-11-14 10:42", administrador: "Administração ITC", accao: "Projecto analisado", alvo: "Projecto #7 (Bolsa ITC)", resultado: "Sucesso", motivo: "Verificação de ligações concluída", estadoAnterior: "Em revisão", estadoNovo: "Publicado" },
-    { id: 2, data: "2026-11-12 09:18", administrador: "Administração ITC", accao: "Conta sinalizada", alvo: "Empresa Teste 4", resultado: "Sucesso", motivo: "Oportunidades duplicadas reportadas", estadoAnterior: "Activa", estadoNovo: "Suspensa temporariamente" },
-    { id: 3, data: "2026-11-11 16:05", administrador: "Administração ITC", accao: "Empresa aprovada", alvo: "MobiTech", resultado: "Sucesso", motivo: "Documentação demonstrativa validada", estadoAnterior: "Pendente", estadoNovo: "Aprovada" },
-    { id: 4, data: "2026-11-10 14:24", administrador: "Administração ITC", accao: "Tentativa sem motivo", alvo: "Projecto #8", resultado: "Bloqueada", motivo: "Justificação obrigatória", estadoAnterior: "Publicado", estadoNovo: "Publicado" }
+    { id: 1, data: "2026-11-14 10:42", administrador: "Administração ITC", accao: "Projecto analisado", alvo: "Projecto #7 (Bolsa ITC)", resultado: "Sucesso", motivo: "Verificação de ligações concluída", estadoAnterior: "Em revisão", estadoNovo: "Publicado", categoria: "Conteúdo" },
+    { id: 2, data: "2026-11-12 09:18", administrador: "Administração ITC", accao: "Conta sinalizada", alvo: "Empresa Teste 4", resultado: "Sucesso", motivo: "Oportunidades duplicadas reportadas", estadoAnterior: "Activa", estadoNovo: "Suspensa temporariamente", categoria: "Administração" },
+    { id: 3, data: "2026-11-11 16:05", administrador: "Administração ITC", accao: "Empresa aprovada", alvo: "MobiTech", resultado: "Sucesso", motivo: "Documentação demonstrativa validada", estadoAnterior: "Pendente", estadoNovo: "Aprovada", categoria: "Administração" },
+    { id: 4, data: "2026-11-10 14:24", administrador: "Administração ITC", accao: "Tentativa sem motivo", alvo: "Projecto #8", resultado: "Bloqueada", motivo: "Justificação obrigatória", estadoAnterior: "Publicado", estadoNovo: "Publicado", categoria: "Administração" },
+    { id: 5, data: "2026-11-15 09:41", actor: "sistema", accao: "Bloqueio após 5 tentativas falhadas", alvo: "nova17@exemplo.co.mz", resultado: "Bloqueada", categoria: "Segurança" },
+    { id: 6, data: "2026-11-15 09:12", actor: "MobiTech", accao: "Publicou a vaga", alvo: "Estágio em Análise de Dados", resultado: "Sucesso", categoria: "Conteúdo" },
+    { id: 7, data: "2026-11-15 08:55", actor: "Administração ITC", accao: "Iniciou sessão", alvo: "Painel de administração", resultado: "Sucesso", categoria: "Acesso" }
   ]
 });

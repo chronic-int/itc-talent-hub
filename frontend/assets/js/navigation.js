@@ -253,4 +253,5 @@
     actualizarItemActivo(evento.detail?.area);
     actualizarContadores();
   });
+  document.addEventListener("dados:alterados", actualizarContadores);
 })();
