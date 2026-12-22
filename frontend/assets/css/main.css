@@ -2,6 +2,16 @@
    ITC TALENT HUB — IDENTIDADE VISUAL INSTITUCIONAL
    ========================================================================== */
 
+/* Archivo só nos títulos das áreas autenticadas (protótipo aprovado); o resto usa Inter. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("../fonts/archivo-latin-standard-normal.woff2") format("woff2");
+}
+
 :root {
   color-scheme: light;
 
@@ -34,7 +44,7 @@
   --publico-texto-suave: #586780;
   --publico-linha: #D6DFEE;
 
-  --dashboard-bg: #E9EEF7;
+  --dashboard-bg: #F4F5F8;
   --dashboard-card: #FFFFFF;
   --dashboard-card-cabecalho: #F3F6FC;
   --dashboard-card-hover: #F5F7FC;
@@ -43,8 +53,16 @@
   --dashboard-texto-titulo: #221E1E;
   --dashboard-texto-corpo: #3E4C63;
   --dashboard-texto-suave: #586780;
-  --dashboard-sidebar-bg: #293B78;
-  --dashboard-sidebar-item-hover: #1E2D60;
+  /* Barra lateral azul-escura aprovada no plano dos dashboards (Fase 1). */
+  --dashboard-sidebar-bg: #0B1B2E;
+  --dashboard-sidebar-item-hover: #152A47;
+  --dashboard-sidebar-item-activo: #364C93;
+  --dashboard-sidebar-linha: #1D3558;
+  --dashboard-sidebar-texto: #C9D6EA;
+  --dashboard-sidebar-rotulo: #8EA6C9;
+  --dashboard-sidebar-contador: #73B4FF;
+  --dashboard-largura-sidebar: 248px;
+  --dashboard-largura-sidebar-encolhida: 76px;
 
   /* Cores semânticas preservadas para comunicar estado. */
   --sucesso: #10B981;
@@ -68,6 +86,7 @@
 
   /* --- 8. TIPOGRAFIA & GEOMETRIA --- */
   --fonte-principal: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fonte-titulos: "Archivo", "Inter", sans-serif;
   --raio-pequeno: 10px;
   --raio-medio: 14px;
   --raio-grande: 18px;
@@ -974,11 +993,11 @@ textarea {
 
 .app-shell {
   min-height: 100vh;
-  padding-left: 270px;
+  padding-left: var(--dashboard-largura-sidebar);
   transition: padding var(--transicao);
 }
 
-/* Sidebar institucional */
+/* Barra lateral dos dashboards */
 
 .sidebar {
   position: fixed;
@@ -987,19 +1006,32 @@ textarea {
   left: 0;
   z-index: 200;
   display: flex;
-  width: 270px;
-  padding: 24px 18px;
+  width: var(--dashboard-largura-sidebar);
+  padding: 16px 12px;
   flex-direction: column;
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 4px;
   background: var(--dashboard-sidebar-bg);
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+  color: var(--dashboard-sidebar-texto);
+  transition: width var(--transicao);
 }
 
 .sidebar__cabecalho {
   display: flex;
-  margin-bottom: 24px;
+  margin-bottom: 8px;
+  padding: 0 4px;
   align-items: center;
   justify-content: space-between;
+}
+
+.sidebar .marca {
+  gap: 10px;
+}
+
+.sidebar .marca__logotipo {
+  width: 58px;
+  height: 28px;
+  object-fit: contain;
+  flex: none;
 }
 
 .sidebar__fechar {
@@ -1014,124 +1046,215 @@ textarea {
   font-size: 1.2rem;
 }
 
+.sidebar__fechar:hover,
+.sidebar__fechar:focus-visible {
+  background: var(--dashboard-sidebar-item-hover);
+}
+
 .sidebar__navegacao {
   display: flex;
+  min-height: 0;
   flex: 1;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   overflow-y: auto;
 }
 
 .sidebar__rotulo {
-  margin: 16px 0 6px;
+  margin: 14px 0 4px;
   padding-left: 12px;
-  color: #DDE4F4;
-  font-size: 0.68rem;
-  font-weight: 750;
+  color: var(--dashboard-sidebar-rotulo);
+  font-size: 0.7rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .sidebar__rotulo:first-child {
-  margin-top: 0;
+  margin-top: 4px;
 }
 
-.sidebar__item {
+.sidebar__item,
+.sidebar__encolher {
   display: flex;
-  min-height: 42px;
-  padding: 8px 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
   align-items: center;
-  gap: 12px;
-  border-radius: 10px;
-  color: #E2E7F4;
-  font-size: 0.88rem;
+  gap: 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dashboard-sidebar-texto);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
   font-weight: 600;
-  transition: all var(--transicao);
-  border: 1px solid transparent;
+  text-align: left;
+  white-space: nowrap;
+  transition: background var(--transicao), color var(--transicao);
 }
 
-.sidebar__item:hover {
+.sidebar__item:hover,
+.sidebar__encolher:hover {
   background: var(--dashboard-sidebar-item-hover);
   color: #FFFFFF;
 }
 
-/* Item activo realçado sobre o azul institucional */
-.sidebar__item.activo,
-.sidebar a[aria-current="page"] {
-  background: rgba(255, 255, 255, 0.13);
-  color: #FFFFFF;
-  border-left: 3px solid #FFFFFF;
-  padding-left: 10px;
+.sidebar__item:focus-visible,
+.sidebar__encolher:focus-visible,
+.sidebar .marca:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
 }
 
-.sidebar__item .icone-linha {
+.sidebar__item.activo,
+.sidebar a[aria-current="page"] {
+  background: var(--dashboard-sidebar-item-activo);
+  color: #FFFFFF;
+}
+
+.sidebar__item .icone-linha,
+.sidebar__encolher .icone-linha {
+  position: relative;
   display: inline-flex;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  color: #DDE4F4;
-  transition: color var(--transicao);
 }
 
-.sidebar__item:hover .icone-linha {
-  color: #FFFFFF;
-}
-
-.sidebar__item.activo .icone-linha {
-  color: #FFFFFF;
-}
-
-.sidebar__item .icone-linha svg {
+.sidebar__item .icone-linha svg,
+.sidebar__encolher .icone-linha svg {
+  display: block;
   width: 18px;
   height: 18px;
-  display: block;
 }
 
 .sidebar__item-texto {
   flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar__contador {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: var(--raio-pill);
+  background: var(--dashboard-sidebar-contador);
+  color: var(--dashboard-sidebar-bg);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sidebar__encolher {
+  margin-top: 8px;
 }
 
 .sidebar__utilizador {
   display: flex;
-  margin-top: auto;
-  padding: 12px 14px;
+  margin-top: 4px;
+  padding: 12px 6px 0;
   align-items: center;
-  gap: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--raio-medio);
-  background: rgba(255, 255, 255, 0.03);
+  gap: 10px;
+  border-top: 1px solid var(--dashboard-sidebar-linha);
+}
+
+.sidebar__utilizador .avatar {
+  flex: none;
+  background: var(--dashboard-sidebar-item-activo);
+  color: #FFFFFF;
+}
+
+.sidebar__utilizador-texto {
+  min-width: 0;
 }
 
 .sidebar__utilizador strong {
   display: block;
+  overflow: hidden;
   color: #FFFFFF;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .sidebar__utilizador small {
   display: block;
-  color: #DDE4F4;
-  font-size: 0.72rem;
+  color: var(--dashboard-sidebar-rotulo);
+  font-size: 0.75rem;
 }
 
-.sidebar__utilizador button {
-  width: 32px;
-  height: 32px;
-  margin-left: auto;
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
-  background: transparent;
-  color: #DDE4F4;
-  font-size: 1.1rem;
-  transition: all var(--transicao);
+@media (max-width: 900px) {
+  /* Em ecrãs estreitos a barra lateral abre por cima do conteúdo; encolher não se aplica. */
+  .sidebar__encolher {
+    display: none;
+  }
 }
 
-.sidebar__utilizador button:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+/* Menu encolhido: só ícones. O texto fica disponível para leitores de ecrã. */
+@media (min-width: 901px) {
+  .app-shell--menu-encolhido {
+    padding-left: var(--dashboard-largura-sidebar-encolhida);
+  }
+
+  .app-shell--menu-encolhido .sidebar {
+    width: var(--dashboard-largura-sidebar-encolhida);
+  }
+
+  .app-shell--menu-encolhido .sidebar__item,
+  .app-shell--menu-encolhido .sidebar__encolher {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .app-shell--menu-encolhido .sidebar__rotulo {
+    height: 1px;
+    margin: 10px 8px;
+    padding: 0;
+    overflow: hidden;
+    background: var(--dashboard-sidebar-linha);
+    color: transparent;
+  }
+
+  .app-shell--menu-encolhido .sidebar__item-texto,
+  .app-shell--menu-encolhido .marca__texto,
+  .app-shell--menu-encolhido .sidebar__utilizador-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .app-shell--menu-encolhido .sidebar__contador {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    min-width: 16px;
+    padding: 0 4px;
+    font-size: 0.62rem;
+  }
+
+  .app-shell--menu-encolhido .sidebar__item {
+    position: relative;
+  }
+
+  .app-shell--menu-encolhido .sidebar__encolher .icone-linha {
+    transform: scaleX(-1);
+  }
+
+  .app-shell--menu-encolhido .sidebar__utilizador {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .app-shell--menu-encolhido .sidebar__cabecalho {
+    justify-content: center;
+  }
 }
 
 /* TOP HEADER DO DASHBOARD */
@@ -1141,8 +1264,8 @@ textarea {
   top: 0;
   z-index: 100;
   display: flex;
-  min-height: 68px;
-  padding: 12px 32px;
+  min-height: 58px;
+  padding: 10px 16px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -1156,10 +1279,6 @@ textarea {
   align-items: center;
   gap: 12px;
   flex: 1;
-}
-
-.app-cabecalho__titulo {
-  display: none;
 }
 
 .app-cabecalho__menu {
@@ -1216,7 +1335,7 @@ textarea {
 }
 
 .app-conteudo {
-  padding: 34px 32px 64px;
+  padding: 20px 24px 40px;
   background-color: var(--dashboard-bg);
 }
 

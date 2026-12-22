@@ -65,7 +65,7 @@ Manter o projecto concentrado no fluxo de empregabilidade e portfólios digitais
 - as permissões do cliente não substituem autorização no servidor;
 - não está incluída alteração à estrutura da base de dados.
 
-Feed/comunidade, mentoria, chat, notificações em tempo real, recomendações automáticas, videoconferência, aplicação móvel nativa e integração com sistemas académicos do ITC ficam fora do âmbito actual.
+Mentoria, chat, notificações em tempo real, recomendações automáticas, videoconferência, aplicação móvel nativa e integração com sistemas académicos do ITC ficam fora do âmbito actual.
 
 ## Fluxo de aceitação principal
 

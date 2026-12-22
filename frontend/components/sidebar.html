@@ -1,7 +1,7 @@
 <aside class="sidebar" id="sidebar-aplicacao" aria-label="Navegação da área pessoal">
   <div class="sidebar__cabecalho">
-    <a class="marca marca--compacta" href="{{ROOT}}/pages/index.html" aria-label="ITC Talent Hub - Área autenticada" data-sidebar-marca>
-      <img class="marca__logotipo" src="{{ROOT}}/assets/images/logo-itc-oficial.png" alt="ITC" width="252" height="94">
+    <a class="marca" href="{{ROOT}}/pages/index.html" aria-label="ITC Talent Hub - Área autenticada" data-sidebar-marca>
+      <img class="marca__logotipo" src="{{ROOT}}/assets/images/logo-itc-sobre-azul.png" alt="ITC" width="149" height="72">
       <span class="marca__texto"><strong>Talent Hub</strong></span>
     </a>
     <button class="sidebar__fechar" type="button" data-fechar-sidebar aria-label="Fechar menu">×</button>
@@ -9,12 +9,16 @@
 
   <nav class="sidebar__navegacao" aria-label="Área autenticada" data-navegacao-perfil></nav>
 
+  <button class="sidebar__encolher" type="button" aria-pressed="false" data-encolher-menu>
+    <span class="icone-linha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5"/><path d="M18 17l-5-5 5-5"/></svg></span>
+    <span class="sidebar__item-texto">Encolher menu</span>
+  </button>
+
   <div class="sidebar__utilizador">
     <span class="avatar avatar--pequeno" aria-hidden="true" data-sidebar-iniciais>--</span>
-    <span>
+    <span class="sidebar__utilizador-texto">
       <strong data-sidebar-nome>Utilizador</strong>
       <small data-sidebar-funcao>Perfil demonstrativo</small>
     </span>
-    <button type="button" aria-label="Terminar sessão" data-terminar-sessao>↗</button>
   </div>
 </aside>

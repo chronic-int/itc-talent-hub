@@ -251,87 +251,6 @@
     fundo?.addEventListener("click", () => alternar(false));
   }
 
-  function configurarFolhasMoveis() {
-    if (corpo.dataset.folhasMoveisConfiguradas === "true") {
-      return;
-    }
-
-    corpo.dataset.folhasMoveisConfiguradas = "true";
-    let accionadorActual = null;
-
-    function obterFolha(nome) {
-      return seleccionar(`[data-folha-movel='${nome}']`);
-    }
-
-    function fecharFolha(folha) {
-      if (!folha || folha.hidden) return;
-      folha.classList.remove("folha-movel--aberta");
-      corpo.classList.remove("folha-movel-aberta");
-      seleccionarTodos("[data-abrir-folha]").forEach((botao) => botao.setAttribute("aria-expanded", "false"));
-      window.setTimeout(() => {
-        folha.hidden = true;
-        accionadorActual?.focus();
-        accionadorActual = null;
-      }, 210);
-    }
-
-    function abrirFolha(nome, accionador) {
-      const folha = obterFolha(nome);
-      if (!folha) return;
-      accionadorActual = accionador;
-      folha.hidden = false;
-      corpo.classList.add("folha-movel-aberta");
-      accionador?.setAttribute("aria-expanded", "true");
-      window.requestAnimationFrame(() => {
-        folha.classList.add("folha-movel--aberta");
-        seleccionar(".folha-movel__fechar", folha)?.focus();
-      });
-    }
-
-    document.addEventListener("click", (evento) => {
-      const abrir = evento.target.closest("[data-abrir-folha]");
-      if (abrir) {
-        evento.preventDefault();
-        abrirFolha(abrir.dataset.abrirFolha, abrir);
-        return;
-      }
-
-      const fechar = evento.target.closest("[data-fechar-folha]");
-      if (fechar) {
-        fecharFolha(fechar.closest("[data-folha-movel]"));
-        return;
-      }
-
-      const ligacao = evento.target.closest("[data-folha-movel] a");
-      if (ligacao) fecharFolha(ligacao.closest("[data-folha-movel]"));
-    });
-
-    document.addEventListener("keydown", (evento) => {
-      const folha = seleccionar(".folha-movel--aberta");
-      if (!folha) return;
-
-      if (evento.key === "Escape") {
-        evento.preventDefault();
-        fecharFolha(folha);
-        return;
-      }
-
-      if (evento.key !== "Tab") return;
-      const focaveis = seleccionarTodos("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])", folha)
-        .filter((elemento) => elemento.tabIndex >= 0 && !elemento.hidden && elemento.getClientRects().length > 0);
-      if (!focaveis.length) return;
-      const primeiro = focaveis[0];
-      const ultimo = focaveis[focaveis.length - 1];
-      if (evento.shiftKey && document.activeElement === primeiro) {
-        evento.preventDefault();
-        ultimo.focus();
-      } else if (!evento.shiftKey && document.activeElement === ultimo) {
-        evento.preventDefault();
-        primeiro.focus();
-      }
-    });
-  }
-
   function revelarElementos(contexto = document) {
     const elementos = [];
     if (contexto instanceof Element && contexto.matches("[data-revelar]")) elementos.push(contexto);
@@ -376,69 +295,66 @@
     });
   }
 
-  // --- NOTIFICAÇÕES PERSISTENTES NO CABEÇALHO AUTENTICADO ---
+  // --- CABEÇALHO AUTENTICADO: NOTIFICAÇÕES, PESQUISA NA PÁGINA E SAIR ---
 
-  function construirDialogoNotificacoes() {
-    let dialogo = seleccionar("[data-dialogo-notificacoes]");
-    if (dialogo) return dialogo;
+  function construirPainelNotificacoes(cabecalho) {
+    let painel = seleccionar("[data-painel-notificacoes]");
+    if (painel) return painel;
 
-    dialogo = document.createElement("dialog");
-    dialogo.className = "dialogo";
-    dialogo.dataset.dialogoNotificacoes = "true";
-    dialogo.setAttribute("aria-labelledby", "titulo-dialogo-notificacoes");
+    painel = document.createElement("section");
+    painel.className = "painel-notificacoes";
+    painel.id = "painel-notificacoes";
+    painel.dataset.painelNotificacoes = "true";
+    painel.setAttribute("aria-labelledby", "titulo-painel-notificacoes");
+    painel.hidden = true;
 
-    const caixa = document.createElement("div");
-    caixa.className = "dialogo__corpo";
+    const topo = document.createElement("header");
+    topo.className = "painel-notificacoes__topo";
+    const titulo = document.createElement("h2");
+    titulo.id = "titulo-painel-notificacoes";
+    titulo.textContent = "Notificações";
 
-    const header = document.createElement("header");
-    const titDiv = document.createElement("div");
-    const sobre = document.createElement("span");
-    sobre.className = "sobretitulo";
-    sobre.textContent = "Centro de alertas";
-    const h2 = document.createElement("h2");
-    h2.id = "titulo-dialogo-notificacoes";
-    h2.textContent = "Notificações";
-    titDiv.append(sobre, h2);
-
-    const fechar = document.createElement("button");
-    fechar.type = "button";
-    fechar.className = "dialogo__fechar";
-    fechar.setAttribute("aria-label", "Fechar notificações");
-    fechar.textContent = "×";
-    fechar.addEventListener("click", () => dialogo.close());
-    header.append(titDiv, fechar);
-
-    const lista = document.createElement("div");
-    lista.className = "notificacoes-lista";
-    lista.dataset.listaNotificacoes = "true";
-
-    const rodape = document.createElement("div");
-    rodape.className = "formulario__accoes";
     const marcarTodas = document.createElement("button");
     marcarTodas.type = "button";
-    marcarTodas.className = "botao botao--secundario botao--pequeno";
+    marcarTodas.className = "botao botao--texto botao--pequeno";
     marcarTodas.textContent = "Marcar todas como lidas";
     marcarTodas.dataset.marcarTodasNotificacoes = "true";
     marcarTodas.addEventListener("click", () => {
       const sessao = window.ITCSessaoDemo?.obterSessao();
       if (!sessao || !servicos()) return;
       servicos().marcarTodasNotificacoesLidas(sessao);
-      renderizarNotificacoesDialogo();
+      renderizarNotificacoes();
       actualizarBadgeNotificacoes();
       mostrarToast("Todas as notificações foram marcadas como lidas.");
     });
+    topo.append(titulo, marcarTodas);
 
-    const fecharBtn = document.createElement("button");
-    fecharBtn.type = "button";
-    fecharBtn.className = "botao botao--primario botao--pequeno";
-    fecharBtn.textContent = "Fechar";
-    fecharBtn.addEventListener("click", () => dialogo.close());
+    const lista = document.createElement("div");
+    lista.className = "notificacoes-lista";
+    lista.dataset.listaNotificacoes = "true";
 
-    rodape.append(marcarTodas, fecharBtn);
-    caixa.append(header, lista, rodape);
-    dialogo.append(caixa);
-    document.body.append(dialogo);
-    return dialogo;
+    painel.append(topo, lista);
+    cabecalho.append(painel);
+    return painel;
+  }
+
+  function fecharNotificacoes({ devolverFoco = false } = {}) {
+    const painel = seleccionar("[data-painel-notificacoes]");
+    const botao = seleccionar("[data-abrir-notificacoes]");
+    if (!painel || painel.hidden) return;
+    painel.hidden = true;
+    botao?.setAttribute("aria-expanded", "false");
+    if (devolverFoco) botao?.focus();
+  }
+
+  function abrirNotificacoes() {
+    const cabecalho = seleccionar(".app-cabecalho");
+    const botao = seleccionar("[data-abrir-notificacoes]");
+    if (!cabecalho || !botao) return;
+    const painel = construirPainelNotificacoes(cabecalho);
+    renderizarNotificacoes();
+    painel.hidden = false;
+    botao.setAttribute("aria-expanded", "true");
   }
 
   function resolverLigacaoNotificacao(sessao, ligacao) {
@@ -466,25 +382,26 @@
     return "";
   }
 
-  function renderizarNotificacoesDialogo() {
+  function renderizarNotificacoes() {
     const lista = seleccionar("[data-lista-notificacoes]");
     const sessao = window.ITCSessaoDemo?.obterSessao();
     if (!lista || !sessao || !servicos()) return;
 
     const notificacoes = servicos().listarNotificacoes(sessao);
+    const marcarTodas = seleccionar("[data-marcar-todas-notificacoes]");
+    if (marcarTodas) marcarTodas.hidden = !notificacoes.some((notif) => !notif.lida);
+
     if (!notificacoes.length) {
-      const vazio = document.createElement("div");
-      vazio.className = "estado-vazio estado-vazio--compacto";
-      const p = document.createElement("p");
-      p.textContent = "Sem notificações de momento.";
-      vazio.append(p);
+      const vazio = document.createElement("p");
+      vazio.className = "painel-notificacoes__vazio";
+      vazio.textContent = "Sem notificações. Quando algo mudar, aparece aqui.";
       lista.replaceChildren(vazio);
       return;
     }
 
     const itens = notificacoes.map((notif) => {
-      const card = document.createElement("article");
-      card.className = `notificacao-item ${notif.lida ? "" : "notificacao-item--nao-lida"}`.trim();
+      const item = document.createElement("article");
+      item.className = `notificacao-item ${notif.lida ? "" : "notificacao-item--nao-lida"}`.trim();
 
       const topo = document.createElement("div");
       topo.className = "notificacao-item__topo";
@@ -494,8 +411,8 @@
       data.textContent = notif.criadaEm;
       topo.append(titulo, data);
 
-      const msg = document.createElement("p");
-      msg.textContent = notif.mensagem;
+      const mensagem = document.createElement("p");
+      mensagem.textContent = notif.mensagem;
 
       const accoes = document.createElement("div");
       accoes.className = "notificacao-item__accoes";
@@ -509,7 +426,7 @@
         abrir.addEventListener("click", () => {
           servicos().marcarNotificacaoLida(sessao, notif.id);
           actualizarBadgeNotificacoes();
-          seleccionar("[data-dialogo-notificacoes]")?.close();
+          fecharNotificacoes();
         });
         accoes.append(abrir);
       } else {
@@ -523,19 +440,19 @@
         marcar.textContent = "Marcar lida";
         marcar.addEventListener("click", () => {
           servicos().marcarNotificacaoLida(sessao, notif.id);
-          renderizarNotificacoesDialogo();
+          renderizarNotificacoes();
           actualizarBadgeNotificacoes();
         });
         accoes.append(marcar);
       } else {
-        const lidaBadge = document.createElement("span");
-        lidaBadge.className = "texto-pequeno";
-        lidaBadge.textContent = "Lida";
-        accoes.append(lidaBadge);
+        const lida = document.createElement("span");
+        lida.className = "texto-pequeno";
+        lida.textContent = "Lida";
+        accoes.append(lida);
       }
 
-      card.append(topo, msg, accoes);
-      return card;
+      item.append(topo, mensagem, accoes);
+      return item;
     });
 
     lista.replaceChildren(...itens);
@@ -549,6 +466,8 @@
       el.textContent = String(naoLidas);
       el.hidden = naoLidas === 0;
     });
+    const botao = seleccionar("[data-abrir-notificacoes]");
+    botao?.setAttribute("aria-label", naoLidas ? `Notificações, ${naoLidas} por ler` : "Notificações");
   }
 
   function configurarSinoNotificacoes() {
@@ -562,47 +481,112 @@
       botao.type = "button";
       botao.className = "botao-notificacoes";
       botao.dataset.abrirNotificacoes = "true";
-      botao.setAttribute("aria-label", "Abrir notificações");
+      botao.setAttribute("aria-label", "Notificações");
+      botao.setAttribute("aria-expanded", "false");
+      botao.setAttribute("aria-controls", "painel-notificacoes");
+      // Ícone fixo da interface, sem conteúdo introduzido pelo utilizador.
       botao.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
       const contador = document.createElement("span");
       contador.className = "notificacoes-contador";
       contador.dataset.notificacoesContador = "true";
+      contador.setAttribute("aria-hidden", "true");
       contador.hidden = true;
       botao.append(contador);
-      const avatar = accoesCabecalho.querySelector(".avatar");
-      if (avatar) accoesCabecalho.insertBefore(botao, avatar);
-      else accoesCabecalho.append(botao);
+      accoesCabecalho.prepend(botao);
 
       botao.addEventListener("click", () => {
-        const dialogo = construirDialogoNotificacoes();
-        renderizarNotificacoesDialogo();
-        dialogo.showModal();
+        const painel = seleccionar("[data-painel-notificacoes]");
+        if (painel && !painel.hidden) fecharNotificacoes();
+        else abrirNotificacoes();
+      });
+
+      // O painel abre por cima do conteúdo; fecha com Escape ou com um clique fora dele.
+      document.addEventListener("click", (evento) => {
+        const painel = seleccionar("[data-painel-notificacoes]");
+        if (!painel || painel.hidden) return;
+        if (painel.contains(evento.target) || botao.contains(evento.target)) return;
+        fecharNotificacoes();
+      });
+      document.addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape") fecharNotificacoes({ devolverFoco: true });
       });
     }
 
     actualizarBadgeNotificacoes();
   }
 
-  function configurarPesquisaGlobalCabecalho() {
-    const campo = seleccionar(".app-cabecalho .app-pesquisa input[type='search']");
-    if (!campo || campo.disabled || campo.dataset.pesquisaGlobalConfigurada === "true") return;
-    const temFiltroLocal = Object.keys(campo.dataset).some((k) => k.startsWith("pesquisa") || k.startsWith("filtro"));
-    if (temFiltroLocal) return;
+  function configurarBotaoSair() {
+    const accoesCabecalho = seleccionar(".app-cabecalho__accoes");
+    if (!accoesCabecalho || accoesCabecalho.querySelector("[data-terminar-sessao]")) return;
+    const sair = document.createElement("button");
+    sair.type = "button";
+    sair.className = "botao botao--secundario botao--pequeno botao-sair";
+    sair.dataset.terminarSessao = "true";
+    sair.textContent = "Sair";
+    accoesCabecalho.append(sair);
+  }
 
-    campo.dataset.pesquisaGlobalConfigurada = "true";
+  // Selectores dos itens que a pesquisa do cabeçalho filtra dentro da página aberta.
+  const itensPesquisaveis = "[data-pesquisavel], .item-actividade, .cartao, .cartao-atalho, .faixa-numeros__item, tbody tr";
+
+  function normalizarPesquisa(texto) {
+    return String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  function filtrarPagina(termo) {
+    const conteudo = seleccionar("#conteudo");
+    if (!conteudo) return;
+    const procurado = normalizarPesquisa(termo);
+    const itens = seleccionarTodos(itensPesquisaveis, conteudo);
+    let visiveis = 0;
+
+    itens.forEach((item) => {
+      const corresponde = !procurado || normalizarPesquisa(item.textContent).includes(procurado);
+      item.classList.toggle("oculto-pela-pesquisa", !corresponde);
+      if (corresponde) visiveis += 1;
+    });
+
+    let aviso = conteudo.querySelector("[data-aviso-pesquisa]");
+    if (!aviso) {
+      aviso = document.createElement("p");
+      aviso.className = "aviso-pesquisa";
+      aviso.dataset.avisoPesquisa = "true";
+      aviso.setAttribute("role", "status");
+      conteudo.prepend(aviso);
+    }
+
+    if (!procurado) {
+      aviso.hidden = true;
+      aviso.textContent = "";
+    } else if (!itens.length) {
+      aviso.hidden = false;
+      aviso.textContent = "Esta página não tem listas para pesquisar.";
+    } else if (!visiveis) {
+      aviso.hidden = false;
+      aviso.textContent = `Nada encontrado para «${termo.trim()}» nesta página. Limpa a pesquisa para ver tudo.`;
+    } else {
+      aviso.hidden = false;
+      aviso.textContent = `${visiveis} ${visiveis === 1 ? "resultado" : "resultados"} para «${termo.trim()}» nesta página.`;
+    }
+  }
+
+  function configurarPesquisaNaPagina() {
+    const campo = seleccionar(".app-cabecalho .app-pesquisa input[type='search']");
+    if (!campo || campo.dataset.pesquisaConfigurada === "true") return;
+    campo.dataset.pesquisaConfigurada = "true";
+
+    campo.addEventListener("input", () => filtrarPagina(campo.value));
     campo.addEventListener("keydown", (evento) => {
-      if (evento.key !== "Enter") return;
-      const termo = campo.value.trim();
-      if (!termo) return;
-      evento.preventDefault();
-      const sessao = window.ITCSessaoDemo?.obterSessao();
-      if (!sessao) return;
-      const areaDestino = sessao.tipo === "empresa" ? "projectos" : "oportunidades";
-      if (window.ITCAreaAutenticada) {
-        window.ITCAreaAutenticada.navegar(areaDestino, { q: termo });
-      } else {
-        window.location.href = window.ITCSessaoDemo.criarUrlArea(sessao, areaDestino, { q: termo });
+      if (evento.key === "Enter") evento.preventDefault();
+      if (evento.key === "Escape" && campo.value) {
+        evento.stopPropagation();
+        campo.value = "";
+        filtrarPagina("");
       }
+    });
+    document.addEventListener("vista:pronta", () => {
+      campo.value = "";
+      fecharNotificacoes();
     });
   }
 
@@ -616,7 +600,6 @@
     const sessao = moduloSessao.obterSessao();
     const accoesPublicas = seleccionar("[data-accoes-publicas]");
     const accaoSessao = seleccionar("[data-accao-sessao]");
-    const utilizadorFolha = seleccionar("[data-utilizador-folha]");
 
     if (accoesPublicas) {
       accoesPublicas.hidden = Boolean(sessao);
@@ -626,28 +609,18 @@
       accaoSessao.hidden = !sessao;
     }
 
-    if (utilizadorFolha) {
-      utilizadorFolha.hidden = !sessao;
-    }
-
     if (sessao) {
       preencherTexto(document, "[data-navbar-iniciais]", sessao.iniciais);
       definirLigacao(document, "[data-navbar-area]", moduloSessao.criarUrlArea(sessao, moduloSessao.obterUltimaArea(sessao)));
       seleccionarTodos("[data-utilizador-iniciais]").forEach((elemento) => { elemento.textContent = sessao.iniciais; });
-      seleccionarTodos("[data-utilizador-nome]").forEach((elemento) => { elemento.textContent = sessao.nome; });
-      seleccionarTodos("[data-utilizador-funcao]").forEach((elemento) => { elemento.textContent = sessao.funcao; });
-      const avatarCabecalho = seleccionar(".app-cabecalho__accoes .avatar");
-      if (avatarCabecalho) {
-        avatarCabecalho.textContent = sessao.iniciais;
-        avatarCabecalho.setAttribute("aria-label", sessao.nome);
-      }
       const areasPublicas = { projectos: "projectos", oportunidades: "oportunidades" };
       Object.entries(areasPublicas).forEach(([pagina, area]) => {
         const ligacao = seleccionar(`[data-nav='${pagina}']`);
         if (ligacao) ligacao.href = moduloSessao.criarUrlArea(sessao, area);
       });
       configurarSinoNotificacoes();
-      configurarPesquisaGlobalCabecalho();
+      configurarBotaoSair();
+      configurarPesquisaNaPagina();
     }
 
     seleccionarTodos("[data-apenas-sem-sessao]").forEach((elemento) => { elemento.hidden = Boolean(sessao); });
@@ -752,94 +725,69 @@
     }
   }
 
-  function preencherDashboard() {
-    const sessao = window.ITCSessaoDemo?.obterSessao();
-    const nome = seleccionar("[data-talento='nome']");
-    const listaProjectos = seleccionar("[data-lista='dashboard-projectos']");
-    const listaOportunidades = seleccionar("[data-lista='dashboard-oportunidades']");
+  // Números do topo de cada dashboard, calculados a partir dos dados partilhados e identificados por id.
+  function obterNumerosResumo(sessao) {
+    const hub = servicos();
+    if (!hub) return [];
 
-    if (!nome && !listaProjectos && !listaOportunidades) return;
-    if (sessao && sessao.tipo !== "talento") return;
-
-    const talento = (sessao && servicos()?.obterTalentoDaSessao(sessao)) || dados.talentoActual;
-    const projectosTalento = servicos()
-      ? servicos().listarProjectosDoTalento(talento.id)
-      : (dados.projectos || []).filter((item) => item.autor === talento.nome);
-    const candidaturasTalento = servicos()
-      ? servicos().listarCandidaturasDoTalento(talento.id)
-      : (dados.candidaturas || []);
-    const favoritosTalento = servicos()
-      ? servicos().listarFavoritosDoTalento(talento.id)
-      : [];
-    const oportunidadesAbertas = servicos()
-      ? servicos().listarOportunidadesPublicas().filter((o) => (o.estado || "Aberta") === "Aberta")
-      : (dados.oportunidades || []);
-
-    if (nome) {
-      nome.textContent = (talento.nome || sessao?.nome || "Talento").split(" ")[0];
+    if (sessao.tipo === "talento") {
+      const talento = hub.obterTalentoDaSessao(sessao);
+      if (!talento) return [];
+      const candidaturas = hub.listarCandidaturasDoTalento(talento.id);
+      const projectos = hub.listarProjectosDoTalento(talento.id);
+      return [
+        { valor: candidaturas.length, rotulo: candidaturas.length === 1 ? "candidatura" : "candidaturas", area: "candidaturas" },
+        { valor: candidaturas.filter((item) => item.estado === "Entrevista").length, rotulo: "em entrevista", area: "candidaturas" },
+        { valor: `${hub.calcularPercentagemPerfil(talento, projectos.length)}%`, rotulo: "do perfil completo", area: "perfil" },
+        { valor: projectos.length, rotulo: projectos.length === 1 ? "projecto" : "projectos", area: "projectos" },
+        { valor: hub.listarFavoritosDoTalento(talento.id).length, rotulo: "vagas guardadas", area: "oportunidades" }
+      ];
     }
 
-    const percentagem = servicos()
-      ? servicos().calcularPercentagemPerfil(talento, projectosTalento.length)
-      : 84;
-    const metricas = {
-      "perfil-percentagem": `${percentagem}%`,
-      "total-projectos": String(projectosTalento.length).padStart(2, "0"),
-      "total-candidaturas": String(candidaturasTalento.length).padStart(2, "0"),
-      "total-guardadas": String(favoritosTalento.length).padStart(2, "0")
-    };
-    Object.entries(metricas).forEach(([chave, valor]) => {
-      seleccionarAllUpdate(`[data-talento-metrica='${chave}']`, valor);
-    });
-
-    const actividadeEl = seleccionar("[data-talento-actividade]");
-    if (actividadeEl && sessao && servicos()) {
-      const notifs = servicos().listarNotificacoes(sessao).slice(0, 4);
-      if (notifs.length) {
-        actividadeEl.replaceChildren(...notifs.map((n) => {
-          const item = document.createElement("div");
-          item.className = "item-actividade";
-          const icone = document.createElement("span");
-          icone.className = "item-actividade__icone";
-          icone.setAttribute("aria-hidden", "true");
-          icone.textContent = n.lida ? "✓" : "•";
-          const texto = document.createElement("span");
-          const strong = document.createElement("strong");
-          strong.textContent = n.titulo;
-          const small = document.createElement("small");
-          small.textContent = `${n.mensagem} · ${n.criadaEm}`;
-          texto.append(strong, small);
-          const estado = document.createElement("span");
-          estado.className = `estado-candidatura ${n.lida ? "estado-candidatura--inactivo" : ""}`.trim();
-          estado.textContent = n.lida ? "Lida" : "Nova";
-          item.append(icone, texto, estado);
-          return item;
-        }));
-      }
+    if (sessao.tipo === "empresa") {
+      const empresa = hub.obterEmpresaDaSessao(sessao);
+      if (!empresa) return [];
+      const candidaturas = hub.listarCandidaturasDaEmpresa(empresa.id);
+      const porVer = candidaturas.filter((item) => item.estado === "Enviada").length;
+      return [
+        { valor: hub.listarOportunidadesDaEmpresa(empresa.id).filter((item) => (item.estado || "Aberta") === "Aberta").length, rotulo: "vagas abertas", area: "publicar-oportunidade" },
+        { valor: porVer, rotulo: "candidaturas por ver", area: "candidatos", tom: porVer ? "aviso" : "" },
+        { valor: candidaturas.filter((item) => item.estado === "Entrevista").length, rotulo: "em entrevista", area: "candidatos" },
+        { valor: candidaturas.length, rotulo: "candidaturas no total", area: "candidatos" }
+      ];
     }
 
-    if (listaProjectos) {
-      if (projectosTalento.length) {
-        listaProjectos.replaceChildren(...projectosTalento.slice(0, 2).map(criarCartaoProjecto));
-      } else {
-        const vazio = document.createElement("div");
-        vazio.className = "estado-vazio estado-vazio--compacto";
-        vazio.textContent = "Ainda não publicaste projectos. Publica o teu primeiro projecto para enriquecer o portfólio.";
-        listaProjectos.replaceChildren(vazio);
-      }
+    if (sessao.tipo === "administrador") {
+      const indicadores = hub.obterIndicadoresPlataforma();
+      return [
+        { valor: indicadores.totalUtilizadores, rotulo: "contas", area: "contas-sinalizadas" },
+        { valor: indicadores.empresasPendentes, rotulo: "empresas por aprovar", area: "empresas", tom: indicadores.empresasPendentes ? "aviso" : "" },
+        { valor: indicadores.denunciasPendentes, rotulo: "denúncias abertas", area: "denuncias", tom: indicadores.denunciasPendentes ? "erro" : "" },
+        { valor: indicadores.projectos + indicadores.oportunidades, rotulo: "conteúdos publicados", area: "moderacao" }
+      ];
     }
 
-    if (listaOportunidades) {
-      listaOportunidades.replaceChildren(...oportunidadesAbertas.slice(0, 2).map(criarCartaoOportunidade));
-    }
-
-    actualizarBadgeNotificacoes();
+    return [];
   }
 
-  function seleccionarAllUpdate(selector, texto) {
-    seleccionarTodos(selector).forEach((el) => {
-      el.textContent = texto;
-    });
+  function preencherFaixaNumeros() {
+    const faixa = seleccionar("[data-faixa-numeros]");
+    const sessao = window.ITCSessaoDemo?.obterSessao();
+    if (!faixa || !sessao) return;
+
+    const numeros = obterNumerosResumo(sessao);
+    faixa.hidden = !numeros.length;
+    faixa.replaceChildren(...numeros.map(({ valor, rotulo, area, tom }) => {
+      const item = document.createElement(area ? "a" : "div");
+      item.className = `faixa-numeros__item ${tom ? `faixa-numeros__item--${tom}` : ""}`.trim();
+      if (area) item.href = window.ITCSessaoDemo.criarUrlArea(sessao, area);
+      const numero = document.createElement("strong");
+      numero.textContent = String(valor);
+      const texto = document.createElement("span");
+      texto.textContent = rotulo;
+      item.append(numero, texto);
+      return item;
+    }));
   }
 
   async function iniciar() {
@@ -850,11 +798,10 @@
       activarNavegacao();
       configurarMenuPublico();
       configurarSidebar();
-      configurarFolhasMoveis();
       preencherAno();
       configurarSessaoInterface();
       preencherDestaquesLanding();
-      preencherDashboard();
+      preencherFaixaNumeros();
       configurarRevelacaoDinamica();
       corpo.classList.remove("interface-carregando");
       document.dispatchEvent(new CustomEvent("componentes:prontos"));
@@ -874,7 +821,6 @@
     criarTag,
     criarCartaoProjecto,
     criarCartaoOportunidade,
-    preencherDashboard,
     actualizarBadgeNotificacoes,
     revelarElementos,
     mostrarToast
@@ -883,7 +829,7 @@
   document.addEventListener("DOMContentLoaded", iniciar);
   document.addEventListener("vista:pronta", () => {
     configurarSessaoInterface();
-    preencherDashboard();
+    preencherFaixaNumeros();
     revelarElementos(document.querySelector("#conteudo") || document);
   });
 })();

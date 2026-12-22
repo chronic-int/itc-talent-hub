@@ -24,12 +24,12 @@ A plataforma divide-se em **dois contextos intencionais e coesos**, ambos de bas
 
 2. **Contexto Autenticado (Dashboards de TALENTO, EMPRESA e ADMINISTRADOR):**
    * Espaço de trabalho ergonómico (*Clean Professional Workspace* — fundo `#F7F8FC`).
-   * Sidebar institucional em azul `#364C93`, com texto claro e estado activo distinguível.
+   * Barra lateral azul-escura (`--dashboard-sidebar-bg`, `#0B1B2E`), com texto claro, item activo em azul institucional `#364C93` e contadores discretos; encolhe para só ícones e, no telemóvel, passa para uma barra no fundo com todos os itens em texto, que desliza na horizontal. Fundo das áreas autenticadas `#F4F5F8`, conteúdo em caixas brancas com borda fina, números numa só faixa e listas compactas. Decisão do plano dos dashboards (Fase 1).
    * Cartões de métricas e tabelas em branco (`#FFFFFF`) com elevação suave e bordas subtis.
 
 O logótipo oficial deve ser apresentado sem alterações, mantendo a proporção original. Em superfícies azuis, usar uma base branca atrás do ficheiro para preservar a leitura do símbolo e da identificação preta.
 
-**Excepção provisória para superfícies escuras:** a página inicial usa `assets/images/logo-itc-sobre-azul.png`, versão com letras brancas e arco mais claro, no cabeçalho, na demonstração e no rodapé. O ficheiro oficial `logo-itc-oficial.png` não é alterado. Esta versão aguarda confirmação da equipa e só é usada na página inicial e na metade esquerda do login e do registo. A página inicial tem também um tema azul-escuro próprio, com variáveis `--inicio-*` e `--demo-*` isoladas em `.pagina-inicio`. O login e o registo seguem o mesmo tema na metade esquerda, com o formulário numa metade clara; as variáveis `--auth-*` estão isoladas em `.pagina-autenticacao`, no `auth.css`.
+**Excepção provisória para superfícies escuras:** a página inicial usa `assets/images/logo-itc-sobre-azul.png`, versão com letras brancas e arco mais claro, no cabeçalho, na demonstração e no rodapé. O ficheiro oficial `logo-itc-oficial.png` não é alterado. Esta versão aguarda confirmação da equipa e só é usada na página inicial, na metade esquerda do login e do registo e na barra lateral azul-escura das áreas autenticadas. A página inicial tem também um tema azul-escuro próprio, com variáveis `--inicio-*` e `--demo-*` isoladas em `.pagina-inicio`. O login e o registo seguem o mesmo tema na metade esquerda, com o formulário numa metade clara; as variáveis `--auth-*` estão isoladas em `.pagina-autenticacao`, no `auth.css`.
 
 Evitar totalmente o aspecto de template SaaS genérico, blocos desconectados, portal escolar antigo ou cópia do LinkedIn.
 
@@ -39,7 +39,7 @@ Evitar totalmente o aspecto de template SaaS genérico, blocos desconectados, po
 
 | Família | Cor | Origem / utilização |
 |---|---|---|
-| Azul institucional | `#364C93` | Amostrado do logótipo; CTAs, links activos, indicadores e sidebar |
+| Azul institucional | `#364C93` | Amostrado do logótipo; CTAs, links activos, indicadores e item activo da barra lateral |
 | Preto institucional | `#221E1E` | Amostrado do logótipo; títulos e texto principal |
 | Superfícies | `#FFFFFF`, `#F7F8FC` | Base clara das páginas, cartões e áreas de trabalho |
 | Neutros | `#475569`, `#64748B`, `#E2E6F0` | Texto secundário, metadados e limites |
@@ -60,7 +60,7 @@ Evitar totalmente o aspecto de template SaaS genérico, blocos desconectados, po
 ## Tipografia
 
 - Família principal: Inter, com alternativas sans-serif do sistema.
-- Página inicial, login e registo: títulos em Archivo (largura 112%, peso 800) e restante texto em Inter. Os ficheiros `.woff2` (subconjunto latino, variáveis) ficam em `frontend/assets/fonts/` com as licenças OFL e são declarados com `@font-face` apenas em `landing.css` e `auth.css`, sem pedidos a terceiros. As restantes páginas continuam a usar `--fonte-principal` sem carregar ficheiros de fonte.
+- Página inicial, login e registo: títulos em Archivo (largura 112%, peso 800) e restante texto em Inter. Os ficheiros `.woff2` (subconjunto latino, variáveis) ficam em `frontend/assets/fonts/` com as licenças OFL e são declarados com `@font-face` em `landing.css`, `auth.css` e `main.css`, sem pedidos a terceiros. Nas áreas autenticadas, o título de cada página (`.cabeca-pagina h1`) usa Archivo através de `--fonte-titulos`, como no protótipo dos dashboards; o restante texto usa `--fonte-principal`.
 - Títulos fortes, curtos e com entrelinha controlada.
 - Corpo entre 14 e 16 px, conforme contexto e dispositivo.
 - Em todas as áreas: títulos em preto institucional, texto secundário em `#475569` e metadados em `#64748B`.
@@ -95,7 +95,7 @@ Avatares: circulares
 
 - **Navbar Pública:** Superfície clara, com links activos destacados em azul institucional.
 - **Cabeçalhos Internos Públicos (`cabecalho-interno`):** Fundo claro, título preto e subtítulo em azul.
-- **Sidebar dos Dashboards:** Azul institucional (`#364C93`), texto claro e estado activo com contraste visível.
+- **Barra lateral dos dashboards:** azul-escura (`#0B1B2E`), texto claro, item activo em azul institucional (`#364C93`) e foco visível em branco.
 
 ---
 

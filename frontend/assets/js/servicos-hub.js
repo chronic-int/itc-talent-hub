@@ -1722,6 +1722,7 @@
     criarOportunidade,
     actualizarOportunidade,
     alterarEstadoOportunidade,
+    calcularCompatibilidade,
     candidatarOportunidade,
     jaCandidatado,
     listarCandidaturasDoTalento,

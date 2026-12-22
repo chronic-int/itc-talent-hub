@@ -19,70 +19,24 @@
     <header class="app-cabecalho">
       <div class="app-cabecalho__inicio">
         <button class="app-cabecalho__menu" type="button" data-abrir-sidebar aria-controls="sidebar-aplicacao" aria-expanded="false" aria-label="Abrir menu">☰</button>
-        <label class="app-pesquisa"><span class="sr-only">Pesquisar</span><input type="search" placeholder="Pesquisar no Talent Hub"></label>
+        <label class="app-pesquisa"><span class="sr-only">Pesquisar nesta página</span><input type="search" maxlength="80" placeholder="Pesquisar nesta página"></label>
       </div>
-      <div class="app-cabecalho__accoes">
-        <a class="botao botao--texto botao--pequeno" href="projects/create-project.html">Publicar projecto</a>
-        <span class="avatar avatar--pequeno" aria-label="Amélia Mucavele">AM</span>
-      </div>
+      <div class="app-cabecalho__accoes"></div>
     </header>
 
     <main class="app-conteudo" id="conteudo">
-      <header class="pagina-topo">
-        <div>
-          <span class="sobretitulo">14 de Agosto de 2026</span>
-          <h1>Olá, <span data-talento="nome">Amélia</span>.</h1>
-          <p>O teu perfil está activo. Continua a mostrar trabalho e acompanha as oportunidades mais recentes.</p>
-        </div>
-        <div class="pagina-topo__accoes">
-          <a class="botao botao--secundario" href="profile/edit-profile.html">Editar perfil</a>
-          <a class="botao botao--primario" href="projects/create-project.html">Novo projecto <span aria-hidden="true">+</span></a>
-        </div>
-      </header>
-
-      <section class="grelha-metricas" aria-label="Resumo do perfil">
-        <article class="metrica" data-revelar><span class="metrica__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><small>Perfil completo</small><strong>84%</strong></article>
-        <article class="metrica" data-revelar><span class="metrica__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><small>Projectos publicados</small><strong>02</strong></article>
-        <article class="metrica" data-revelar><span class="metrica__icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><small>Candidaturas activas</small><strong>03</strong></article>
-      </section>
-
-      <div class="grelha-dashboard">
-        <section class="painel">
-          <header class="painel__cabecalho"><h2>Actividade recente</h2><a class="ligacao-seta ligacao-seta--texto" href="opportunities/applications.html">Ver tudo <span aria-hidden="true">→</span></a></header>
-          <div class="painel__corpo lista-actividade">
-            <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span><strong>Candidatura recebida pela MobiTech</strong><small>Estágio em Desenvolvimento Web · hoje</small></span><span class="estado-candidatura">Em análise</span></div>
-            <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span><strong>MoveMaputo recebeu 12 visualizações</strong><small>O teu projecto está a ganhar visibilidade · ontem</small></span><a class="ligacao-seta" href="projects/project-details.html?id=1" aria-label="Ver projecto">↗</a></div>
-            <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">+</span><span><strong>Novas oportunidades disponíveis</strong><small>Consulta as vagas mais recentes para o teu perfil</small></span><a class="ligacao-seta" href="opportunities/opportunities.html" aria-label="Ver oportunidades">↗</a></div>
-          </div>
-        </section>
-
-        <aside class="painel">
-          <header class="painel__cabecalho"><h2>Próximos passos</h2></header>
-          <div class="painel__corpo lista-actividade">
-            <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">1</span><span><strong>Adicionar experiência</strong><small>Melhora o perfil profissional</small></span></div>
-            <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">2</span><span><strong>Ligar repositório</strong><small>Completa o projecto MoveMaputo</small></span></div>
-            <div class="item-actividade"><span class="item-actividade__icone" aria-hidden="true">3</span><span><strong>Explorar oportunidades</strong><small>Encontra o próximo passo profissional</small></span><a class="ligacao-seta" href="opportunities/opportunities.html" aria-label="Explorar oportunidades">↗</a></div>
-          </div>
-        </aside>
-      </div>
-
-      <section class="seccao seccao--compacta" aria-labelledby="dashboard-projectos">
-        <header class="seccao__cabecalho"><div><span class="sobretitulo">Portfólio</span><h2 id="dashboard-projectos">Os teus projectos</h2></div><a class="botao botao--secundario" href="projects/projects.html">Ver todos</a></header>
-        <div class="grelha-cartoes grelha-cartoes--dupla" data-lista="dashboard-projectos"></div>
-      </section>
-
-      <section class="seccao seccao--compacta" aria-labelledby="dashboard-oportunidades">
-        <header class="seccao__cabecalho"><div><span class="sobretitulo">Para ti</span><h2 id="dashboard-oportunidades">Oportunidades recentes</h2></div><a class="botao botao--secundario" href="opportunities/opportunities.html">Explorar</a></header>
-        <div class="grelha-cartoes grelha-cartoes--dupla" data-lista="dashboard-oportunidades"></div>
-      </section>
-
+      <header class="cabeca-pagina"><h1>Feed</h1></header>
+      <section class="faixa-numeros" aria-label="Números do teu percurso" data-faixa-numeros></section>
+      <div class="inicio" data-inicio="talento"></div>
     </main>
   </div>
   <script src="../assets/js/dados-demo.js"></script>
+  <script src="../assets/js/repositorio-local.js"></script>
+  <script src="../assets/js/servicos-hub.js"></script>
   <script src="../assets/js/session-demo.js"></script>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/rotas-internas.js"></script>
-  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/navigation.js"></script><script src="../assets/js/inicio.js"></script>
   <script src="../assets/js/projects.js"></script>
   <script src="../assets/js/opportunities.js"></script>
   <script src="../assets/js/profile.js"></script>

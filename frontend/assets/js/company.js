@@ -10,34 +10,6 @@
     return elemento;
   }
 
-  function renderizarResumo() {
-    const lista = document.querySelector("[data-resumo-candidatos]");
-    if (!lista) return;
-    lista.replaceChildren(...candidatos.slice(0, 3).map((candidato) => {
-      const item = criarElemento("div", "item-actividade");
-      item.append(criarElemento("span", "avatar avatar--pequeno", candidato.iniciais));
-      const texto = criarElemento("span");
-      texto.append(criarElemento("strong", "", candidato.nome), criarElemento("small", "", `${candidato.oportunidade} · ${candidato.compatibilidade}% de compatibilidade`));
-      item.append(texto, criarElemento("span", "estado-candidatura", candidato.estado));
-      return item;
-    }));
-  }
-
-  function renderizarOportunidades() {
-    const lista = document.querySelector("[data-oportunidades-empresa]");
-    if (!lista) return;
-    const oportunidades = (window.dadosDemonstracao?.oportunidades || []).filter((item) => item.empresa === "MobiTech").slice(0, 2);
-    lista.replaceChildren(...oportunidades.map((oportunidade) => {
-      const artigo = criarElemento("article", "cartao cartao-oportunidade");
-      const topo = criarElemento("div", "cartao__topo");
-      topo.append(criarElemento("span", "empresa-marca", oportunidade.sigla), criarElemento("span", "badge badge--estado", "Activa"));
-      const corpo = criarElemento("div", "cartao__corpo");
-      corpo.append(criarElemento("p", "cartao__sobretitulo", oportunidade.tipo), criarElemento("h3", "", oportunidade.titulo), criarElemento("p", "", oportunidade.resumo));
-      artigo.append(topo, corpo);
-      return artigo;
-    }));
-  }
-
   function criarLinha(candidato) {
     const linha = document.createElement("tr");
     const identidade = document.createElement("td");
@@ -70,8 +42,6 @@
   }
 
   function iniciar() {
-    renderizarResumo();
-    renderizarOportunidades();
     renderizarCandidatos();
     ["[data-pesquisa-candidatos]", "[data-filtro-oportunidade]", "[data-filtro-candidato]"].forEach((selector) => document.querySelector(selector)?.addEventListener("input", renderizarCandidatos));
     document.querySelector("[data-editar-empresa]")?.addEventListener("click", () => window.ITCTalentHub?.mostrarToast("A edição do perfil será ligada ao back-end; os dados públicos ficam inalterados nesta demonstração."));

@@ -9,7 +9,7 @@ Este é o documento oficial do estado actual do ITC Talent Hub. As decisões fun
 - Os únicos perfis autenticados são **TALENTO**, **EMPRESA** e **ADMINISTRADOR**.
 - **Visitante** designa apenas uma pessoa sem autenticação; não é um perfil ou tipo de conta.
 - Mentor, Auditor, Super Administrador e Administrador Operacional não são perfis do âmbito actual.
-- Feed/comunidade e mentoria não fazem parte do produto actual.
+- A mentoria não faz parte do produto actual. O feed da comunidade volta ao âmbito com o plano dos dashboards (página `pages/community/feed.html`, conteúdo na Fase 2).
 - A auditoria continua a ser uma funcionalidade administrativa demonstrativa; não existe um perfil Auditor.
 - As páginas públicas continuam acessíveis sem autenticação.
 

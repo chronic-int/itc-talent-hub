@@ -125,6 +125,19 @@ if (principalCandidaturas.includes("data-pesquisa-candidaturas")) {
   totalFalhas++;
 }
 
+// As páginas privadas partilham uma só fonte de dados demonstrativa, carregada antes da sessão.
+const ordemDados = ["dados-demo.js", "repositorio-local.js", "servicos-hub.js", "session-demo.js"];
+for (const caminhoHtml of ficheirosHtml) {
+  const conteudo = fs.readFileSync(caminhoHtml, "utf8");
+  if (!conteudo.includes('data-privada="true"')) continue;
+  const posicoes = ordemDados.map((ficheiro) => conteudo.indexOf(`assets/js/${ficheiro}`));
+  const emOrdem = posicoes.every((posicao, indice) => posicao >= 0 && (indice === 0 || posicao > posicoes[indice - 1]));
+  if (!emOrdem) {
+    console.error(`✖ ${path.relative(raiz, caminhoHtml).replace(/\\/g, "/")} tem de carregar ${ordemDados.join(", ")} por esta ordem.`);
+    totalFalhas++;
+  }
+}
+
 if (totalFalhas === 0) {
   console.log("\n✓ SUCESSO: 100% dos ficheiros HTML têm CSS implementado e sem classes em falta!");
   process.exit(0);

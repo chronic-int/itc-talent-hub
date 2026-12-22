@@ -136,6 +136,11 @@
     return url.href;
   }
 
+  // Estado das decisões administrativas demonstrativas (contas, conteúdos e logs) usado pelo admin.js.
+  function obterEstadoModeracao() {
+    return lerJson(chaveModeracao, {});
+  }
+
   function definirUltimaArea(area) {
     if (!area) return;
     try {
@@ -162,6 +167,7 @@
       { teste: /\/pages\/opportunities\/applications\.html$/, perfis: ["talento"] },
       { teste: /\/pages\/opportunities\/create-opportunity\.html$/, perfis: ["empresa"] },
       { teste: /\/pages\/projects\/create-project\.html$/, perfis: ["talento"] },
+      { teste: /\/pages\/community\/feed\.html$/, perfis: ["talento", "empresa", "administrador"] },
       { teste: /\/pages\/community\/public-profile\.html$/, perfis: ["talento", "empresa", "administrador"] }
     ];
     return regras.find((regra) => regra.teste.test(caminho))?.perfis || null;
@@ -268,6 +274,7 @@
     limparDadosSessao,
     obterAreaInicial,
     obterDestinoDepoisLogin,
+    obterEstadoModeracao,
     obterSessao,
     obterUltimaArea,
     podeAcederCaminho,
