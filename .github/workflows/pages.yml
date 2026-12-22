@@ -1,0 +1,62 @@
+name: Publicar no GitHub Pages
+
+# Publica a pasta frontend/, como a Vercel, para que o Pages mostre a página inicial.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verificar HTML e CSS
+        run: |
+          node tests/verificar_html_css.js
+          node tests/verificar_css_componentes.js
+          node tests/verificar_navegacao_movel.js
+
+      # A raiz redirecciona para a página inicial, como o redirect do vercel.json.
+      - name: Preparar o site
+        run: |
+          cp -r frontend _site
+          cat > _site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="pt">
+          <head>
+            <meta charset="utf-8">
+            <meta http-equiv="refresh" content="0; url=pages/index.html">
+            <title>ITC Talent Hub</title>
+          </head>
+          <body>
+            <p><a href="pages/index.html">Abrir o ITC Talent Hub</a></p>
+          </body>
+          </html>
+          HTML
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: publicacao
+        uses: actions/deploy-pages@v4
