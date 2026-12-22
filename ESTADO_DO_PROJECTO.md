@@ -52,9 +52,9 @@ Os documentos em `docs/planos/` e `docs/references/`, bem como o PDF original do
 - **Ramo estável publicado:** `main`
 - **Marco estável:** `v0.1` no commit `4e15f1f`
 - **Front-end inicial:** commit `1cb294e`, integrado em `develop` por `5745f12`
-- **Estado:** front-end demonstrativo, refinamento mobile e nova landing implementados, verificados e publicados na Vercel
+- **Estado:** front-end demonstrativo, refinamento mobile e nova landing implementados, verificados e publicados no GitHub Pages
 - **Configuração da publicação:** commit `7aab5b3`
-- **Publicação remota:** [demonstração pública na Vercel](https://itc-talent-hub.vercel.app) e repositório privado no GitHub
+- **Publicação remota:** [demonstração pública no GitHub Pages](https://chronic-int.github.io/itc-talent-hub/); a publicação na Vercel deixou de estar disponível
 - **Remoto Git:** `origin` em `https://github.com/chronic-int/itc-talent-hub.git`
 
 ## Resultado actual
@@ -83,9 +83,20 @@ Login por perfil
 - correcção do excesso horizontal de painéis do dashboard em smartphone;
 - novos testes `verificar_css_componentes.js` e `verificar_navegacao_movel.js`.
 
-Estas alterações são publicadas pela Vercel a partir de `main`, depois das verificações obrigatórias configuradas em `vercel.json`.
+Estas alterações são publicadas no GitHub Pages a partir de `main`, depois das verificações obrigatórias do workflow `.github/workflows/pages.yml`.
+
+## Publicação no GitHub Pages
+
+- **URL:** [https://chronic-int.github.io/itc-talent-hub/](https://chronic-int.github.io/itc-talent-hub/)
+- **Origem:** workflow `.github/workflows/pages.yml`, executado em cada push para `main` ou manualmente
+- **Verificações:** os três testes em `tests/` correm antes da publicação; se falharem, nada é publicado
+- **Conteúdo servido:** apenas `frontend/`, com a raiz a redireccionar para `pages/index.html`
+- **Indexação:** bloqueada por `<meta name="robots" content="noindex, nofollow">` em todas as páginas. O `robots.txt` de `frontend/` não tem efeito, porque o Pages só o lê na raiz do domínio
+- **Limitação:** o GitHub Pages não permite cabeçalhos HTTP próprios, por isso os cabeçalhos de segurança da Vercel (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) deixaram de ser enviados. Aceitável para uma demonstração só com dados fictícios; a rever quando houver backend
 
 ## Publicação demonstrativa na Vercel (registo histórico)
+
+> Desactivada. Em Dezembro de 2026 o endereço passou a responder `DEPLOYMENT_NOT_FOUND`; a publicação passou para o GitHub Pages e o `vercel.json` foi retirado.
 
 - **URL de produção:** [https://itc-talent-hub.vercel.app](https://itc-talent-hub.vercel.app)
 - **Ambiente:** Production, plano Hobby, ligado ao ramo `main` do repositório privado `chronic-int/itc-talent-hub`

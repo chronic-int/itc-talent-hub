@@ -1,6 +1,6 @@
 name: Publicar no GitHub Pages
 
-# Publica a pasta frontend/, como a Vercel, para que o Pages mostre a página inicial.
+# Publica a pasta frontend/ para que o Pages mostre a página inicial.
 on:
   push:
     branches: [main]
@@ -34,7 +34,7 @@ jobs:
           node tests/verificar_css_componentes.js
           node tests/verificar_navegacao_movel.js
 
-      # A raiz redirecciona para a página inicial, como o redirect do vercel.json.
+      # A raiz do site não tem página própria: redirecciona para a página inicial.
       - name: Preparar o site
         run: |
           cp -r frontend _site

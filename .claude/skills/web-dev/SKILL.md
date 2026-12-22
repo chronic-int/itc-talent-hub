@@ -1,6 +1,6 @@
 ---
 name: web-dev
-description: Usar em trabalho de front-end do ITC Talent Hub (HTML, JavaScript, navegação, carregamento de scripts, desempenho) e antes de publicar na Vercel.
+description: Usar em trabalho de front-end do ITC Talent Hub (HTML, JavaScript, navegação, carregamento de scripts, desempenho) e antes de publicar no GitHub Pages.
 ---
 
 # Desenvolvimento Web
