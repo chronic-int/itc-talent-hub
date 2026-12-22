@@ -18,14 +18,6 @@
   .grelha-metricas {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  .auth-pagina {
-    grid-template-columns: minmax(0, 0.9fr) minmax(500px, 1fr);
-  }
-
-  .auth-formulario-area {
-    padding-inline: 40px;
-  }
 }
 
 @media (max-width: 900px) {
@@ -125,19 +117,6 @@
 
   .detalhe-lateral {
     position: static;
-  }
-
-  .auth-pagina {
-    grid-template-columns: 1fr;
-  }
-
-  .auth-visual {
-    min-height: 560px;
-  }
-
-  .auth-formulario-area {
-    min-height: auto;
-    padding-block: 72px;
   }
 }
 
@@ -260,10 +239,6 @@
   .tabs > * {
     flex: 0 0 auto;
     scroll-snap-align: start;
-  }
-
-  .auth-modos {
-    grid-template-columns: 1fr;
   }
 
   .perfil-empresa-cabecalho,
@@ -519,15 +494,6 @@
     grid-template-columns: 1fr;
   }
 
-  .auth-visual {
-    min-height: 500px;
-    padding: 32px 24px;
-  }
-
-  .auth-formulario-area {
-    padding: 56px 24px;
-  }
-
   .tabela {
     min-width: 100%;
   }
@@ -693,20 +659,6 @@
   .pagina-topo__accoes .botao,
   .formulario__accoes .botao {
     width: 100%;
-  }
-
-  .seleccao-perfil {
-    grid-template-columns: 1fr;
-  }
-
-  .auth-acessos-demo__grelha {
-    grid-template-columns: 1fr;
-  }
-
-  .auth-acessos-demo__topo {
-    align-items: flex-start;
-    flex-direction: column-reverse;
-    gap: 4px;
   }
 
   .detalhe-hero-visual {

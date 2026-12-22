@@ -244,9 +244,19 @@
 
     document.querySelectorAll("[data-mostrar-palavra-passe]").forEach((botao) => {
       botao.addEventListener("click", () => {
-        const campo = botao.parentElement.querySelector("input");
-        const mostrar = campo.type === "password";
-        campo.type = mostrar ? "text" : "password";
+        // No registo, um só botão mostra a palavra-passe e a confirmação.
+        const campos = Array.from(botao.form.querySelectorAll("input[name='palavraPasse'], input[name='confirmacao']"));
+        const mostrar = campos[0].type === "password";
+        campos.forEach((campo) => {
+          campo.type = mostrar ? "text" : "password";
+        });
+
+        if (campos.length > 1) {
+          botao.textContent = mostrar ? "Ocultar palavras-passe" : "Mostrar palavras-passe";
+          botao.setAttribute("aria-pressed", String(mostrar));
+          return;
+        }
+
         botao.textContent = mostrar ? "Ocultar" : "Ver";
         botao.setAttribute("aria-label", mostrar ? "Ocultar palavra-passe" : "Mostrar palavra-passe");
       });
