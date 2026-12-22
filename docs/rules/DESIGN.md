@@ -59,6 +59,7 @@ Evitar totalmente o aspecto de template SaaS genérico, blocos desconectados, po
 ## Tipografia
 
 - Família principal: Inter, com alternativas sans-serif do sistema.
+- Página inicial: títulos em Archivo (largura 112%, peso 800) e restante texto em Inter. Os ficheiros `.woff2` (subconjunto latino, variáveis) ficam em `frontend/assets/fonts/` com as licenças OFL e são declarados com `@font-face` apenas em `landing.css`, sem pedidos a terceiros. As restantes páginas continuam a usar `--fonte-principal` sem carregar ficheiros de fonte.
 - Títulos fortes, curtos e com entrelinha controlada.
 - Corpo entre 14 e 16 px, conforme contexto e dispositivo.
 - Em todas as áreas: títulos em preto institucional, texto secundário em `#475569` e metadados em `#64748B`.

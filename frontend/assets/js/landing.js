@@ -170,7 +170,7 @@
 
   function configurarDemonstracao() {
     const raiz = document.querySelector("[data-demo]");
-    if (!raiz) return;
+    if (!raiz) return null;
     const menu = raiz.querySelector("[data-demo-menu]");
     const conteudo = raiz.querySelector("[data-demo-conteudo]");
     const pesquisa = raiz.querySelector("[data-demo-pesquisa]");
@@ -226,6 +226,7 @@
       ]
     };
     let novasPublicacoes = 0;
+    const ouvintesOportunidades = [];
 
     const eTalento = () => estado.perfil === "talento";
     const doisDigitos = (numero) => String(numero).padStart(2, "0");
@@ -236,9 +237,12 @@
 
     function mudar(alteracoes) {
       const chaveFoco = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.chave : undefined;
+      const mudouOportunidades = "oportunidades" in alteracoes;
       Object.assign(estado, alteracoes);
       renderizar();
       if (chaveFoco) raiz.querySelector(`[data-chave="${chaveFoco}"]`)?.focus();
+      // O quadro de partidas mostra as mesmas oportunidades, incluindo as publicadas na demonstração.
+      if (mudouOportunidades) ouvintesOportunidades.forEach((ouvinte) => ouvinte());
     }
 
     function irPara(vista) {
@@ -516,18 +520,192 @@
       }
     });
 
-    document.querySelectorAll("[data-ver-vaga]").forEach((ligacao) => {
-      ligacao.addEventListener("click", () => {
-        mudar({ perfil: "talento", vista: "Oportunidades", seleccionada: ligacao.dataset.verVaga, pesquisa: "", notificacoesAbertas: false, aviso: "" });
-      });
-    });
-
     renderizar();
     raiz.hidden = false;
+
+    return {
+      obterOportunidades: () => estado.oportunidades.slice(),
+      aoMudarOportunidades: (ouvinte) => ouvintesOportunidades.push(ouvinte),
+      abrirVaga: (id) => mudar({ perfil: "talento", vista: "Oportunidades", seleccionada: id, pesquisa: "", notificacoesAbertas: false, aviso: "" })
+    };
+  }
+
+  // --- LINHA DO PERCURSO ---
+
+  function configurarPercurso() {
+    const rota = document.querySelector("[data-rota]");
+    const feito = rota?.querySelector("[data-trilho-feito]");
+    if (!rota || !feito) return;
+    const pontos = rota.querySelectorAll("[data-ponto]");
+    let pedido = 0;
+
+    // Sem JavaScript ou com movimento reduzido, o CSS mostra o trilho completo e todas as paragens acesas.
+    function percorrer() {
+      pedido = 0;
+      const caixa = rota.getBoundingClientRect();
+      const rola = document.documentElement.scrollHeight > window.innerHeight + 40;
+      const progresso = rola && !movimentoReduzido.matches
+        ? Math.max(0, Math.min(1, (window.innerHeight * 0.6 - caixa.top) / caixa.height))
+        : 1;
+      feito.style.height = `${progresso * 100}%`;
+      pontos.forEach((ponto) => {
+        const passou = ponto.getBoundingClientRect().top - caixa.top <= progresso * caixa.height + 4;
+        ponto.classList.toggle("inicio-paragem__ponto--por-chegar", !passou);
+      });
+    }
+
+    function pedir() {
+      if (!pedido) pedido = requestAnimationFrame(percorrer);
+    }
+
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    movimentoReduzido.addEventListener?.("change", pedir);
+    percorrer();
+  }
+
+  // --- PARAGEM 1: O ENCONTRO ---
+
+  function configurarEncontro() {
+    const encontro = document.querySelector("[data-encontro]");
+    const frase = document.querySelector("[data-encontro-frase]");
+    if (!encontro || !frase) return;
+    // Frases e ligações são exemplos inventados (identificados na página).
+    const pares = [
+      { alvo: 1, frase: "O mapa da Amélia mostra trabalho web que a MobiTech pode avaliar antes da entrevista." },
+      { alvo: 2, frase: "O monitor de rede do Edson responde ao que a Conecta Moçambique procura." },
+      { alvo: 0, frase: "O controlo de inventário da Nádia mostra à BlueWave que ela sabe organizar dados." }
+    ];
+    const projectos = encontro.querySelectorAll("[data-par]");
+    const empresas = encontro.querySelectorAll("[data-empresa]");
+    const fios = encontro.querySelectorAll("[data-fio]");
+
+    function escolher(indice) {
+      const par = pares[indice];
+      projectos.forEach((botao, i) => {
+        botao.setAttribute("aria-pressed", String(i === indice));
+        botao.classList.toggle("inicio-no--activo", i === indice);
+      });
+      empresas.forEach((empresa, i) => empresa.classList.toggle("inicio-no--activo", i === par.alvo));
+      fios.forEach((fio, i) => fio.classList.toggle("inicio-fio--activo", i === indice));
+      frase.textContent = par.frase;
+    }
+
+    projectos.forEach((botao, i) => botao.addEventListener("click", () => escolher(i)));
+  }
+
+  // --- PARAGEM 2: QUADRO DE PARTIDAS ---
+
+  function configurarPartidas(demonstracao) {
+    const lista = document.querySelector("[data-partidas]");
+    const filtros = document.querySelectorAll("[data-filtro]");
+    if (!lista || !demonstracao) return;
+    const estado = { filtro: "Todas", aberta: null };
+
+    function criarCelula(classe, texto) {
+      return criarElemento("span", classe, texto);
+    }
+
+    function renderizar(animar) {
+      const oportunidades = demonstracao.obterOportunidades()
+        .filter((oportunidade) => estado.filtro === "Todas" || oportunidade.tipo === estado.filtro);
+      lista.replaceChildren(...oportunidades.map((oportunidade, i) => {
+        const aberta = estado.aberta === oportunidade.id;
+        const partida = criarElemento("div", `inicio-partida${aberta ? " inicio-partida--aberta" : ""}`);
+        const idDetalhe = `partida-${oportunidade.id}`;
+        const linha = criarBotao("inicio-quadro__linha inicio-quadro__toque", undefined, undefined, () => {
+          estado.aberta = aberta ? null : oportunidade.id;
+          renderizar(false);
+          lista.querySelector(`[aria-controls="${idDetalhe}"]`)?.focus();
+        });
+        linha.setAttribute("aria-expanded", String(aberta));
+        linha.setAttribute("aria-controls", idDetalhe);
+        const destino = criarElemento("span", "inicio-quadro__destino");
+        destino.append(criarCelula("inicio-quadro__titulo", oportunidade.titulo), criarCelula("inicio-quadro__tipo", oportunidade.tipo));
+        const estadoVaga = criarElemento("span", "inicio-quadro__estado");
+        const luz = criarElemento("span", "inicio-quadro__luz inicio-pulsa");
+        luz.setAttribute("aria-hidden", "true");
+        estadoVaga.append(luz, document.createTextNode("Aberta"));
+        linha.append(
+          criarCelula("inicio-quadro__numero", String(i + 1).padStart(2, "0")),
+          destino,
+          criarCelula("", oportunidade.empresa),
+          criarCelula("inicio-quadro__local", oportunidade.local),
+          estadoVaga
+        );
+
+        const detalhe = criarElemento("div", "inicio-quadro__detalhe inicio-vista");
+        detalhe.id = idDetalhe;
+        detalhe.hidden = !aberta;
+        const ver = criarElemento("a", "inicio-botao inicio-botao--branco", "Ver na demonstração →");
+        ver.href = "#plataforma";
+        ver.addEventListener("click", () => demonstracao.abrirVaga(oportunidade.id));
+        detalhe.append(criarElemento("span", "", oportunidade.tags), ver);
+        partida.append(linha, detalhe);
+        return partida;
+      }));
+
+      if (animar && !movimentoReduzido.matches && Element.prototype.animate) {
+        lista.querySelectorAll(".inicio-partida").forEach((partida, i) => partida.animate(
+          [{ opacity: 0, transform: "rotateX(-80deg)" }, { opacity: 1, transform: "none" }],
+          { duration: 380, delay: i * 70, fill: "backwards" }
+        ));
+      }
+    }
+
+    filtros.forEach((botao) => botao.addEventListener("click", () => {
+      estado.filtro = botao.dataset.filtro;
+      estado.aberta = null;
+      filtros.forEach((outro) => outro.setAttribute("aria-pressed", String(outro === botao)));
+      renderizar(true);
+    }));
+    demonstracao.aoMudarOportunidades(() => renderizar(false));
+    renderizar(false);
+  }
+
+  // --- PARAGEM 4: EMBARQUE ---
+
+  function configurarEmbarque() {
+    const lista = document.querySelector("[data-etapas]");
+    const botoes = document.querySelectorAll("[data-passos]");
+    if (!lista || !botoes.length) return;
+    const etapas = {
+      talento: [
+        ["Cria a tua conta", "Como estudante ou antigo aluno do ITC.", "Amélia Mucavele", "Programação de Sistemas", "Criada"],
+        ["Mostra o que fizeste", "Junta competências e projectos ao perfil.", "MoveMaputo", "Projecto no portfólio", "Publicado"],
+        ["Candidata-te", "Escolhe uma vaga e acompanha o estado.", "Estágio em Desenvolvimento Web", "MobiTech", "Enviada"]
+      ],
+      empresa: [
+        ["Registe a empresa", "Apresente a área em que trabalha.", "MobiTech", "Tecnologia · Maputo", "Criada"],
+        ["Publique a vaga", "Estágio, primeiro emprego ou programa.", "Estágio em Desenvolvimento Web", "Maputo · Híbrido", "Aberta"],
+        ["Conheça os candidatos", "Avalie pelos projectos que fizeram.", "Amélia Mucavele", "92% de compatibilidade (exemplo)", "Ver perfil"]
+      ]
+    };
+
+    function mostrar(perfil) {
+      botoes.forEach((botao) => botao.setAttribute("aria-pressed", String(botao.dataset.passos === perfil)));
+      lista.replaceChildren(...etapas[perfil].map(([titulo, texto, nome, sub, accao], i) => {
+        const etapa = criarElemento("li", "inicio-etapa inicio-vista");
+        const bola = criarElemento("span", "inicio-bola", String(i + 1));
+        bola.setAttribute("aria-hidden", "true");
+        const mini = criarElemento("div", "inicio-etapa__mini inicio-elevar");
+        const resumo = criarElemento("span", "inicio-etapa__resumo");
+        resumo.append(criarElemento("span", "inicio-etapa__nome", nome), criarElemento("span", "inicio-etapa__sub", sub));
+        mini.append(resumo, criarElemento("span", "inicio-etapa__accao", accao));
+        etapa.append(bola, criarElemento("h3", "inicio-t inicio-etapa__titulo", titulo), criarElemento("p", "inicio-etapa__texto", texto), mini);
+        return etapa;
+      }));
+    }
+
+    botoes.forEach((botao) => botao.addEventListener("click", () => mostrar(botao.dataset.passos)));
   }
 
   configurarMenu();
-  configurarDemonstracao();
+  const demonstracao = configurarDemonstracao();
+  configurarPartidas(demonstracao);
+  configurarEncontro();
+  configurarEmbarque();
+  configurarPercurso();
   configurarRede();
   configurarAparecimento();
 })();

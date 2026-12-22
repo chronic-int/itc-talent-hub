@@ -93,7 +93,8 @@ registar(responsiveCss.includes("@media (max-width: 720px)") && responsiveCss.in
 registar(responsiveCss.includes("grid-template-columns: minmax(0, 1fr)"), "As grelhas móveis impedem excesso horizontal por tamanho intrínseco");
 registar(landingCss.includes("@media (prefers-reduced-motion: reduce)"), "A landing respeita a preferência de movimento reduzido");
 registar(landingCss.includes(".pagina-inicio") && landingCss.includes(".inicio-rede") &&
-  landingCss.includes(".inicio-janela") && landingCss.includes(".inicio-alternador"), "A identidade visual da landing está isolada em componentes próprios");
+  landingCss.includes(".inicio-janela") && landingCss.includes(".inicio-alternador") &&
+  landingCss.includes(".inicio-rota") && landingCss.includes(".inicio-partida") && landingCss.includes("@font-face"), "A identidade visual da landing está isolada em componentes próprios");
 registar(Boolean(revisaoCssLanding) && revisaoCssLanding === revisaoJsLanding,
   "O CSS e o JavaScript da landing partilham uma revisão de cache");
 
