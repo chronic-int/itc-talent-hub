@@ -9,46 +9,69 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/forms.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/auth.css?v=3">
 </head>
 <body class="pagina-autenticacao" data-raiz=".." data-pagina="registo">
   <a class="saltar-conteudo" href="#formulario-registo">Saltar para o formulário</a>
   <main class="auth-pagina">
-    <section class="auth-visual" aria-labelledby="titulo-auth">
-      <a class="marca" href="index.html" aria-label="ITC Talent Hub - Início">
-        <img class="marca__logotipo" src="../assets/images/logo-itc-oficial.png" alt="ITC" width="252" height="94">
-        <span class="marca__texto"><strong>Talent Hub</strong></span>
+    <section class="auth-visual auth-visual--registo" data-auth-visual="registo" aria-label="Pré-visualização da conta">
+      <svg class="auth-visual__trilhos" viewBox="0 0 700 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <path class="auth-visual__trilho" d="M-20 130H180L260 210H720M90 -20V330L210 450V780M-20 620H330L470 480V-20M560 780V600L720 440"></path>
+        <circle class="auth-visual__estacao" cx="180" cy="130" r="7"></circle>
+        <circle class="auth-visual__estacao" cx="90" cy="330" r="7"></circle>
+        <circle class="auth-visual__estacao" cx="470" cy="480" r="7"></circle>
+        <circle class="auth-visual__estacao" cx="560" cy="600" r="7"></circle>
+        <circle class="auth-visual__estacao" cx="260" cy="210" r="7"></circle>
+      </svg>
+      <a class="auth-marca" href="index.html" aria-label="ITC Talent Hub, início">
+        <img class="auth-marca__logo" src="../assets/images/logo-itc-sobre-azul.png" alt="ITC" width="88" height="43">
+        <span class="auth-marca__texto">Talent Hub</span>
       </a>
-      <div class="auth-visual__conteudo">
-        <span class="sobretitulo">Começa pelo teu perfil</span>
-        <h1 id="titulo-auth">O talento ganha força quando é <span class="texto-destaque">visível.</span></h1>
-        <p>Junta projectos, competências e objectivos num perfil criado para a comunidade profissional do ITC.</p>
-        <div class="auth-visual__destaques"><span>Perfil profissional</span><span>Portfólio</span><span>Contacto com empresas</span></div>
+
+      <div class="auth-visual__palco" aria-hidden="true">
+        <p class="auth-visual__titulo" data-previa-titulo>Cria o teu cartão de embarque para o mercado.</p>
+        <div class="auth-cartao auth-previa">
+          <div class="auth-previa__topo"><span data-previa-tipo>Talento ITC</span><span>Pré-visualização</span></div>
+          <div class="auth-previa__corpo">
+            <span class="auth-previa__iniciais" data-previa-iniciais>?</span>
+            <span class="auth-previa__dados">
+              <span class="auth-previa__nome" data-previa-nome>O teu nome aparece aqui</span>
+              <span class="auth-previa__email" data-previa-email>e o teu email aqui</span>
+              <span class="auth-previa__site" data-previa-site hidden></span>
+            </span>
+          </div>
+          <div class="auth-previa__conta">
+            <div class="auth-previa__conta-linha"><span>Conta</span><span data-previa-percentagem>0%</span></div>
+            <div class="auth-progresso"><span class="auth-progresso__barra" data-previa-barra></span></div>
+          </div>
+        </div>
       </div>
-      <div class="auth-visual__nota">
-        <span class="avatar avatar--pequeno" aria-hidden="true">01</span>
-        <span><strong>Um fluxo simples</strong><small>Escolhe o perfil, completa os dados e começa a explorar.</small></span>
-      </div>
+
+      <ol class="auth-paragens" aria-hidden="true">
+        <li class="auth-paragem auth-paragem--feita" data-etapa="perfil"><span class="auth-paragem__ponto"></span>Perfil</li>
+        <li class="auth-paragem" data-etapa="dados"><span class="auth-paragem__ponto"></span>Dados</li>
+        <li class="auth-paragem" data-etapa="seguranca"><span class="auth-paragem__ponto"></span>Segurança</li>
+      </ol>
     </section>
 
     <section class="auth-formulario-area" aria-labelledby="titulo-registo">
-      <div class="auth-formulario">
+      <a class="auth-voltar" href="index.html"><span aria-hidden="true">←</span> Voltar ao início</a>
+      <div class="auth-formulario auth-formulario--registo">
         <div class="auth-formulario__topo">
-          <span class="badge badge--suave">Nova conta</span>
-          <h2 id="titulo-registo">Criar perfil</h2>
-          <p>Esta fase utiliza apenas dados de demonstração.</p>
+          <h1 id="titulo-registo">Criar conta</h1>
         </div>
         <form class="formulario" id="formulario-registo" novalidate data-formulario="registo">
           <fieldset class="formulario__grupo formulario__grupo--fieldset">
-            <legend class="formulario__legenda">Como vais utilizar o Talent Hub?</legend>
+            <legend class="sr-only">Como vais utilizar o Talent Hub?</legend>
             <div class="seleccao-perfil">
               <input id="perfil-talento" type="radio" name="perfil" value="talento" checked>
-              <label for="perfil-talento"><span aria-hidden="true">◇</span>Talento</label>
+              <label for="perfil-talento">Talento</label>
               <input id="perfil-empresa" type="radio" name="perfil" value="empresa">
-              <label for="perfil-empresa"><span aria-hidden="true">□</span>Empresa</label>
+              <label for="perfil-empresa">Empresa</label>
             </div>
           </fieldset>
           <div class="formulario__grupo">
-            <label for="nome-registo">Nome completo</label>
+            <label for="nome-registo" data-rotulo-nome>Nome completo</label>
             <input id="nome-registo" name="nome" type="text" autocomplete="name" placeholder="O teu nome" minlength="3" required>
             <span class="formulario__erro" data-erro="nome"></span>
           </div>
@@ -62,22 +85,23 @@
             <input id="website-registo" name="website" type="url" autocomplete="url" placeholder="https://empresa.co.mz">
             <span class="formulario__erro" data-erro="website"></span>
           </div>
-          <div class="formulario__linha">
+          <div class="auth-par">
             <div class="formulario__grupo">
               <label for="palavra-passe-registo">Palavra-passe</label>
-              <div class="campo-palavra-passe">
-                <input id="palavra-passe-registo" name="palavraPasse" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" minlength="8" required>
-                <button type="button" data-mostrar-palavra-passe aria-label="Mostrar palavra-passe">Ver</button>
-              </div>
+              <input id="palavra-passe-registo" name="palavraPasse" type="password" autocomplete="new-password" placeholder="8 ou mais" minlength="8" required>
               <span class="formulario__erro" data-erro="palavraPasse"></span>
             </div>
             <div class="formulario__grupo">
               <label for="confirmacao-registo">Confirmar</label>
-              <input id="confirmacao-registo" name="confirmacao" type="password" autocomplete="new-password" placeholder="Repete a palavra-passe" minlength="8" required>
+              <input id="confirmacao-registo" name="confirmacao" type="password" autocomplete="new-password" placeholder="Repete" minlength="8" required>
               <span class="formulario__erro" data-erro="confirmacao"></span>
             </div>
           </div>
-          <label class="checkbox"><input type="checkbox" name="termos" required> Confirmo que estes dados podem ser usados nesta demonstração.</label>
+          <div class="auth-palavras-passe">
+            <span class="auth-palavras-passe__estado" data-estado-palavra-passe>Mínimo de 8 caracteres</span>
+            <button class="auth-ligacao" type="button" data-mostrar-palavra-passe aria-pressed="false">Mostrar palavras-passe</button>
+          </div>
+          <label class="checkbox auth-termos"><input type="checkbox" name="termos" required> Confirmo que estes dados podem ser usados nesta demonstração.</label>
           <button class="botao botao--primario botao--bloco" type="submit">Criar conta <span aria-hidden="true">→</span></button>
         </form>
         <p class="auth-formulario__rodape">Já tens conta? <a href="login.html">Entrar</a></p>
@@ -89,6 +113,7 @@
   <script src="../assets/js/servicos-hub.js"></script>
   <script src="../assets/js/session-demo.js"></script>
   <script src="../assets/js/main.js"></script>
-  <script src="../assets/js/auth.js?v=2"></script>
+  <script src="../assets/js/auth.js?v=3"></script>
+  <script src="../assets/js/auth-visual.js?v=3"></script>
 </body>
 </html>

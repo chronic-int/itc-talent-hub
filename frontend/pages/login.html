@@ -9,70 +9,101 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/forms.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/auth.css?v=3">
 </head>
 <body class="pagina-autenticacao" data-raiz=".." data-pagina="login">
   <a class="saltar-conteudo" href="#conteudo-login">Saltar para as opções de entrada</a>
   <main class="auth-pagina">
-    <section class="auth-visual" aria-labelledby="titulo-auth">
-      <a class="marca" href="index.html" aria-label="ITC Talent Hub - Início">
-        <img class="marca__logotipo" src="../assets/images/logo-itc-oficial.png" alt="ITC" width="252" height="94">
-        <span class="marca__texto"><strong>Talent Hub</strong></span>
+    <section class="auth-visual" data-auth-visual="login" aria-label="Apresentação do Talent Hub">
+      <canvas class="auth-visual__rede" data-rede aria-hidden="true"></canvas>
+      <a class="auth-marca" href="index.html" aria-label="ITC Talent Hub, início">
+        <img class="auth-marca__logo" src="../assets/images/logo-itc-sobre-azul.png" alt="ITC" width="88" height="43">
+        <span class="auth-marca__texto">Talent Hub</span>
       </a>
-      <div class="auth-visual__conteudo">
-        <span class="sobretitulo">O teu espaço profissional</span>
-        <h1 id="titulo-auth">Continua a construir o teu <span class="texto-destaque">futuro.</span></h1>
-        <p>Entra para actualizar o perfil, apresentar projectos e acompanhar oportunidades relevantes.</p>
-        <div class="auth-visual__destaques"><span>Projectos</span><span>Oportunidades</span><span>Portefólio</span></div>
+
+      <div class="auth-visual__palco">
+        <div class="auth-cena" data-cena="talento">
+          <p class="auth-visual__titulo">O teu próximo estágio está a caminho.</p>
+          <div class="auth-cartao">
+            <span class="auth-cartao__exemplo">Exemplo</span>
+            <div class="auth-cartao__cabecalho"><span>A tua candidatura</span><strong>Em análise</strong></div>
+            <p class="auth-cartao__destaque">Estágio em Desenvolvimento Web · MobiTech</p>
+            <ol class="auth-etapas">
+              <li class="auth-etapas__item auth-etapas__item--feita">Enviada</li>
+              <li class="auth-etapas__item auth-etapas__item--feita">Em análise</li>
+              <li class="auth-etapas__item">Entrevista</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="auth-cena" data-cena="empresa" hidden>
+          <p class="auth-visual__titulo">O talento do ITC, pelos projectos que fez.</p>
+          <div class="auth-cartao">
+            <span class="auth-cartao__exemplo">Exemplo</span>
+            <ul class="auth-lista">
+              <li class="auth-lista__linha"><strong>Amélia Mucavele</strong><span>92%</span></li>
+              <li class="auth-lista__linha"><strong>Nádia Bila</strong><span>88%</span></li>
+              <li class="auth-lista__linha"><strong>Celso Mbanze</strong><span>84%</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="auth-cena" data-cena="administrador" hidden>
+          <p class="auth-visual__titulo">Uma comunidade segura e bem cuidada.</p>
+          <div class="auth-cartao">
+            <span class="auth-cartao__exemplo">Exemplo</span>
+            <ul class="auth-lista">
+              <li class="auth-lista__linha"><strong>Contas por aprovar</strong><span>Rever</span></li>
+              <li class="auth-lista__linha"><strong>Publicações sinalizadas</strong><span>Moderar</span></li>
+              <li class="auth-lista__linha"><strong>Registo de auditoria</strong><span>Consultar</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="auth-visual__nota">
-        <span class="avatar avatar--pequeno" aria-hidden="true">ITC</span>
-        <span><strong>Demonstração do front-end</strong><small>A autenticação real será ligada numa fase posterior.</small></span>
+
+      <div class="auth-paragens" role="group" aria-label="Ver a apresentação de cada perfil" data-paragens hidden>
+        <button class="auth-paragem" type="button" data-paragem="talento" aria-pressed="true"><span class="auth-paragem__ponto" aria-hidden="true"></span>Talento</button>
+        <button class="auth-paragem" type="button" data-paragem="empresa" aria-pressed="false"><span class="auth-paragem__ponto" aria-hidden="true"></span>Empresa</button>
+        <button class="auth-paragem" type="button" data-paragem="administrador" aria-pressed="false"><span class="auth-paragem__ponto" aria-hidden="true"></span>Administrador</button>
       </div>
     </section>
 
     <section class="auth-formulario-area" id="conteudo-login" aria-labelledby="titulo-login">
+      <a class="auth-voltar" href="index.html"><span aria-hidden="true">←</span> Voltar ao início</a>
       <div class="auth-formulario">
         <div class="auth-formulario__topo">
-          <span class="badge badge--suave">Bem-vindo de volta</span>
-          <h2 id="titulo-login">Explora o sistema</h2>
-          <p>Escolhe um perfil para entrar imediatamente ou utiliza o formulário de acesso.</p>
+          <h1 id="titulo-login">Entrar</h1>
+          <p>Bem-vindo de volta ao Talent Hub.</p>
         </div>
 
-        <section class="auth-acessos-demo" aria-labelledby="titulo-acessos-demo" aria-describedby="nota-acessos-demo">
-          <div class="auth-acessos-demo__topo">
-            <span class="auth-acessos-demo__etiqueta">Entrada rápida</span>
-            <h3 id="titulo-acessos-demo">Entrar como</h3>
-          </div>
+        <section aria-labelledby="titulo-acessos-demo">
+          <h2 class="auth-acessos-demo__titulo" id="titulo-acessos-demo">Experimentar com um perfil de demonstração</h2>
           <ul class="auth-acessos-demo__grelha">
             <li>
               <button class="auth-acesso-demo" type="button" data-perfil-demo="talento" data-rotulo-perfil="Talento" aria-label="Entrar como Talento — Projectos e candidaturas">
-                <span class="auth-acesso-demo__avatar" aria-hidden="true">T</span>
                 <span class="auth-acesso-demo__tipo">Talento</span>
-                <small class="auth-acesso-demo__descricao">Projectos e candidaturas</small>
+                <small class="auth-acesso-demo__descricao">Estudante</small>
                 <span class="auth-acesso-demo__estado" data-estado-acesso aria-hidden="true">→</span>
               </button>
             </li>
             <li>
               <button class="auth-acesso-demo" type="button" data-perfil-demo="empresa" data-rotulo-perfil="Empresa" aria-label="Entrar como Empresa — Oportunidades e candidatos">
-                <span class="auth-acesso-demo__avatar" aria-hidden="true">EM</span>
                 <span class="auth-acesso-demo__tipo">Empresa</span>
-                <small class="auth-acesso-demo__descricao">Oportunidades e candidatos</small>
+                <small class="auth-acesso-demo__descricao">Recrutador</small>
                 <span class="auth-acesso-demo__estado" data-estado-acesso aria-hidden="true">→</span>
               </button>
             </li>
             <li>
               <button class="auth-acesso-demo" type="button" data-perfil-demo="administrador" data-rotulo-perfil="Administrador" aria-label="Entrar como Administrador — Moderação e auditoria">
-                <span class="auth-acesso-demo__avatar" aria-hidden="true">A</span>
-                <span class="auth-acesso-demo__tipo">Administrador</span>
-                <small class="auth-acesso-demo__descricao">Moderação e auditoria</small>
+                <span class="auth-acesso-demo__tipo">Admin</span>
+                <small class="auth-acesso-demo__descricao">Moderação</small>
                 <span class="auth-acesso-demo__estado" data-estado-acesso aria-hidden="true">→</span>
               </button>
             </li>
           </ul>
-          <p class="auth-acessos-demo__nota" id="nota-acessos-demo">Acesso demonstrativo com dados fictícios. Nenhuma informação real será guardada.</p>
         </section>
 
-        <div class="auth-separador" aria-hidden="true"><span>ou entra com credenciais</span></div>
+        <div class="auth-separador" aria-hidden="true"><span>ou com email</span></div>
 
         <form class="formulario" id="formulario-login" novalidate data-formulario="login">
           <div class="formulario__grupo">
@@ -81,21 +112,22 @@
             <span class="formulario__erro" data-erro="email"></span>
           </div>
           <div class="formulario__grupo">
-            <label for="palavra-passe-login">Palavra-passe</label>
+            <div class="auth-rotulo">
+              <label for="palavra-passe-login">Palavra-passe</label>
+              <a href="#" data-accao-indisponivel>Esqueci-me</a>
+            </div>
             <div class="campo-palavra-passe">
-              <input id="palavra-passe-login" name="palavraPasse" type="password" autocomplete="current-password" placeholder="Introduz a tua palavra-passe" minlength="8" required>
+              <input id="palavra-passe-login" name="palavraPasse" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres" minlength="8" required>
               <button type="button" data-mostrar-palavra-passe aria-label="Mostrar palavra-passe">Ver</button>
             </div>
             <span class="formulario__erro" data-erro="palavraPasse"></span>
           </div>
-          <div class="formulario__opcoes">
-            <label class="checkbox"><input type="checkbox" name="lembrar"> Manter sessão nesta aba</label>
-            <a href="#" data-accao-indisponivel>Esqueci a palavra-passe</a>
-          </div>
+          <label class="checkbox"><input type="checkbox" name="lembrar"> Manter sessão nesta aba</label>
           <button class="botao botao--primario botao--bloco" type="submit">Entrar <span aria-hidden="true">→</span></button>
         </form>
         <p class="auth-formulario__rodape">Ainda não tens conta? <a href="register.html">Criar conta</a></p>
       </div>
+      <p class="auth-nota">Demonstração com dados fictícios.</p>
     </section>
   </main>
   <script src="../assets/js/dados-demo.js"></script>
@@ -103,6 +135,7 @@
   <script src="../assets/js/servicos-hub.js"></script>
   <script src="../assets/js/session-demo.js"></script>
   <script src="../assets/js/main.js"></script>
-  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/auth.js?v=3"></script>
+  <script src="../assets/js/auth-visual.js?v=3"></script>
 </body>
 </html>

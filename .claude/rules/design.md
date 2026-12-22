@@ -31,6 +31,8 @@ Fonte: `docs/rules/DESIGN.md`. Os valores em uso estão em `:root` no `frontend/
 
 ## Divergências conhecidas
 - O `DESIGN.md` indica fundo `#F7F8FC` e sidebar `#364C93`; o CSS usa `#E9EEF7` e `#293B78`.
-- A página inicial (`landing.css`, classe `.pagina-inicio`) tem tema próprio azul-escuro com variáveis `--inicio-*` e cores escritas directamente. É excepção só dessa página: não a copiar para outras.
+- A página inicial (`landing.css`, classe `.pagina-inicio`) tem tema próprio azul-escuro com variáveis `--inicio-*` e cores escritas directamente.
+- O login e o registo (`auth.css`, classe `.pagina-autenticacao`) usam o mesmo tema azul-escuro na metade esquerda, com variáveis `--auth-*`, o logótipo sobre azul e as fontes Archivo e Inter.
+- Estas duas excepções não se copiam para outras páginas.
 
 Não mudar estas cores sem decisão da equipa.
