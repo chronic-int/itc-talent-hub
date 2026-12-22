@@ -115,7 +115,6 @@
 
   function obterItem(perfil, area) {
     const equivalencias = {
-      "criar-projecto": "projectos",
       "editar-perfil": "perfil",
       oportunidade: "oportunidades"
     };

@@ -22,9 +22,10 @@
   }
 
   function obterMensagemAutenticacaoFalhada(resultado) {
-    return resultado?.motivo === "acesso"
-      ? `O acesso desta conta está ${resultado.estado.toLocaleLowerCase("pt-PT")}. Contacta a administração do ITC.`
-      : "Email ou palavra-passe incorrectos.";
+    if (resultado?.motivo !== "acesso") return "Email ou palavra-passe incorrectos.";
+    return resultado.estado === "Banida"
+      ? "Esta conta foi banida. Contacta a administração do ITC."
+      : "Esta conta está suspensa. Contacta a administração do ITC.";
   }
 
   function validarFormulario(formulario) {

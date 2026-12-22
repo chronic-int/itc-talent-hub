@@ -29,11 +29,10 @@ Quando existe sessão, as páginas funcionais são abertas no `<main>` do dashbo
 |---|---|
 | `pages/dashboard.html` | Feed, com as candidaturas e as vagas compatíveis ao lado |
 | `pages/profile/profile.html` | Perfil próprio: banner, foto, edição, publicações, projectos e sobre |
-| `pages/projects/portfolio.html` | Galeria de projectos e «Partilhar no feed» |
+| `pages/projects/portfolio.html` | Galeria de projectos: criar, editar e apagar num diálogo, e «Partilhar no feed». Com `?novo=1` abre o diálogo de novo projecto |
 | `pages/opportunities/vacancies.html` | Vagas com compatibilidade e candidatura com documentos |
 | `pages/profile/edit-profile.html` | Editar o próprio perfil |
-| `pages/projects/create-project.html` | Publicar um projecto |
-| `pages/opportunities/applications.html` | Acompanhar o percurso das candidaturas (Enviada, Análise, Entrevista, Resposta) |
+| `pages/opportunities/applications.html` | Acompanhar o percurso das candidaturas (Enviada, Análise, Entrevista, Resposta) e retirá-las antes da Resposta |
 
 ## Área EMPRESA
 

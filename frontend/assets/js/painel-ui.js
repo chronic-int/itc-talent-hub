@@ -231,6 +231,23 @@
     });
   }
 
+  // Confirmação de acções que não se desfazem (apagar, retirar). aoCancelar permite voltar ao diálogo anterior.
+  function confirmar({ titulo, texto, rotulo, sucesso, aoConfirmar, aoCancelar }) {
+    const erro = mensagemErro();
+    const accoes = el("div", "dialogo-painel__accoes");
+    const dialogo = abrirDialogo({
+      titulo,
+      largura: "estreito",
+      conteudo: [el("h2", "dialogo-painel__titulo", titulo), el("p", "texto-suave", texto), erro, accoes]
+    });
+    accoes.append(botao("Cancelar", () => {
+      dialogo.fechar();
+      aoCancelar?.();
+    }), botao(rotulo, () => {
+      if (executar(aoConfirmar(), { erroEm: erro, sucesso })) dialogo.fechar();
+    }, { variante: "perigo" }));
+  }
+
   // ---------- Imagens ----------
 
   const TIPOS_IMAGEM = ["image/png", "image/jpeg", "image/webp"];
@@ -310,7 +327,16 @@
     vaga: ["M20 95L90 60L150 80L220 35L280 50", "var(--painel-arte-1)"]
   };
 
-  function arteProjecto({ visual, id }, altura = 120) {
+  // Com capa escolhida pelo talento mostra a imagem; sem ela, o traço geométrico.
+  function arteProjecto({ visual, id, capa }, altura = 120) {
+    if (capa) {
+      const imagem = document.createElement("img");
+      imagem.className = "arte arte--capa";
+      imagem.src = capa;
+      imagem.alt = "";
+      imagem.style.setProperty("--arte-altura", `${altura}px`);
+      return imagem;
+    }
     const nomes = Object.keys(TRACOS_ARTE);
     const [traco, cor] = TRACOS_ARTE[visual] || TRACOS_ARTE[nomes[Math.abs(Number(id) || 0) % nomes.length]];
     const grelha = svg({ tag: "path", d: "M0 30H300M0 60H300M0 90H300M60 0V120M150 0V120M240 0V120", class: "arte__grelha" });
@@ -411,7 +437,7 @@
 
   window.ITCPainel = {
     el, botao, botaoTexto, etiqueta, avatar, caixa, vazio, linha, lista, filtros, mensagemErro, mostrarErro, executar,
-    abrirDialogo, fecharDialogo, pedirJustificacao, lerImagem, campoFicheiro, arteProjecto, ilustracao, banner,
+    abrirDialogo, fecharDialogo, confirmar, pedirJustificacao, lerImagem, campoFicheiro, arteProjecto, ilustracao, banner,
     irPara, verPerfil, parametro, estado, registarVista, redesenhar, vistaActual: () => vistaActual
   };
 })();

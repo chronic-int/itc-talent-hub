@@ -8,6 +8,8 @@
 
   const AREA_FEED = { talento: "dashboard", empresa: "empresa-dashboard", administrador: "feed" };
   const FILTROS_FEED = ["Tudo", "Projectos", "Vagas", "Eventos", "Guardados"];
+  const COMPETENCIAS_PERFIL_COMPLETO = 5;
+  const CATALOGO_COMPETENCIAS = Object.freeze(["HTML", "CSS", "JavaScript", "PHP", "Python", "Java", "C#", "MySQL", "Git", "UI/UX", "Figma", "Linux", "Redes", "Excel"]);
 
   function formatarDia(valor) {
     const data = new Date(`${valor}T12:00:00`);
@@ -519,6 +521,11 @@
         lista.append(linha);
       });
       caixa.append(lista);
+      if (perfil.meu && perfil.tipo === "talento") {
+        const rodape = el("div", "perfil-sobre__accoes");
+        rodape.append(ui().botao("Editar competências", () => abrirCompetencias(sessao, perfil), { chave: "editar-competencias" }));
+        caixa.append(rodape);
+      }
       return [caixa];
     }
     const publicacoes = comunidade().listarPublicacoes(sessao, { autorTipo: perfil.tipo, autorId: perfil.id });
@@ -527,7 +534,6 @@
 
   function lateralDoPerfil(sessao, perfil) {
     if (perfil.meu && perfil.tipo === "talento") {
-      const temHtml = perfil.competencias.some((nome) => /html/i.test(nome));
       const passo = (titulo, apoio, feito, alteracao) => linhaLateral(titulo, apoio, feito ? "Feito" : "Adicionar", () => {
         if (feito) {
           ui().estado(`perfil-${perfil.tipo}-${perfil.id}`, {}).aba = "Sobre";
@@ -537,7 +543,8 @@
         ui().executar(comunidade().actualizarPerfil(sessao, { titulo: perfil.titulo, bio: perfil.bio, ...alteracao }), { sucesso: "Perfil actualizado." });
       });
       return [caixaLateral("Completar o perfil", [
-        passo("Competências", "HTML e CSS", temHtml, { competencias: [...perfil.competencias, "HTML", "CSS"].join(", ") }),
+        linhaLateral("Competências", `${perfil.competencias.length} de pelo menos ${COMPETENCIAS_PERFIL_COMPLETO}`,
+          perfil.competencias.length >= COMPETENCIAS_PERFIL_COMPLETO ? "Feito" : "Adicionar", () => abrirCompetencias(sessao, perfil)),
         passo("Experiência", "Monitoria de laboratório", perfil.experiencias.length > 0, { experiencia: "Monitoria de laboratório, 2026" }),
         passo("Repositório", "Ligar o GitHub", Boolean(perfil.repositorio), { repositorio: "https://github.com/exemplo/movemaputo" })
       ], "")];
@@ -555,6 +562,93 @@
     return [];
   }
 
+  // Diálogo de competências: escolha da lista ou "Outra competência", com o efeito nas vagas abertas à vista.
+  function abrirCompetencias(sessao, perfil) {
+    const { el, botao, mensagemErro, mostrarErro, executar } = ui();
+    const maximo = comunidade().MAXIMO_COMPETENCIAS;
+    let escolhidas = [...perfil.competencias];
+    const vagas = comunidade().listarVagasParaTalento(sessao);
+    const erro = mensagemErro();
+    const contagem = el("p", "texto-suave");
+    const escolha = el("div", "");
+    const efeito = el("div", "compatibilidade-vagas");
+
+    function alternar(nome) {
+      if (escolhidas.includes(nome)) escolhidas = escolhidas.filter((item) => item !== nome);
+      else if (escolhidas.length >= maximo) {
+        mostrarErro(erro, `Podes ter até ${maximo} competências.`);
+        return;
+      } else escolhidas = [...escolhidas, nome];
+      mostrarErro(erro, "");
+      actualizar(nome);
+    }
+
+    // Os botões são desenhados de novo; o foco volta ao que foi tocado.
+    function actualizar(chaveFoco) {
+      contagem.textContent = `${escolhidas.length} escolhidas · até ${maximo}`;
+      const opcoes = [...new Set([...CATALOGO_COMPETENCIAS, ...perfil.competencias, ...escolhidas])];
+      escolha.replaceChildren(escolhaMultipla(opcoes, (nome) => escolhidas.includes(nome), alternar, "Competências"));
+      if (chaveFoco) [...escolha.querySelectorAll("button")].find((item) => item.textContent === chaveFoco)?.focus();
+      efeito.replaceChildren(el("strong", "campo-dialogo__rotulo", "Efeito nas vagas abertas"), ...(vagas.length ? vagas.map((vaga) => {
+        const { percentagem } = comunidade().avaliarCompatibilidade(escolhidas, vaga.competencias);
+        const linha = el("div", "");
+        const cabeca = el("div", "compatibilidade-vaga__linha");
+        cabeca.append(el("span", "", vaga.titulo), el("strong", "", `${percentagem}%`));
+        const barra = el("div", "compatibilidade-vaga__barra");
+        const valor = el("span", "compatibilidade-vaga__valor");
+        valor.style.setProperty("--valor", `${percentagem}%`);
+        barra.append(valor);
+        linha.append(cabeca, barra);
+        return linha;
+      }) : [el("p", "texto-suave", "Não há vagas abertas neste momento.")]));
+    }
+
+    const nova = campoTexto("", "Outra competência", () => mostrarErro(erro, ""));
+    nova.maxLength = 24;
+    const juntar = () => {
+      const nome = nova.value.trim();
+      if (nome.length < 2) {
+        mostrarErro(erro, "Escreve a competência a juntar.");
+        nova.focus();
+        return;
+      }
+      const existente = [...CATALOGO_COMPETENCIAS, ...escolhidas].find((item) => item.toLocaleLowerCase("pt-PT") === nome.toLocaleLowerCase("pt-PT"));
+      const nomeFinal = existente || nome[0].toLocaleUpperCase("pt-PT") + nome.slice(1);
+      if (!escolhidas.includes(nomeFinal)) {
+        if (escolhidas.length >= maximo) {
+          mostrarErro(erro, `Podes ter até ${maximo} competências.`);
+          return;
+        }
+        escolhidas = [...escolhidas, nomeFinal];
+      }
+      nova.value = "";
+      mostrarErro(erro, "");
+      actualizar();
+      nova.focus();
+    };
+    nova.addEventListener("keydown", (evento) => {
+      if (evento.key !== "Enter") return;
+      evento.preventDefault();
+      juntar();
+    });
+    const adicionar = el("div", "campo-adicionar");
+    adicionar.append(nova, botao("Juntar", juntar));
+
+    actualizar();
+    const cabeca = el("div", "");
+    cabeca.append(el("h2", "dialogo-painel__titulo", "As tuas competências"), contagem);
+    const accoes = el("div", "dialogo-painel__accoes");
+    const dialogo = ui().abrirDialogo({ titulo: "As tuas competências", conteudo: [cabeca, escolha, adicionar, efeito, erro, accoes] });
+    accoes.append(botao("Cancelar", () => dialogo.fechar()), botao("Guardar", () => {
+      if (!escolhidas.length) {
+        mostrarErro(erro, "Escolhe pelo menos uma competência.");
+        return;
+      }
+      const resultado = comunidade().actualizarPerfil(sessao, { titulo: perfil.titulo, bio: perfil.bio, competencias: escolhidas });
+      if (executar(resultado, { erroEm: erro, sucesso: "Competências guardadas." })) dialogo.fechar();
+    }, { variante: "primario" }));
+  }
+
   function vistaPerfil(sessao, contentor) {
     const alvo = alvoDoPerfil(sessao, contentor);
     const perfil = comunidade().obterPerfil(sessao, alvo.tipo, alvo.id);
@@ -568,6 +662,8 @@
 
   // ---------- Galeria de projectos ----------
 
+  const projectoDoTalento = (sessao, projecto) => sessao.tipo === "talento" && String(projecto.talentoId) === String(sessao.perfilId);
+
   function abrirProjecto(sessao, projecto) {
     const { el, botao, etiqueta, arteProjecto } = ui();
     const corpo = el("div", "dialogo-projecto__corpo");
@@ -575,24 +671,149 @@
     (projecto.tecnologias || []).forEach((nome) => tags.append(etiqueta(nome)));
     const accoes = el("div", "dialogo-painel__accoes");
     accoes.append(botao("Fechar", () => ui().fecharDialogo()));
-    if (sessao.tipo === "talento" && String(projecto.talentoId) === String(sessao.perfilId)) {
-      accoes.append(botao("Partilhar no feed", () => partilharNoFeed(sessao, projecto), { variante: "primario" }));
+    if (/^https:\/\//i.test(projecto.repositorio || "")) {
+      const repositorio = el("a", "botao-painel", "Abrir repositório");
+      repositorio.href = projecto.repositorio;
+      repositorio.target = "_blank";
+      repositorio.rel = "noopener noreferrer";
+      accoes.append(repositorio);
+    }
+    if (projectoDoTalento(sessao, projecto)) {
+      accoes.append(botao("Editar", () => abrirFormularioProjecto(sessao, projecto)),
+        botao("Partilhar no feed", () => partilharNoFeed(sessao, projecto), { variante: "primario" }));
     }
     corpo.append(el("h2", "dialogo-painel__titulo", projecto.titulo), el("p", "", projecto.descricao || projecto.resumo), tags,
       el("small", "texto-suave", `${projecto.visualizacoes || 0} visualizações`), accoes);
     ui().abrirDialogo({ titulo: `Projecto ${projecto.titulo}`, largura: "projecto", conteudo: [arteProjecto(projecto, 250), corpo] });
   }
 
+  function campoComRotulo(rotulo, campo) {
+    const { el } = ui();
+    const contentor = el("label", "campo-dialogo");
+    contentor.append(el("span", "campo-dialogo__rotulo", rotulo), campo);
+    return contentor;
+  }
+
+  // Botões de escolha múltipla (tecnologias, competências): cada botão alterna e indica o estado em aria-pressed.
+  function escolhaMultipla(opcoes, estaEscolhida, aoAlternar, rotulo) {
+    const { el, botao } = ui();
+    const grupo = el("div", "grupo-botoes");
+    grupo.setAttribute("role", "group");
+    grupo.setAttribute("aria-label", rotulo);
+    opcoes.forEach((nome) => {
+      const opcao = botao(nome, () => {
+        aoAlternar(nome);
+        opcao.setAttribute("aria-pressed", String(estaEscolhida(nome)));
+      }, { pressionado: estaEscolhida(nome) });
+      grupo.append(opcao);
+    });
+    return grupo;
+  }
+
+  // Criar e editar usam o mesmo diálogo; o rascunho sobrevive à confirmação de apagar, se esta for cancelada.
+  function abrirFormularioProjecto(sessao, projecto = null, rascunhoAnterior = null) {
+    const { el, botao, campoFicheiro, mensagemErro, mostrarErro, executar } = ui();
+    const rascunho = rascunhoAnterior || {
+      titulo: projecto?.titulo || "", resumo: projecto?.resumo || "", descricao: projecto?.descricao || "",
+      area: projecto?.area || "", tecnologias: [...(projecto?.tecnologias || [])], repositorio: projecto?.repositorio || "", capa: projecto?.capa || ""
+    };
+    const erro = mensagemErro();
+    const limparErro = () => mostrarErro(erro, "");
+
+    const campo = (chave, { maximo, linhas, tipo = "text", exemplo = "" }) => {
+      const entrada = campoTexto(rascunho[chave], exemplo, (valor) => { rascunho[chave] = valor; limparErro(); }, { tipo, linhas });
+      entrada.maxLength = maximo;
+      entrada.removeAttribute("aria-label");
+      return entrada;
+    };
+
+    const area = document.createElement("select");
+    area.className = "campo-painel";
+    area.append(new Option("Seleccionar", ""), ...hub().AREAS_PROJECTO.map((nome) => new Option(nome, nome, false, nome === rascunho.area)));
+    area.addEventListener("change", () => { rascunho.area = area.value; limparErro(); });
+
+    const tecnologias = [...new Set([...CATALOGO_COMPETENCIAS, ...rascunho.tecnologias])];
+    const escolha = escolhaMultipla(tecnologias, (nome) => rascunho.tecnologias.includes(nome), (nome) => {
+      rascunho.tecnologias = rascunho.tecnologias.includes(nome) ? rascunho.tecnologias.filter((item) => item !== nome) : [...rascunho.tecnologias, nome];
+      limparErro();
+    }, "Tecnologias usadas");
+    const grupoTecnologias = el("div", "campo-dialogo");
+    grupoTecnologias.append(el("span", "campo-dialogo__rotulo", "Tecnologias usadas"), escolha);
+
+    const capa = el("div", "escolha-capa");
+    function desenharCapa() {
+      const partes = [];
+      if (rascunho.capa) {
+        const imagem = document.createElement("img");
+        imagem.className = "escolha-capa__imagem";
+        imagem.src = rascunho.capa;
+        imagem.alt = "Capa escolhida";
+        partes.push(imagem);
+      }
+      partes.push(campoFicheiro(rascunho.capa ? "Trocar capa" : "Escolher capa (opcional)", {
+        aceitar: "image/png,image/jpeg,image/webp",
+        aoEscolher: async ([ficheiro]) => {
+          try {
+            rascunho.capa = await ui().lerImagem(ficheiro, 1200);
+            limparErro();
+            desenharCapa();
+          } catch (falha) {
+            mostrarErro(erro, falha.message);
+          }
+        }
+      }));
+      if (rascunho.capa) partes.push(botao("Remover", () => { rascunho.capa = ""; desenharCapa(); }, { variante: "fantasma" }));
+      capa.replaceChildren(...partes);
+    }
+    desenharCapa();
+
+    const conteudo = [
+      el("h2", "dialogo-painel__titulo", projecto ? "Editar projecto" : "Novo projecto"),
+      campoComRotulo("Nome do projecto", campo("titulo", { maximo: 60, exemplo: "Ex.: Horário ITC" })),
+      campoComRotulo("Resumo", campo("resumo", { maximo: 220, exemplo: "O que faz, numa frase" })),
+      campoComRotulo("Descrição", campo("descricao", { maximo: 1200, linhas: 3, exemplo: "O problema, o que fizeste e o resultado" })),
+      campoComRotulo("Área", area),
+      grupoTecnologias,
+      campoComRotulo("Repositório (opcional)", campo("repositorio", { maximo: 200, tipo: "url", exemplo: "https://github.com/…" })),
+      capa
+    ];
+    if (projecto) {
+      conteudo.push(botao("Apagar projecto", () => ui().confirmar({
+        titulo: `Apagar «${projecto.titulo}»?`,
+        texto: "O projecto sai do teu perfil e da galeria. As publicações do feed ficam.",
+        rotulo: "Apagar",
+        sucesso: "Projecto apagado.",
+        aoConfirmar: () => {
+          const resultado = hub().eliminarProjecto(sessao, projecto.id);
+          if (resultado.sucesso) ui().estado("galeria", { filtro: "Todos" }).filtro = "Todos";
+          return resultado;
+        },
+        aoCancelar: () => abrirFormularioProjecto(sessao, projecto, rascunho)
+      }), { variante: "perigo-contorno" }));
+    }
+    const accoes = el("div", "dialogo-painel__accoes");
+    conteudo.push(erro, accoes);
+    const dialogo = ui().abrirDialogo({ titulo: projecto ? "Editar projecto" : "Novo projecto", conteudo });
+    accoes.append(botao("Cancelar", () => dialogo.fechar()), botao(projecto ? "Guardar" : "Adicionar", () => {
+      const resultado = projecto ? hub().actualizarProjecto(sessao, projecto.id, rascunho) : hub().criarProjecto(sessao, rascunho);
+      if (!executar(resultado, { erroEm: erro, sucesso: projecto ? "Projecto actualizado." : "Projecto adicionado." })) return;
+      if (!projecto) ui().estado("galeria", { filtro: "Todos" }).filtro = "Todos";
+      dialogo.fechar();
+    }, { variante: "primario" }));
+  }
+
   function vistaProjectos(sessao) {
     const { el, botao, botaoTexto, etiqueta, arteProjecto } = ui();
     const estadoGaleria = ui().estado("galeria", { filtro: "Todos" });
     const todos = hub().listarProjectosDoTalento(sessao.perfilId).filter((projecto) => (projecto.estadoModeracao || "Publicado") !== "Removido");
+    const usadas = [...new Set(todos.flatMap((projecto) => projecto.tecnologias || []))];
+    if (!usadas.includes(estadoGaleria.filtro)) estadoGaleria.filtro = "Todos";
     const visiveis = todos.filter((projecto) => estadoGaleria.filtro === "Todos" || (projecto.tecnologias || []).includes(estadoGaleria.filtro));
     const topo = el("div", "barra-vista");
-    topo.append(ui().filtros(["Todos", "JavaScript", "Python", "CSS"], estadoGaleria.filtro, (nome) => { estadoGaleria.filtro = nome; ui().redesenhar(); }, "Filtrar projectos"),
-      botao("Novo projecto", () => ui().irPara("criar-projecto"), { variante: "primario" }));
+    topo.append(ui().filtros(["Todos", ...usadas], estadoGaleria.filtro, (nome) => { estadoGaleria.filtro = nome; ui().redesenhar(); }, "Filtrar projectos"),
+      botao("Novo projecto", () => abrirFormularioProjecto(sessao), { variante: "primario", chave: "novo-projecto" }));
 
-    if (!visiveis.length) return [topo, el("p", "caixa caixa__vazio", todos.length ? "Nenhum projecto com este filtro." : "Ainda não publicaste projectos.")];
+    if (!visiveis.length) return [topo, el("p", "caixa caixa__vazio", todos.length ? "Nenhum projecto com este filtro." : "Ainda não tens projectos. Adiciona o primeiro: é o que as empresas vêem.")];
     const galeria = el("div", "galeria-projectos");
     visiveis.forEach((projecto, indice) => {
       const artigo = el("article", "caixa projecto-galeria");
@@ -609,7 +830,8 @@
       const tags = el("div", "grupo-etiquetas");
       (projecto.tecnologias || []).forEach((nome) => tags.append(etiqueta(nome)));
       const accoes = el("div", "grupo-botoes");
-      accoes.append(botao("Ver projecto", () => abrirProjecto(sessao, projecto), { variante: "primario" }), botao("Partilhar no feed", () => partilharNoFeed(sessao, projecto)));
+      accoes.append(botao("Ver projecto", () => abrirProjecto(sessao, projecto), { variante: "primario" }),
+        botao("Editar", () => abrirFormularioProjecto(sessao, projecto), { chave: `editar-projecto-${projecto.id}`, rotuloAcessivel: `Editar ${projecto.titulo}` }));
       if (projecto.estadoModeracao && projecto.estadoModeracao !== "Publicado") accoes.append(etiqueta(projecto.estadoModeracao, "erro"));
       corpo.append(cabeca, el("p", "texto-suave projecto-galeria__resumo", projecto.resumo), tags, accoes);
       artigo.append(palco, corpo);
@@ -617,6 +839,18 @@
     });
     return [topo, galeria];
   }
+
+  // A antiga página de publicação abre agora a galeria com o diálogo de novo projecto (?novo=1), uma só vez.
+  function abrirNovoProjectoPedido() {
+    const sessao = window.ITCSessaoDemo?.obterSessao();
+    if (ui().vistaActual() !== "projectos" || ui().parametro("novo") !== "1" || sessao?.tipo !== "talento") return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("novo");
+    window.history.replaceState(window.history.state, "", url);
+    abrirFormularioProjecto(sessao);
+  }
+  document.addEventListener("componentes:prontos", abrirNovoProjectoPedido);
+  document.addEventListener("vista:pronta", abrirNovoProjectoPedido);
 
   // Um erro antigo do compositor não deve reaparecer ao voltar ao feed.
   document.addEventListener("painel:nova-vista", () => {

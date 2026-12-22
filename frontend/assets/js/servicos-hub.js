@@ -6,6 +6,7 @@
   const JUSTIFICACAO_MINIMA = 5;
   const ESTADOS_EMPRESA = Object.freeze(["Pendente", "Aprovada", "Rejeitada"]);
   const ESTADOS_DENUNCIA = Object.freeze(["Pendente", "Em análise", "Resolvida", "Arquivada"]);
+  const ESTADOS_CONTA_BLOQUEADA = Object.freeze(["Suspensa temporariamente", "Banida"]);
   const CHAVE_RECUPERACAO_DEMO = "itcTalentHubRecuperacaoDemo";
 
   function repo() {
@@ -32,6 +33,13 @@
     } catch {
       return false;
     }
+  }
+
+  // As imagens chegam já reduzidas pela interface; o limite protege o localStorage de valores maiores.
+  const MAXIMO_IMAGEM = 400000;
+
+  function imagemValida(valor) {
+    return typeof valor === "string" && /^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(valor) && valor.length <= MAXIMO_IMAGEM;
   }
 
   function normalizarUrl(valor) {
@@ -122,7 +130,7 @@
       return { sucesso: false, motivo: "credenciais" };
     }
 
-    if (["Suspensa temporariamente", "Banida"].includes(utilizador.estado)) {
+    if (ESTADOS_CONTA_BLOQUEADA.includes(utilizador.estado)) {
       return { sucesso: false, motivo: "acesso", estado: utilizador.estado };
     }
 
@@ -146,7 +154,7 @@
     if (!utilizador) {
       return { sucesso: false, motivo: "indisponivel" };
     }
-    if (["Suspensa temporariamente", "Banida"].includes(utilizador.estado)) {
+    if (ESTADOS_CONTA_BLOQUEADA.includes(utilizador.estado)) {
       return { sucesso: false, motivo: "acesso", estado: utilizador.estado };
     }
     return { sucesso: true, conta: sanitizarUtilizadorParaSessao(utilizador) };
@@ -604,47 +612,59 @@
     return (ehAdmin || ehAutor) ? projecto : null;
   }
 
+  const AREAS_PROJECTO = Object.freeze(["Mobilidade", "Gestão", "Comunidade", "Educação", "Energia", "Redes", "Segurança", "Serviços"]);
+
+  // Regras comuns a criar e editar. Devolve o erro a mostrar ou os campos já limpos.
+  function validarProjecto(dados, talentoId, payload, idActual = null) {
+    const titulo = String(payload.titulo || "").trim().slice(0, 60);
+    const resumo = String(payload.resumo || "").trim().slice(0, 220);
+    const descricao = String(payload.descricao || "").trim().slice(0, 1200);
+    const area = String(payload.area || "").trim();
+    const listaTecnologias = Array.isArray(payload.tecnologias) ? payload.tecnologias : String(payload.tecnologias || "").split(",");
+    const tecnologias = [...new Set(listaTecnologias.map((item) => String(item).trim().slice(0, 30)).filter(Boolean))].slice(0, 15);
+    const repositorio = String(payload.repositorio || "").trim();
+    const capa = payload.capa || "";
+
+    if (titulo.length < 3) return { erro: "Escreve um nome com pelo menos 3 caracteres." };
+    const repetido = dados.projectos.some((p) => String(p.talentoId || p.autorId) === String(talentoId)
+      && String(p.id) !== String(idActual) && p.titulo.toLocaleLowerCase("pt-PT") === titulo.toLocaleLowerCase("pt-PT"));
+    if (repetido) return { erro: "Já tens um projecto com esse nome." };
+    if (!resumo) return { erro: "Escreve um resumo do projecto." };
+    if (!AREAS_PROJECTO.includes(area)) return { erro: "Escolhe a área do projecto." };
+    if (!tecnologias.length) return { erro: "Escolhe pelo menos uma tecnologia." };
+    if (repositorio && !/^https:\/\/[^\s/]+\.[^\s]+$/i.test(repositorio)) return { erro: "A ligação do repositório deve começar por https://" };
+    if (capa && !imagemValida(capa)) return { erro: "A capa tem de ser uma imagem PNG, JPEG ou WebP." };
+    if (!validarUrlSegura(payload.demonstracao)) return { erro: "A ligação de demonstração deve utilizar http:// ou https://." };
+
+    return { campos: { titulo, sigla: gerarIniciais(titulo), resumo, descricao: descricao || resumo, area, tecnologias, repositorio, capa } };
+  }
+
   function criarProjecto(sessao, payload) {
     if (!sessao || sessao.tipo !== "talento") {
       return { sucesso: false, erro: "Apenas perfis TALENTO podem publicar projectos." };
     }
-    const titulo = String(payload.titulo || "").trim();
-    const resumo = String(payload.resumo || "").trim();
-    const descricao = String(payload.descricao || "").trim();
-    const area = String(payload.area || "").trim();
-    const tecnologias = String(payload.tecnologias || "").split(",").map((s) => s.trim()).filter(Boolean);
-
-    if (!titulo || !resumo || !descricao || !area || !tecnologias.length) {
-      return { sucesso: false, erro: "Preenche todos os campos obrigatórios do projecto." };
-    }
-    if (!validarUrlSegura(payload.repositorio) || !validarUrlSegura(payload.demonstracao)) {
-      return { sucesso: false, erro: "As ligações do projecto devem utilizar http:// ou https://." };
-    }
-
     const dados = repo().lerBase();
     const talento = dados.talentos.find((t) => String(t.id) === String(sessao.perfilId || sessao.perfilPublicoId) || t.utilizadorId === sessao.id);
     if (!talento) return { sucesso: false, erro: "Perfil de talento não encontrado." };
+
+    const validacao = validarProjecto(dados, talento.id, payload);
+    if (validacao.erro) return { sucesso: false, erro: validacao.erro };
 
     const id = repo().proximoId(dados, "projecto");
     const visuais = ["movimento", "dados", "rede", "energia"];
     const novoProjecto = {
       id,
       talentoId: talento.id,
-      titulo,
-      sigla: gerarIniciais(titulo),
-      area,
-      resumo,
-      descricao,
-      tecnologias,
+      ...validacao.campos,
       autor: talento.nome,
       autorId: talento.id,
       autorTipo: "talento",
       iniciais: talento.iniciais,
       curso: talento.curso,
       data: dataHojeIso(),
-      repositorio: normalizarUrl(payload.repositorio),
       demonstracao: normalizarUrl(payload.demonstracao),
       visual: visuais[id % visuais.length],
+      visualizacoes: 0,
       destaque: false,
       estadoModeracao: "Publicado"
     };
@@ -658,31 +678,20 @@
     if (!sessao || sessao.tipo !== "talento") {
       return { sucesso: false, erro: "Sem permissão para editar este projecto." };
     }
-    if (!validarUrlSegura(payload.repositorio) || !validarUrlSegura(payload.demonstracao)) {
-      return { sucesso: false, erro: "As ligações do projecto devem utilizar http:// ou https://." };
-    }
-
     const dados = repo().lerBase();
     const projecto = dados.projectos.find((p) => String(p.id) === String(id));
     if (!projecto) return { sucesso: false, erro: "Projecto não encontrado." };
-    if (String(projecto.talentoId || projecto.autorId) !== String(sessao.perfilId || sessao.perfilPublicoId)) {
+    const talentoId = projecto.talentoId || projecto.autorId;
+    if (String(talentoId) !== String(sessao.perfilId || sessao.perfilPublicoId)) {
       return { sucesso: false, erro: "Só podes editar os teus próprios projectos." };
     }
 
-    const tecnologias = String(payload.tecnologias || "").split(",").map((s) => s.trim()).filter(Boolean);
-    if (!String(payload.titulo || "").trim() || !String(payload.resumo || "").trim() || !String(payload.descricao || "").trim() || !String(payload.area || "").trim() || !tecnologias.length) {
-      return { sucesso: false, erro: "Preenche todos os campos obrigatórios." };
-    }
+    // O diálogo não mostra a demonstração: sem valor novo, fica a que já existia.
+    const demonstracao = payload.demonstracao === undefined ? projecto.demonstracao : payload.demonstracao;
+    const validacao = validarProjecto(dados, talentoId, { ...payload, demonstracao }, projecto.id);
+    if (validacao.erro) return { sucesso: false, erro: validacao.erro };
 
-    projecto.titulo = String(payload.titulo).trim();
-    projecto.sigla = gerarIniciais(projecto.titulo);
-    projecto.resumo = String(payload.resumo).trim();
-    projecto.descricao = String(payload.descricao).trim();
-    projecto.area = String(payload.area).trim();
-    projecto.tecnologias = tecnologias;
-    projecto.repositorio = normalizarUrl(payload.repositorio);
-    projecto.demonstracao = normalizarUrl(payload.demonstracao);
-
+    Object.assign(projecto, validacao.campos, { demonstracao: normalizarUrl(demonstracao) });
     repo().guardarBase(dados);
     return { sucesso: true, projecto };
   }
@@ -819,12 +828,18 @@
     return { sucesso: true, empresa };
   }
 
+  // Uma empresa só publica e recebe candidaturas se estiver aprovada e a conta não estiver suspensa nem banida.
+  function empresaPodeRecrutar(dados, empresa) {
+    if (!empresa || empresa.estadoAprovacao !== "Aprovada") return false;
+    const conta = dados.utilizadores.find((u) => u.tipo === "empresa" && (u.id === empresa.utilizadorId || String(u.perfilId) === String(empresa.id)));
+    return !conta || !ESTADOS_CONTA_BLOQUEADA.includes(conta.estado);
+  }
+
   function listarOportunidadesPublicas() {
     const dados = repo().lerBase();
     return dados.oportunidades.filter((op) => {
       if ((op.estadoModeracao || "Publicado") !== "Publicado") return false;
-      const empresa = dados.empresas.find((e) => String(e.id) === String(op.empresaId));
-      return Boolean(empresa && empresa.estadoAprovacao === "Aprovada");
+      return empresaPodeRecrutar(dados, dados.empresas.find((e) => String(e.id) === String(op.empresaId)));
     });
   }
 
@@ -838,7 +853,7 @@
     const op = dados.oportunidades.find((item) => String(item.id) === String(id)) || null;
     if (!op) return null;
     const empresa = dados.empresas.find((e) => String(e.id) === String(op.empresaId));
-    const publica = (op.estadoModeracao || "Publicado") === "Publicado" && empresa?.estadoAprovacao === "Aprovada";
+    const publica = (op.estadoModeracao || "Publicado") === "Publicado" && empresaPodeRecrutar(dados, empresa);
     if (publica) return op;
     const ehAdmin = sessao?.tipo === "administrador";
     const ehDona = sessao?.tipo === "empresa" && String(sessao.perfilId || sessao.perfilPublicoId) === String(op.empresaId);
@@ -1012,8 +1027,8 @@
     }
 
     const empresa = dados.empresas.find((e) => String(e.id) === String(oportunidade.empresaId));
-    if (!empresa || empresa.estadoAprovacao !== "Aprovada") {
-      return { sucesso: false, erro: "A empresa responsável não está aprovada para receber candidaturas." };
+    if (!empresaPodeRecrutar(dados, empresa)) {
+      return { sucesso: false, erro: "Esta vaga já não aceita candidaturas." };
     }
 
     // Regra 2: Uma oportunidade encerrada não aceita candidaturas.
@@ -1700,6 +1715,9 @@
     normalizarEmail,
     validarEmail,
     validarUrlSegura,
+    imagemValida,
+    empresaPodeRecrutar,
+    AREAS_PROJECTO,
     normalizarUrl,
     gerarIniciais,
     autenticarCredenciais,

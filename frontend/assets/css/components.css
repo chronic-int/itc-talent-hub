@@ -2418,6 +2418,91 @@ p.caixa.caixa__vazio {
   flex: 1;
 }
 
+/* Acções que não se desfazem: apagar um projecto, retirar uma candidatura. */
+.botao-painel--perigo {
+  border-color: var(--erro-texto);
+  background: var(--erro-texto);
+  color: #FFFFFF;
+}
+
+.botao-painel--perigo:hover {
+  border-color: var(--erro-texto);
+  background: var(--erro-texto);
+  filter: brightness(1.15);
+}
+
+.botao-painel--perigo-contorno {
+  align-self: flex-start;
+  border-color: var(--erro);
+  color: var(--erro-texto);
+}
+
+.botao-painel--perigo-contorno:hover {
+  border-color: var(--erro-texto);
+  background: var(--erro-fundo);
+}
+
+/* Campos com rótulo visível nos diálogos do painel. */
+.campo-dialogo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo-dialogo__rotulo {
+  color: var(--dashboard-texto-titulo);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.escolha-capa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.escolha-capa__imagem {
+  width: 96px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.campo-adicionar {
+  display: flex;
+  gap: 8px;
+}
+
+/* Compatibilidade com as vagas abertas enquanto o talento escolhe as competências. */
+.compatibilidade-vagas {
+  display: grid;
+  gap: 8px;
+}
+
+.compatibilidade-vaga__linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+}
+
+.compatibilidade-vaga__barra {
+  height: 6px;
+  margin-top: 3px;
+  overflow: hidden;
+  border-radius: var(--raio-pill);
+  background: var(--dashboard-borda);
+}
+
+.compatibilidade-vaga__valor {
+  --valor: 0%;
+  display: block;
+  width: var(--valor);
+  height: 100%;
+  background: var(--itc-azul);
+  transition: width 0.3s ease;
+}
+
 .botao-painel:disabled {
   border-color: var(--dashboard-borda);
   background: var(--dashboard-card-cabecalho);
@@ -2780,6 +2865,10 @@ p.caixa.caixa__vazio {
   background: var(--arte-fundo);
 }
 
+.arte--capa {
+  object-fit: cover;
+}
+
 .arte__grelha {
   fill: none;
   stroke: rgba(255, 255, 255, 0.08);
@@ -2920,6 +3009,10 @@ p.caixa.caixa__vazio {
 
 .lista-factos {
   margin: 0;
+}
+
+.perfil-sobre__accoes {
+  padding: 4px 16px 16px;
 }
 
 .lista-factos__linha {

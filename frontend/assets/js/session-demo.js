@@ -160,7 +160,6 @@
       { teste: /\/pages\/admin\//, perfis: ["administrador"] },
       { teste: /\/pages\/opportunities\/applications\.html$/, perfis: ["talento"] },
       { teste: /\/pages\/opportunities\/create-opportunity\.html$/, perfis: ["empresa"] },
-      { teste: /\/pages\/projects\/create-project\.html$/, perfis: ["talento"] },
       { teste: /\/pages\/community\/feed\.html$/, perfis: ["talento", "empresa", "administrador"] },
       { teste: /\/pages\/community\/member\.html$/, perfis: ["talento", "empresa", "administrador"] },
       { teste: /\/pages\/projects\/portfolio\.html$/, perfis: ["talento"] },

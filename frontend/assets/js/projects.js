@@ -67,53 +67,11 @@
     document.title = `${projecto.titulo} — ITC Talent Hub`;
   }
 
-  function configurarFormulario() {
-    const formulario = document.querySelector("[data-formulario='projecto']");
-
-    if (!formulario || formulario.dataset.configurado === "true") {
-      return;
-    }
-    formulario.dataset.configurado = "true";
-
-    formulario.addEventListener("submit", (evento) => {
-      evento.preventDefault();
-      const obrigatorios = ["titulo", "resumo", "descricao", "area", "tecnologias"];
-      let valido = true;
-
-      obrigatorios.forEach((nome) => {
-        const campo = formulario.elements[nome];
-        const vazio = !campo.value.trim();
-        const erro = formulario.querySelector(`[data-erro='${nome}']`);
-        campo.setAttribute("aria-invalid", String(vazio));
-        campo.closest(".formulario__grupo")?.classList.toggle("formulario__grupo--erro", vazio);
-
-        if (erro) {
-          erro.textContent = vazio ? "Este campo é obrigatório." : "";
-        }
-
-        valido = valido && !vazio;
-      });
-
-      if (!valido) {
-        formulario.querySelector("[aria-invalid='true']")?.focus();
-        return;
-      }
-
-      window.ITCTalentHub?.mostrarToast("Projecto publicado nesta demonstração.");
-      window.setTimeout(() => {
-        if (window.ITCAreaAutenticada) window.ITCAreaAutenticada.navegar("projecto", { id: 1 });
-        else window.location.href = "project-details.html?id=1";
-      }, 700);
-    });
-  }
-
   function iniciarVista() {
     renderizarLista();
     renderizarDetalhe();
-    configurarFormulario();
   }
 
   document.addEventListener("componentes:prontos", iniciarVista);
   document.addEventListener("vista:pronta", iniciarVista);
-  document.addEventListener("DOMContentLoaded", configurarFormulario);
 })();
