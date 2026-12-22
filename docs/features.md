@@ -19,6 +19,7 @@ Manter o projecto concentrado no fluxo de empregabilidade e portfólios digitais
 - visualização e edição do perfil;
 - informação específica para TALENTO e EMPRESA;
 - competências, biografia e ligações profissionais;
+- competências escolhidas num diálogo (lista, «Outra competência», até 12), com a compatibilidade com cada vaga aberta enquanto se escolhe; o passo «Competências» de «Completar o perfil» fica feito com 5 ou mais;
 - foto e banner do perfil (PNG, JPEG ou WebP até 5 MB, reduzidos no navegador);
 - perfil de outro membro, com «Guardar talento» para EMPRESA.
 
@@ -31,11 +32,12 @@ Manter o projecto concentrado no fluxo de empregabilidade e portfólios digitais
 
 ### Projectos
 
-- publicação por TALENTO;
+- publicação por TALENTO, num diálogo dentro da galeria (a antiga página `create-project.html` foi retirada);
 - listagem e página individual;
-- edição e remoção pelo proprietário;
-- título, resumo, descrição, tecnologias e ligações relevantes;
-- galeria com «Partilhar no feed».
+- edição e remoção pelo proprietário; apagar pede confirmação e mantém as publicações do feed;
+- nome (3 ou mais caracteres, sem repetir outro do próprio), resumo, descrição, área, tecnologias (uma no mínimo), repositório `https://` e capa opcional;
+- galeria com filtros pelas tecnologias dos projectos do talento, «Ver projecto» e «Editar»;
+- detalhe com «Abrir repositório», «Editar» e «Partilhar no feed» para o dono.
 
 ### Oportunidades
 
@@ -45,7 +47,8 @@ Manter o projecto concentrado no fluxo de empregabilidade e portfólios digitais
 - tipo, requisitos, prazo e informação da empresa;
 - documentos pedidos (o CV é sempre pedido);
 - fechar e reabrir uma vaga;
-- compatibilidade calculada a partir das competências do talento.
+- compatibilidade calculada a partir das competências do talento;
+- as vagas de uma empresa com a conta suspensa ou banida deixam de aparecer e de aceitar candidaturas.
 
 ### Candidaturas
 
@@ -55,6 +58,7 @@ Manter o projecto concentrado no fluxo de empregabilidade e portfólios digitais
 - actualização do estado da candidatura;
 - documentos anexados (só se guardam nome, tipo e data, nunca o conteúdo), mensagem e projecto a destacar;
 - percurso Enviada, Análise, Entrevista, Resposta;
+- o talento pode retirar a candidatura antes da Resposta: pede confirmação, avisa a empresa, fica na auditoria e apaga os documentos e a nota; depois pode voltar a candidatar-se;
 - quadro da empresa com arrastar ou setas; mover um cartão limpa a decisão anterior;
 - análise com requisitos, pré-visualização simulada dos documentos e nota privada que o candidato não vê.
 

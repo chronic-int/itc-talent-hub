@@ -61,12 +61,14 @@ Projectos publicados por TALENTO:
 
 - `id`;
 - `talent_id`;
-- `titulo`;
+- `titulo` (único por talento);
+- `resumo`;
 - `descricao`;
+- `area`;
 - `tecnologias`;
-- `repository_url`;
+- `repository_url` (só `https://`);
 - `demo_url`;
-- `imagem`;
+- `capa` (imagem opcional; na demonstração fica reduzida no navegador e guardada como data URL);
 - `created_at`.
 
 ### `opportunities`
@@ -103,6 +105,7 @@ A demonstração do front-end guarda estas colecções no navegador. Ficam aqui 
 - `opportunity_documents`: documentos pedidos por uma vaga (o CV é sempre pedido);
 - `application_documents`: `application_id`, `nome`, `ficheiro`, `tipo`, `anexado_em`. O ficheiro vai para armazenamento privado no servidor, com tipo e tamanho limitados;
 - `applications` ganha `projecto_id` (projecto destacado) e `nota_privada`, visível só à empresa dona da vaga;
+- retirar uma candidatura (só o talento, antes da Resposta) apaga a linha de `applications` e os `application_documents` ligados; a retirada fica em `audit_logs` e a empresa recebe uma notificação;
 - `saved_talents`: `company_id`, `talent_id`;
 - `reports` (denúncias): `id`, `post_id` ou alvo, `reporter_id`, `motivo`, `estado`;
 - `sessions`: `id`, `user_id`, `origem`, `iniciada_em`, `suspeita`;

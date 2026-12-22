@@ -18,7 +18,6 @@
       "ver-perfil": { pagina: "perfil", caminho: "pages/community/member.html", titulo: "Perfil" },
       perfil: { pagina: "perfil", caminho: "pages/profile/profile.html", titulo: "Perfil" },
       "editar-perfil": { pagina: "perfil", caminho: "pages/profile/edit-profile.html", titulo: "Editar perfil" },
-      "criar-projecto": { pagina: "projectos", caminho: "pages/projects/create-project.html", titulo: "Publicar projecto" },
       candidaturas: { pagina: "candidaturas", caminho: "pages/opportunities/applications.html", titulo: "Candidaturas" }
     },
     empresa: {
@@ -48,7 +47,6 @@
     { teste: /\/pages\/admin\/admin-dashboard\.html$/, area: "administracao" },
     { teste: /\/pages\/projects\/projects\.html$/, area: "projectos" },
     { teste: /\/pages\/projects\/project-details\.html$/, area: "projecto" },
-    { teste: /\/pages\/projects\/create-project\.html$/, area: "criar-projecto" },
     { teste: /\/pages\/opportunities\/opportunities\.html$/, area: "oportunidades" },
     { teste: /\/pages\/opportunities\/opportunity-details\.html$/, area: "oportunidade" },
     { teste: /\/pages\/opportunities\/create-opportunity\.html$/, area: "publicar-oportunidade" },

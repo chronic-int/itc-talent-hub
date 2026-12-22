@@ -96,7 +96,8 @@
     const dialogo = ui().abrirDialogo({
       titulo: "Candidatura",
       conteudo: [cabeca, el("strong", "", "Documentos pedidos"), documentos, mensagem, escolhaProjecto,
-        el("small", "texto-suave", "Ao enviar, a empresa vê o teu perfil e estes documentos."), erro, accoes]
+        el("small", "texto-suave", "Ao enviar, a empresa vê o teu perfil e estes documentos."), erro, accoes],
+      temAlteracoes: () => Object.keys(anexos).length > 0
     });
     accoes.append(botao("Cancelar", () => dialogo.fechar()), botao("Enviar candidatura", () => {
       const resultado = comunidade().submeterCandidatura(sessao, vaga.id, { mensagem: mensagem.value, documentos: anexos, projectoId });
@@ -150,7 +151,7 @@
   }
 
   function vistaCandidaturas(sessao) {
-    const { linha, lista, caixa } = ui();
+    const { linha, lista, caixa, botao } = ui();
     const candidaturas = comunidade().listarCandidaturasDoTalento(sessao);
     const linhas = candidaturas.map((item) => linha({
       titulo: item.titulo,
@@ -158,7 +159,14 @@
       extra: passos(item.etapa, item.estado),
       etiqueta: item.estado === "Seleccionada" ? "Aceite" : item.estado,
       tom: tomDoEstado(item.estado),
-      aoAbrir: () => ui().irPara("oportunidade", { id: item.oportunidadeId })
+      aoAbrir: () => ui().irPara("oportunidade", { id: item.oportunidadeId }),
+      accoes: item.podeRetirar ? [botao("Retirar", () => ui().confirmar({
+        titulo: "Retirar a candidatura?",
+        texto: `${item.empresa} deixa de ver os teus documentos para «${item.titulo}». Podes voltar a candidatar-te enquanto a vaga estiver aberta.`,
+        rotulo: "Retirar",
+        sucesso: "Candidatura retirada.",
+        aoConfirmar: () => comunidade().retirarCandidatura(sessao, item.id)
+      }), { chave: `retirar-candidatura-${item.id}`, rotuloAcessivel: `Retirar a candidatura a ${item.titulo}` })] : []
     }));
     return caixa("", [lista(linhas, "Ainda não tens candidaturas. Começa pelas vagas.")], { classe: "caixa--lista" });
   }

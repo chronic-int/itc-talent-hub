@@ -29,11 +29,10 @@ Quando existe sessão, as páginas funcionais são abertas no `<main>` do dashbo
 |---|---|
 | `pages/dashboard.html` | Feed, com as candidaturas e as vagas compatíveis ao lado |
 | `pages/profile/profile.html` | Perfil próprio: banner, foto, edição, publicações, projectos e sobre |
-| `pages/projects/portfolio.html` | Galeria de projectos e «Partilhar no feed» |
+| `pages/projects/portfolio.html` | Galeria de projectos: criar, editar e apagar num diálogo, e «Partilhar no feed». Com `?novo=1` abre o diálogo de novo projecto |
 | `pages/opportunities/vacancies.html` | Vagas com compatibilidade e candidatura com documentos |
 | `pages/profile/edit-profile.html` | Editar o próprio perfil |
-| `pages/projects/create-project.html` | Publicar um projecto |
-| `pages/opportunities/applications.html` | Acompanhar o percurso das candidaturas (Enviada, Análise, Entrevista, Resposta) |
+| `pages/opportunities/applications.html` | Acompanhar o percurso das candidaturas (Enviada, Análise, Entrevista, Resposta) e retirá-las antes da Resposta |
 
 ## Área EMPRESA
 
@@ -76,24 +75,24 @@ As permissões no cliente melhoram a demonstração, mas não substituem autoriz
 
 - `components/navbar.html`: navegação pública e acesso à área da sessão activa;
 - `components/sidebar.html`: estrutura comum preenchida por `navigation.js`;
-- `components/mobile-navigation.html`: navegação pública, menus por perfil e folha móvel «Mais»;
+- `components/mobile-navigation.html`: navegação pública e barra de baixo da área autenticada;
 - `landing.css` e `landing.js`: página inicial com topo escuro e rede animada, demonstração interactiva de TALENTO e EMPRESA mantida só em memória, e um percurso com quatro paragens (o encontro entre projectos e empresas, o quadro de partidas com filtros, projectos em destaque e os três passos de embarque), última paragem e rodapé;
 - `session-demo.js`: autenticação local, sessão, perfil e protecção visual de rotas;
 - `rotas-internas.js`: matriz de áreas partilhadas e áreas específicas por perfil;
-- `area-autenticada.js`: troca do conteúdo central, histórico, foco e compatibilidade das ligações;
+- `area-autenticada.js`: troca do conteúdo central, histórico, foco, posição de cada separador e compatibilidade das ligações;
 - `perfil-publico.js`: campos públicos permitidos e portfólios demonstrativos;
-- `painel-ui.js` (`ITCPainel`): registo de vistas, elementos comuns, janelas com foco preso e justificação, leitura de imagens limitada (PNG, JPEG, WebP até 5 MB);
+- `painel-ui.js` (`ITCPainel`): registo de vistas, elementos comuns, janelas com foco preso e justificação (no telemóvel, painéis que sobem de baixo e fecham com o botão «voltar»), leitura de imagens limitada (PNG, JPEG, WebP até 5 MB);
 - `servicos-comunidade.js` (`ITCComunidade`): regras do feed, perfis, candidaturas com documentos, quadro da empresa e acções do administrador;
 - `vistas-comunidade.js`, `vistas-talento.js`, `vistas-empresa.js`, `vistas-admin.js`: o desenho de cada vista. Cada página interior tem `<div class="vista" data-vista="…">` e a vista volta a desenhar-se quando os dados mudam (`dados:alterados`);
-- `main.js`: componentes, cartões, mensagens e controlos acessíveis;
-- `navigation.js`: configuração única dos destinos da sidebar, barra inferior, folha «Mais» e título contextual.
+- `main.js`: componentes, cartões, mensagens, controlos acessíveis e barra de topo do telemóvel (título, pesquisa e conta);
+- `navigation.js`: configuração única dos destinos da sidebar e dos cinco separadores da barra de baixo, com «Mais» só para o administrador.
 
 ## Responsividade
 
-- entre `721px` e `900px`, a sidebar passa a painel lateral;
-- em telemóveis, a sidebar deixa de ser a navegação principal e os destinos são agrupados na navegação móvel e na folha «Mais»;
-- nas áreas autenticadas, o cabeçalho móvel apresenta o contexto actual e o avatar;
-- os destinos secundários abrem numa folha «Mais» com controlo de foco e `Escape`;
+- entre `761px` e `1080px`, a sidebar da área autenticada passa a painel lateral;
+- até `760px`, nas áreas autenticadas, a sidebar dá lugar a uma barra de baixo com cinco separadores; o administrador tem «Mais» para Empresas, Auditoria, Acessos e Feed (ver `docs/rules/DESIGN.md`);
+- até `760px`, a barra de topo mostra o logótipo ou o título da página, a pesquisa, as notificações e a conta, onde fica «Sair»;
+- os diálogos abrem como painéis que sobem de baixo, com foco preso, `Escape` e o botão «voltar» do telemóvel;
 - em telemóvel, tabelas recebem rótulos de campo e os conteúdos adaptam-se à largura disponível;
 - a página inicial passa a uma coluna abaixo de 860 px; o menu do telemóvel usa `aria-expanded` e fecha com `Escape` ou ao escolher uma ligação. A demonstração não grava dados nem altera os dados demonstrativos das outras páginas; sem JavaScript, mostra ligações para projectos e oportunidades. «Entrar» leva a `login.html` e as chamadas de registo a `register.html`, com o perfil indicado quando aplicável.
 - a revisão dos URLs de `landing.css` e `landing.js` deve avançar em conjunto quando estes ficheiros forem alterados. O canvas utiliza as dimensões do contentor e uma resolução limitada, e a animação pára quando não está visível ou com movimento reduzido.

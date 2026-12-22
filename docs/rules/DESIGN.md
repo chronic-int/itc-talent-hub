@@ -24,7 +24,7 @@ A plataforma divide-se em **dois contextos intencionais e coesos**, ambos de bas
 
 2. **Contexto Autenticado (Dashboards de TALENTO, EMPRESA e ADMINISTRADOR):**
    * Espaço de trabalho ergonómico (*Clean Professional Workspace* — fundo `#F7F8FC`).
-   * Barra lateral azul-escura (`--dashboard-sidebar-bg`, `#0B1B2E`), com texto claro, item activo em azul institucional `#364C93` e contadores discretos; encolhe para só ícones e, no telemóvel, passa para uma barra no fundo com todos os itens em texto, que desliza na horizontal. Fundo das áreas autenticadas `#F4F5F8`, conteúdo em caixas brancas com borda fina, números numa só faixa e listas compactas. Decisão do plano dos dashboards (Fase 1).
+   * Barra lateral azul-escura (`--dashboard-sidebar-bg`, `#0B1B2E`), com texto claro, item activo em azul institucional `#364C93` e contadores discretos; encolhe para só ícones e, no telemóvel (até 760 px), passa para uma barra no fundo com cinco separadores (ver «Telemóvel nas áreas autenticadas»). Fundo das áreas autenticadas `#F4F5F8`, conteúdo em caixas brancas com borda fina, números numa só faixa e listas compactas. Decisão do plano dos dashboards (Fase 1).
    * Capas de projectos, banners e ilustrações do feed são desenhos SVG gerados (traços sobre azul-escuro), com cores das variáveis `--painel-arte-*`; não se usam fotografias genéricas. Janelas de diálogo têm véu `--painel-veu`, foco preso e fecham com `Escape`; as animações de entrada desligam-se com movimento reduzido.
    * Cartões de métricas e tabelas em branco (`#FFFFFF`) com elevação suave e bordas subtis.
 
@@ -97,6 +97,16 @@ Avatares: circulares
 - **Navbar Pública:** Superfície clara, com links activos destacados em azul institucional.
 - **Cabeçalhos Internos Públicos (`cabecalho-interno`):** Fundo claro, título preto e subtítulo em azul.
 - **Barra lateral dos dashboards:** azul-escura (`#0B1B2E`), texto claro, item activo em azul institucional (`#364C93`) e foco visível em branco.
+
+### Telemóvel nas áreas autenticadas (até 760 px)
+
+As páginas públicas continuam a mudar aos 720 px. Acima de 760 px a área autenticada não muda.
+
+- **Barra de topo:** azul-escura (`--dashboard-sidebar-bg`), 56 px mais a margem segura do ecrã. Mostra o logótipo no Feed, o título da página nas outras áreas e uma seta de voltar no perfil de outra pessoa. À direita: pesquisa, notificações e conta. A pesquisa abre no lugar do título e fecha com ✕ ou `Escape`. A conta abre um painel com o nome, o papel e «Sair». O `h1` da página fica só para leitores de ecrã.
+- **Barra de baixo:** branca, com cinco separadores fixos de ícone e nome (60 px). Talento: Feed, Vagas, Projectos, Candidaturas, Perfil. Empresa: Feed, Candidatos, Vagas, Talentos, Perfil. Administrador: Geral, Contas, Conteúdo, Denúncias e «Mais» (Empresas, Auditoria, Acessos, Feed). Uma linha no topo tem uma paragem que desliza até ao separador activo. Tocar no separador activo volta ao cimo. Cada separador guarda a sua posição de scroll; um detalhe ou um perfil começa no topo.
+- **Painéis:** os diálogos e as notificações sobem de baixo, com cantos de 22 px, pega no topo e botões fixos em baixo, com a mensagem de erro ao lado. Fecham ao puxar mais de 90 px, ao tocar fora, com `Escape` ou com o botão «voltar» do telemóvel. Com texto escrito, ficheiros anexados ou escolhas alteradas, tocar fora ou puxar não fecha: aparece o aviso «Tens alterações por guardar».
+- **Movimento:** ao mudar de separador, o conteúdo entra do lado do separador escolhido; um perfil entra pela direita e, ao voltar, pela esquerda. Os botões encolhem um pouco ao toque e o «gostar» pulsa uma vez. Com `prefers-reduced-motion`, nada se mexe e os painéis fecham logo.
+- **Medidas:** alvos de 44 px nas barras e nos painéis (40 px no mínimo no resto), campos com letra de 16 px, `100dvh` e `env(safe-area-inset-*)` no topo e no fundo.
 
 ---
 

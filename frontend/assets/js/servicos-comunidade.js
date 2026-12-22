@@ -8,7 +8,7 @@
   const TIPOS_DOCUMENTO = Object.freeze(["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "image/png", "image/jpeg", "image/webp"]);
   const COLUNAS_QUADRO = Object.freeze(["Enviada", "Em análise", "Entrevista", "Em decisão"]);
   const MAXIMO_FOTOS = 4;
-  const MAXIMO_IMAGEM = 400000;
+  const MAXIMO_COMPETENCIAS = 12;
   const CATEGORIAS_REGISTO = Object.freeze(["Segurança", "Acesso", "Administração", "Conteúdo", "Recrutamento"]);
 
   const repo = () => window.ITCRepositorioLocal;
@@ -112,8 +112,7 @@
 
   function vagaVisivel(oportunidade, dados) {
     if (!oportunidade || (oportunidade.estadoModeracao || "Publicado") !== "Publicado") return false;
-    const empresa = dados.empresas.find((item) => item.id === oportunidade.empresaId);
-    return Boolean(empresa && empresa.estadoAprovacao === "Aprovada");
+    return hub().empresaPodeRecrutar(dados, dados.empresas.find((item) => item.id === oportunidade.empresaId));
   }
 
   function enriquecerPublicacao(dados, publicacao, sessao) {
@@ -183,7 +182,7 @@
   }
 
   function imagemValida(valor) {
-    return typeof valor === "string" && /^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(valor) && valor.length <= MAXIMO_IMAGEM;
+    return hub().imagemValida(valor);
   }
 
   function publicar(sessao, pedido) {
@@ -348,7 +347,8 @@
     if (sessao.tipo === "talento") {
       registo.bio = bioLimpa;
       if (competencias !== undefined) {
-        const lista = String(competencias).split(",").map((item) => texto(item, 40)).filter(Boolean).slice(0, 20);
+        const lista = [...new Set((Array.isArray(competencias) ? competencias : String(competencias).split(",")).map((item) => texto(item, 40)).filter(Boolean))];
+        if (lista.length > MAXIMO_COMPETENCIAS) return falha(`Podes ter até ${MAXIMO_COMPETENCIAS} competências.`);
         registo.competencias = lista;
         registo.competenciasTecnicas = lista;
       }
@@ -419,6 +419,7 @@
     const base = repo().lerBase();
     const oportunidade = base.oportunidades.find((item) => item.id === Number(oportunidadeId));
     if (!oportunidade) return falha("Vaga não encontrada.");
+    if (!vagaVisivel(oportunidade, base)) return falha("Esta vaga já não aceita candidaturas.");
     const pedidos = oportunidade.documentos || ["CV"];
     const falta = pedidos.filter((nome) => !documentoValido(documentos[nome]));
     if (falta.length) return falha(`Falta anexar: ${falta.join(", ")}.`);
@@ -438,6 +439,8 @@
     return guardar(dados);
   }
 
+  const ETAPA_RESPOSTA = 3;
+
   function etapaDaCandidatura(estado) {
     if (estado === "Seleccionada" || estado === "Não seleccionada" || estado === "Em decisão") return 3;
     const indice = COLUNAS_QUADRO.indexOf(estado);
@@ -451,8 +454,31 @@
       .filter((item) => item.talentoId === Number(sessao.perfilId))
       .map((item) => {
         const oportunidade = dados.oportunidades.find((o) => o.id === item.oportunidadeId);
-        return { id: item.id, oportunidadeId: item.oportunidadeId, titulo: oportunidade?.titulo || item.titulo, empresa: oportunidade?.empresa || item.empresa, estado: item.estado, etapa: etapaDaCandidatura(item.estado) };
+        const etapa = etapaDaCandidatura(item.estado);
+        return { id: item.id, oportunidadeId: item.oportunidadeId, titulo: oportunidade?.titulo || item.titulo, empresa: oportunidade?.empresa || item.empresa, estado: item.estado, etapa, podeRetirar: etapa < ETAPA_RESPOSTA };
       });
+  }
+
+  // Só o próprio talento e só antes da Resposta. Os documentos e a nota privada vivem dentro da candidatura e saem com ela.
+  function retirarCandidatura(sessao, id) {
+    if (sessao?.tipo !== "talento") return falha("Só o talento pode retirar a candidatura.");
+    const dados = repo().lerBase();
+    const indice = dados.candidaturas.findIndex((item) => item.id === Number(id));
+    const candidatura = dados.candidaturas[indice];
+    if (!candidatura || candidatura.talentoId !== Number(sessao.perfilId)) return falha("Candidatura não encontrada.");
+    if (etapaDaCandidatura(candidatura.estado) >= ETAPA_RESPOSTA) return falha("Esta candidatura já está na etapa de resposta e não pode ser retirada.");
+
+    const oportunidade = dados.oportunidades.find((item) => item.id === candidatura.oportunidadeId);
+    const titulo = oportunidade?.titulo || candidatura.titulo || "vaga";
+    dados.candidaturas.splice(indice, 1);
+    if (oportunidade) {
+      hub().adicionarNotificacao(dados, {
+        destinatarioTipo: "empresa", destinatarioId: oportunidade.empresaId, titulo: "Candidatura retirada",
+        mensagem: `${sessao.nome} retirou a candidatura a "${titulo}".`, tipo: "info", ligacao: "candidates.html"
+      });
+    }
+    registar(dados, sessao, { accao: `Retirou a candidatura a «${titulo}»`, alvo: `Candidatura #${candidatura.id}`, categoria: "Recrutamento", estadoAnterior: candidatura.estado, estadoNovo: "Retirada" });
+    return guardar(dados);
   }
 
   // ---------- Empresa ----------
@@ -743,11 +769,11 @@
   }
 
   window.ITCComunidade = {
-    TIPOS_PUBLICACAO, DOCUMENTOS_VAGA, TIPOS_DOCUMENTO, COLUNAS_QUADRO, CATEGORIAS_REGISTO, MAXIMO_FOTOS,
+    TIPOS_PUBLICACAO, DOCUMENTOS_VAGA, TIPOS_DOCUMENTO, COLUNAS_QUADRO, CATEGORIAS_REGISTO, MAXIMO_FOTOS, MAXIMO_COMPETENCIAS,
     autorDaSessao, avaliarCompatibilidade, quando,
     listarPublicacoes, publicar, alternarGosto, alternarGuardada, votar, alternarParticipacao, comentar, apagarPublicacao, denunciarPublicacao,
     obterPerfil, actualizarPerfil, definirImagem, alternarTalentoGuardado,
-    listarVagasParaTalento, submeterCandidatura, listarCandidaturasDoTalento,
+    listarVagasParaTalento, submeterCandidatura, listarCandidaturasDoTalento, retirarCandidatura,
     listarVagasDaEmpresa, publicarVaga, alternarVagaAberta, listarQuadro, moverCandidatura, decidirCandidatura, abrirAnalise, guardarNotaPrivada,
     listarTalentosParaEmpresa, contarTalentosGuardados,
     listarContas, accaoConta, listarConteudos, moderar, listarDenuncias, resolverDenuncia, listarRegistos, listarSessoes, terminarSessaoActiva, obterResumoAdmin
