@@ -551,10 +551,15 @@
     renderizar();
   });
   document.addEventListener("dados:alterados", renderizar);
+  // As vistas desenham uma versão própria até 760 px: ao passar o limite, voltam a desenhar-se.
+  window.matchMedia("(max-width: 760px)").addEventListener("change", () => {
+    fecharDialogo();
+    renderizar();
+  });
 
   window.ITCPainel = {
     el, botao, botaoTexto, etiqueta, avatar, caixa, vazio, linha, lista, filtros, mensagemErro, mostrarErro, executar,
-    abrirDialogo, fecharDialogo, tratarVoltar, historicoPronto, confirmar, pedirJustificacao, lerImagem, campoFicheiro, arteProjecto, ilustracao, banner,
+    abrirDialogo, fecharDialogo, tratarVoltar, ecraMovel, historicoPronto, confirmar, pedirJustificacao, lerImagem, campoFicheiro, arteProjecto, ilustracao, banner,
     irPara, verPerfil, parametro, estado, registarVista, redesenhar, vistaActual: () => vistaActual
   };
 })();

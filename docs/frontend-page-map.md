@@ -92,6 +92,7 @@ As permissões no cliente melhoram a demonstração, mas não substituem autoriz
 - entre `761px` e `1080px`, a sidebar da área autenticada passa a painel lateral;
 - até `760px`, nas áreas autenticadas, a sidebar dá lugar a uma barra de baixo com cinco separadores; o administrador tem «Mais» para Empresas, Auditoria, Acessos e Feed (ver `docs/rules/DESIGN.md`);
 - até `760px`, a barra de topo mostra o logótipo ou o título da página, a pesquisa, as notificações e a conta, onde fica «Sair»;
+- até `760px`, as vistas desenham uma versão própria do feed (compositor em ecrã inteiro, «⋯», comentários em painel) e dos candidatos (uma etapa de cada vez), e voltam a desenhar-se quando a largura passa esse limite;
 - os diálogos abrem como painéis que sobem de baixo, com foco preso, `Escape` e o botão «voltar» do telemóvel;
 - em telemóvel, tabelas recebem rótulos de campo e os conteúdos adaptam-se à largura disponível;
 - a página inicial passa a uma coluna abaixo de 860 px; o menu do telemóvel usa `aria-expanded` e fecha com `Escape` ou ao escolher uma ligação. A demonstração não grava dados nem altera os dados demonstrativos das outras páginas; sem JavaScript, mostra ligações para projectos e oportunidades. «Entrar» leva a `login.html` e as chamadas de registo a `register.html`, com o perfil indicado quando aplicável.

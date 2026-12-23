@@ -10,6 +10,27 @@
   const FILTROS_FEED = ["Tudo", "Projectos", "Vagas", "Eventos", "Guardados"];
   const COMPETENCIAS_PERFIL_COMPLETO = 5;
   const CATALOGO_COMPETENCIAS = Object.freeze(["HTML", "CSS", "JavaScript", "PHP", "Python", "Java", "C#", "MySQL", "Git", "UI/UX", "Figma", "Linux", "Redes", "Excel"]);
+  const SEGUNDOS_ANULAR = 5;
+  // Publicações apagadas que ainda se podem anular: ficam escondidas e só são apagadas no fim do prazo.
+  const apagarPendentes = new Map();
+
+  const TRACO = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  const ICONES = {
+    fechar: `<svg viewBox="0 0 24 24" ${TRACO}><path d="M6 6l12 12M18 6 6 18"/></svg>`,
+    mais: `<svg viewBox="0 0 24 24" ${TRACO}><path d="M12 5v14M5 12h14"/></svg>`,
+    gostar: `<svg viewBox="0 0 24 24" ${TRACO}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`,
+    comentar: `<svg viewBox="0 0 24 24" ${TRACO}><path d="M4 5h16v11H9l-5 4z"/></svg>`,
+    guardar: `<svg viewBox="0 0 24 24" ${TRACO}><path d="M6 4h12v16l-6-4-6 4z"/></svg>`,
+    opcoes: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
+  };
+
+  // Ícones fixos da interface, sem conteúdo do utilizador.
+  function icone(nome) {
+    const elemento = ui().el("span", "icone-painel");
+    elemento.setAttribute("aria-hidden", "true");
+    elemento.innerHTML = ICONES[nome];
+    return elemento;
+  }
 
   function formatarDia(valor) {
     const data = new Date(`${valor}T12:00:00`);
@@ -47,7 +68,8 @@
 
   // ---------- Compositor ----------
 
-  function desenharCompositor(sessao) {
+  // No telemóvel o compositor desenha-se dentro do painel de ecrã inteiro: «refazer» redesenha só esse painel.
+  function desenharCompositor(sessao, { refazer = () => ui().redesenhar(), ecraInteiro = false } = {}) {
     const { el, botao, avatar, campoFicheiro, mostrarErro, mensagemErro } = ui();
     const rascunho = compositor();
     const autor = comunidade().autorDaSessao(sessao);
@@ -62,7 +84,7 @@
     const linhaTipos = el("div", "grupo-botoes");
     linhaTipos.setAttribute("role", "group");
     linhaTipos.setAttribute("aria-label", "Tipo de publicação");
-    tipos.forEach((tipo) => linhaTipos.append(botao(tipo, () => { rascunho.tipo = tipo; ui().redesenhar(); }, { pressionado: rascunho.tipo === tipo, chave: `tipo-${tipo}` })));
+    tipos.forEach((tipo) => linhaTipos.append(botao(tipo, () => { rascunho.tipo = tipo; refazer(); }, { pressionado: rascunho.tipo === tipo, chave: `tipo-${tipo}` })));
     caixa.append(topo, linhaTipos);
 
     if (rascunho.fotos.length) {
@@ -73,7 +95,7 @@
         imagem.alt = `Imagem ${indice + 1} a publicar`;
         previas.append(imagem);
       });
-      previas.append(botao("Remover imagens", () => { rascunho.fotos = []; ui().redesenhar(); }, { variante: "fantasma" }));
+      previas.append(botao("Remover imagens", () => { rascunho.fotos = []; refazer(); }, { variante: "fantasma" }));
       caixa.append(previas);
     }
 
@@ -82,7 +104,7 @@
       if (!abertas.some((vaga) => vaga.id === rascunho.oportunidadeId)) rascunho.oportunidadeId = abertas[0]?.id || null;
       const linha = el("div", "grupo-botoes");
       linha.append(el("span", "texto-suave", abertas.length ? "Vaga anexada:" : "Não tens vagas abertas para anexar."));
-      abertas.forEach((vaga) => linha.append(botao(vaga.titulo, () => { rascunho.oportunidadeId = vaga.id; ui().redesenhar(); }, { pressionado: rascunho.oportunidadeId === vaga.id, chave: `vaga-anexo-${vaga.id}` })));
+      abertas.forEach((vaga) => linha.append(botao(vaga.titulo, () => { rascunho.oportunidadeId = vaga.id; refazer(); }, { pressionado: rascunho.oportunidadeId === vaga.id, chave: `vaga-anexo-${vaga.id}` })));
       caixa.append(linha);
     }
     if (rascunho.extra === "sondagem") {
@@ -100,7 +122,7 @@
       if (!meus.some((projecto) => projecto.id === rascunho.projectoId)) rascunho.projectoId = meus[0]?.id || null;
       const linha = el("div", "grupo-botoes");
       linha.append(el("span", "texto-suave", "Projecto anexado:"));
-      meus.forEach((projecto) => linha.append(botao(projecto.titulo, () => { rascunho.projectoId = projecto.id; ui().redesenhar(); }, { pressionado: rascunho.projectoId === projecto.id, chave: `proj-anexo-${projecto.id}` })));
+      meus.forEach((projecto) => linha.append(botao(projecto.titulo, () => { rascunho.projectoId = projecto.id; refazer(); }, { pressionado: rascunho.projectoId === projecto.id, chave: `proj-anexo-${projecto.id}` })));
       caixa.append(linha);
     }
 
@@ -119,31 +141,83 @@
           const lidas = await Promise.all(ficheiros.slice(0, livres).map((ficheiro) => ui().lerImagem(ficheiro, 1000)));
           rascunho.fotos.push(...lidas);
           rascunho.erro = ficheiros.length > livres ? `Só ficaram ${livres} imagens: o máximo é ${comunidade().MAXIMO_FOTOS}.` : "";
-          ui().redesenhar();
+          refazer();
         } catch (falha) {
           mostrarErro(erro, falha.message);
         }
       }
     }));
     const extras = [["sondagem", "Sondagem"], ["evento", "Evento"], ...(sessao.tipo === "talento" ? [["projecto", "Anexar projecto"]] : [])];
-    extras.forEach(([chave, rotulo]) => barra.append(botao(rotulo, () => { rascunho.extra = rascunho.extra === chave ? "" : chave; rascunho.erro = ""; ui().redesenhar(); }, { pressionado: rascunho.extra === chave, chave: `extra-${chave}` })));
-    barra.append(el("span", "espacador"), botao("Publicar", () => {
-      const resultado = comunidade().publicar(sessao, {
-        tipo: rascunho.tipo, texto: rascunho.texto, fotos: rascunho.fotos, extra: rascunho.extra, opcoes: [rascunho.op1, rascunho.op2],
-        evento: { nome: rascunho.evNome, data: rascunho.evData }, projectoId: rascunho.projectoId, oportunidadeId: rascunho.oportunidadeId
-      });
-      if (!resultado.sucesso) {
-        rascunho.erro = resultado.erro;
-        ui().redesenhar();
-        return;
-      }
-      limparCompositor();
-      ui().estado("feed", { filtro: "Tudo" }).filtro = "Tudo";
-      ui().executar(resultado, { sucesso: "Publicado no feed." });
-    }, { variante: "primario", chave: "publicar" }));
+    extras.forEach(([chave, rotulo]) => barra.append(botao(rotulo, () => { rascunho.extra = rascunho.extra === chave ? "" : chave; rascunho.erro = ""; refazer(); }, { pressionado: rascunho.extra === chave, chave: `extra-${chave}` })));
+    if (!ecraInteiro) barra.append(el("span", "espacador"), botao("Publicar", () => publicarRascunho(sessao, refazer), { variante: "primario", chave: "publicar" }));
     caixa.append(barra, erro);
+    if (ecraInteiro) caixa.classList.add("compositor--ecra-inteiro");
     if (rascunho.erro) ui().mostrarErro(erro, rascunho.erro);
     return caixa;
+  }
+
+  function publicarRascunho(sessao, refazer, aoPublicar) {
+    const rascunho = compositor();
+    const resultado = comunidade().publicar(sessao, {
+      tipo: rascunho.tipo, texto: rascunho.texto, fotos: rascunho.fotos, extra: rascunho.extra, opcoes: [rascunho.op1, rascunho.op2],
+      evento: { nome: rascunho.evNome, data: rascunho.evData }, projectoId: rascunho.projectoId, oportunidadeId: rascunho.oportunidadeId
+    });
+    if (!resultado.sucesso) {
+      rascunho.erro = resultado.erro;
+      refazer();
+      return;
+    }
+    limparCompositor();
+    ui().estado("feed", { filtro: "Tudo" }).filtro = "Tudo";
+    aoPublicar?.();
+    ui().executar(resultado, { sucesso: "Publicado no feed." });
+  }
+
+  // Telemóvel: «Nova publicação» em ecrã inteiro, com o mesmo rascunho do compositor.
+  function abrirCompositor(sessao) {
+    const { el, botao } = ui();
+    const corpo = el("div", "compositor-ecra__corpo");
+    const desenhar = () => {
+      const chave = document.activeElement?.dataset?.chaveFoco;
+      corpo.replaceChildren(desenharCompositor(sessao, { refazer: desenhar, ecraInteiro: true }));
+      if (chave) corpo.querySelector(`[data-chave-foco="${CSS.escape(chave)}"]`)?.focus();
+    };
+    const topo = el("header", "compositor-ecra__topo");
+    const fechar = botao("", () => dialogo.fechar(), { variante: "icone", rotuloAcessivel: "Fechar sem publicar" });
+    fechar.append(icone("fechar"));
+    topo.append(fechar, el("h2", "dialogo-painel__titulo", "Nova publicação"),
+      botao("Publicar", () => publicarRascunho(sessao, desenhar, () => dialogo.fechar()), { variante: "primario" }));
+    desenhar();
+    const dialogo = ui().abrirDialogo({ titulo: "Nova publicação", largura: "ecra-inteiro", conteudo: [topo, corpo] });
+    corpo.querySelector("textarea")?.focus();
+  }
+
+  // Telemóvel: o compositor fica reduzido a uma linha que abre a publicação em ecrã inteiro.
+  function compositorReduzido(sessao) {
+    const { el, avatar } = ui();
+    const autor = comunidade().autorDaSessao(sessao);
+    const eu = comunidade().obterPerfil(sessao, autor.autorTipo, autor.autorId) || { iniciais: sessao.iniciais };
+    const caixa = el("section", "caixa compositor-reduzido");
+    caixa.setAttribute("aria-label", "Nova publicação");
+    const abrir = el("button", "compositor-reduzido__abrir", compositor().texto || "Partilha algo com a comunidade");
+    abrir.type = "button";
+    abrir.dataset.chaveFoco = "abrir-compositor";
+    abrir.addEventListener("click", () => abrirCompositor(sessao));
+    caixa.append(avatar(eu), abrir);
+    return caixa;
+  }
+
+  // Botão flutuante que aparece quando a linha de publicar sai do ecrã.
+  let observadorCompositor = null;
+  function botaoFlutuante(sessao, alvo) {
+    const { botao } = ui();
+    const flutuante = botao("", () => abrirCompositor(sessao), { variante: "flutuante", rotuloAcessivel: "Nova publicação" });
+    flutuante.append(icone("mais"));
+    flutuante.hidden = true;
+    observadorCompositor?.disconnect();
+    observadorCompositor = new IntersectionObserver(([entrada]) => { flutuante.hidden = entrada.isIntersecting; });
+    observadorCompositor.observe(alvo);
+    return flutuante;
   }
 
   // ---------- Publicação ----------
@@ -167,6 +241,12 @@
     const quem = el("span", "publicacao__quem");
     quem.append(botaoTexto(publicacao.autor.nome, verAutor, "publicacao__nome"), el("small", "", `${publicacao.autor.papel} · ${publicacao.quando}`));
     cabeca.append(botaoAvatar, quem, etiqueta(publicacao.tipo));
+    const movel = ui().ecraMovel();
+    if (movel) {
+      const opcoes = botao("", () => abrirOpcoesPublicacao(sessao, publicacao), { variante: "icone", rotuloAcessivel: `Opções da publicação de ${publicacao.autor.nome}`, chave: `opcoes-${id}` });
+      opcoes.append(icone("opcoes"));
+      cabeca.append(opcoes);
+    }
     artigo.append(cabeca);
 
     if (publicacao.texto) artigo.append(el("p", "publicacao__texto", publicacao.texto));
@@ -235,9 +315,17 @@
       estadoFeed.gostoAnimado = publicacao.gostei ? null : id;
       accao(comunidade().alternarGosto)();
     }, { variante: "fantasma", pressionado: publicacao.gostei, rotuloAcessivel: `Gostar · ${publicacao.gostos}`, chave: `gosto-${id}` });
+    if (ui().ecraMovel()) {
+      botaoGosto.replaceChildren(icone("gostar"), el("span", "", publicacao.gostos));
+      botaoGosto.classList.add("botao-painel--com-icone");
+    }
     if (estadoFeed.gostoAnimado === id && publicacao.gostei) {
       botaoGosto.classList.add("botao-gosto--animado");
       estadoFeed.gostoAnimado = null;
+    }
+    if (movel) {
+      artigo.append(accoesMoveis(sessao, publicacao, botaoGosto, accao));
+      return artigo;
     }
     const accoes = el("div", "publicacao__accoes");
     accoes.append(
@@ -250,9 +338,7 @@
       botao(publicacao.guardada ? "★ Guardado" : "☆ Guardar", accao(comunidade().alternarGuardada), { variante: "fantasma", pressionado: publicacao.guardada, chave: `guardar-${id}` })
     );
     if (publicacao.minha) {
-      accoes.append(botao("Apagar", () => {
-        if (window.confirm("Apagar esta publicação? Não se pode desfazer.")) ui().executar(comunidade().apagarPublicacao(sessao, id), { sucesso: "Publicação apagada." });
-      }, { variante: "fantasma" }));
+      accoes.append(botao("Apagar", () => apagarComAnular(sessao, id), { variante: "fantasma" }));
     } else if (sessao.tipo !== "administrador") {
       accoes.append(botao(publicacao.denunciada ? "Denunciado" : "Denunciar", () => {
         if (!publicacao.denunciada) ui().executar(comunidade().denunciarPublicacao(sessao, id), { sucesso: "Denúncia enviada à administração." });
@@ -285,6 +371,117 @@
       artigo.append(zona);
     }
     return artigo;
+  }
+
+  function accoesMoveis(sessao, publicacao, botaoGosto, accao) {
+    const { el, botao } = ui();
+    const id = publicacao.id;
+    const accoes = el("div", "publicacao__accoes publicacao__accoes--icones");
+    const comentar = botao("", () => abrirComentarios(sessao, id), { variante: "fantasma", rotuloAcessivel: `Comentários · ${publicacao.comentarios.length}`, chave: `comentar-${id}` });
+    comentar.classList.add("botao-painel--com-icone");
+    comentar.append(icone("comentar"), el("span", "", publicacao.comentarios.length));
+    const guardar = botao("", accao(comunidade().alternarGuardada), { variante: "fantasma", pressionado: publicacao.guardada, rotuloAcessivel: publicacao.guardada ? "Guardada" : "Guardar", chave: `guardar-${id}` });
+    guardar.classList.add("botao-painel--com-icone");
+    guardar.append(icone("guardar"));
+    accoes.append(botaoGosto, comentar, el("span", "espacador"), guardar);
+    return accoes;
+  }
+
+  // «⋯» no telemóvel: ver o perfil do autor e, conforme a publicação, apagar ou denunciar.
+  function abrirOpcoesPublicacao(sessao, publicacao) {
+    const { el } = ui();
+    const lista = el("div", "lista-mais");
+    const opcao = (texto, aoEscolher, classe = "") => {
+      const elemento = el("button", `lista-mais__item ${classe}`.trim(), texto);
+      elemento.type = "button";
+      elemento.addEventListener("click", () => {
+        dialogo.fechar();
+        aoEscolher();
+      });
+      lista.append(elemento);
+      return elemento;
+    };
+    opcao(`Ver perfil de ${publicacao.autor.nome}`, () => ui().verPerfil(publicacao.autor.tipo, publicacao.autor.id));
+    if (publicacao.minha) {
+      opcao("Apagar", () => apagarComAnular(sessao, publicacao.id), "lista-mais__item--perigo");
+    } else if (sessao.tipo !== "administrador") {
+      const denunciar = opcao(publicacao.denunciada ? "Já denunciaste esta publicação" : "Denunciar", () => ui().executar(comunidade().denunciarPublicacao(sessao, publicacao.id), { sucesso: "Denúncia enviada à administração." }));
+      denunciar.disabled = Boolean(publicacao.denunciada);
+    }
+    const dialogo = ui().abrirDialogo({ titulo: "Publicação", largura: "estreito", conteudo: [cabecaPainel("Publicação", () => dialogo.fechar()), lista] });
+  }
+
+  function cabecaPainel(titulo, aoFechar) {
+    const { el, botao } = ui();
+    const cabeca = el("header", "cabeca-painel");
+    const fechar = botao("", aoFechar, { variante: "icone", rotuloAcessivel: "Fechar" });
+    fechar.append(icone("fechar"));
+    cabeca.append(el("h2", "dialogo-painel__titulo", titulo), fechar);
+    return cabeca;
+  }
+
+  // Comentários num painel (telemóvel). A lista volta a ler-se do serviço depois de cada envio.
+  function abrirComentarios(sessao, id) {
+    const { el } = ui();
+    const estadoFeed = ui().estado("feed", { filtro: "Tudo", abertos: new Set(), comentario: "" });
+    const lista = el("div", "comentarios-painel");
+    const desenharLista = () => {
+      const publicacao = comunidade().listarPublicacoes(sessao, { filtro: "Tudo" }).find((item) => item.id === id);
+      const comentarios = publicacao?.comentarios || [];
+      lista.replaceChildren(...(comentarios.length ? comentarios.map((comentario) => {
+        const linha = el("div", "comentario-painel");
+        const balao = el("p", "comentario-painel__balao");
+        balao.append(el("strong", "", comentario.autor), el("span", "", comentario.texto));
+        linha.append(balao);
+        return linha;
+      }) : [el("p", "texto-suave", "Ainda não há comentários. Escreve o primeiro.")]));
+    };
+    desenharLista();
+    const formulario = el("form", "publicacao__comentar");
+    const campo = campoTexto(estadoFeed.comentario, "Escreve um comentário", (valor) => { estadoFeed.comentario = valor; });
+    campo.maxLength = 500;
+    const enviar = el("button", "botao-painel botao-painel--primario", "Enviar");
+    enviar.type = "submit";
+    const erro = ui().mensagemErro();
+    formulario.append(campo, enviar);
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      const resultado = comunidade().comentar(sessao, id, campo.value);
+      if (!ui().executar(resultado, { erroEm: erro })) return;
+      estadoFeed.comentario = "";
+      campo.value = "";
+      ui().mostrarErro(erro, "");
+      desenharLista();
+      campo.focus();
+    });
+    const dialogo = ui().abrirDialogo({ titulo: "Comentários", conteudo: [cabecaPainel("Comentários", () => dialogo.fechar()), lista, erro, formulario] });
+    campo.focus();
+  }
+
+  // Apagar não pede confirmação: a publicação some logo e pode anular-se durante alguns segundos.
+  function apagarComAnular(sessao, id) {
+    const confirmar = () => {
+      if (!apagarPendentes.has(id)) return;
+      apagarPendentes.delete(id);
+      ui().executar(comunidade().apagarPublicacao(sessao, id));
+    };
+    apagarPendentes.set(id, window.setTimeout(confirmar, SEGUNDOS_ANULAR * 1000));
+    ui().redesenhar();
+    // A publicação saiu do ecrã: o foco passa para «Anular», para a decisão poder ser desfeita com o teclado.
+    const toast = window.ITCTalentHub.mostrarToast("Publicação apagada.", "sucesso", {
+      accao: {
+        rotulo: "Anular",
+        duracao: SEGUNDOS_ANULAR * 1000,
+        aoClicar: () => {
+          window.clearTimeout(apagarPendentes.get(id));
+          apagarPendentes.delete(id);
+          ui().redesenhar();
+          document.querySelector(`[data-chave-foco="gosto-${id}"]`)?.focus();
+          window.ITCTalentHub.mostrarToast("A publicação voltou ao feed.");
+        }
+      }
+    });
+    toast.querySelector(".toast__accao")?.focus();
   }
 
   // ---------- Coluna lateral ----------
@@ -343,7 +540,8 @@
     return grelha;
   }
 
-  function listaPublicacoes(sessao, publicacoes, textoVazio) {
+  function listaPublicacoes(sessao, todas, textoVazio) {
+    const publicacoes = todas.filter((publicacao) => !apagarPendentes.has(publicacao.id));
     if (!publicacoes.length) return [ui().el("p", "caixa caixa__vazio", textoVazio)];
     return publicacoes.map((publicacao) => desenharPublicacao(sessao, publicacao));
   }
@@ -353,12 +551,15 @@
   function vistaFeed(sessao) {
     const estadoFeed = ui().estado("feed", { filtro: "Tudo", abertos: new Set(), comentario: "" });
     const publicacoes = comunidade().listarPublicacoes(sessao, { filtro: estadoFeed.filtro });
+    const movel = ui().ecraMovel();
+    const reduzido = movel ? compositorReduzido(sessao) : null;
     const principal = [
-      desenharCompositor(sessao),
+      reduzido || desenharCompositor(sessao),
       ui().filtros(FILTROS_FEED, estadoFeed.filtro, (nome) => { estadoFeed.filtro = nome; ui().redesenhar(); }, "Filtrar o feed"),
       ...listaPublicacoes(sessao, publicacoes, estadoFeed.filtro === "Guardados" ? "Ainda não guardaste publicações." : "Ainda não há publicações aqui. Publica a primeira.")
     ];
-    return colunas(principal, lateralDoFeed(sessao));
+    const grelha = colunas(principal, lateralDoFeed(sessao));
+    return movel ? [grelha, botaoFlutuante(sessao, reduzido)] : grelha;
   }
 
   // ---------- Perfil ----------

@@ -108,6 +108,17 @@ As páginas públicas continuam a mudar aos 720 px. Acima de 760 px a área aute
 - **Movimento:** ao mudar de separador, o conteúdo entra do lado do separador escolhido; um perfil entra pela direita e, ao voltar, pela esquerda. Os botões encolhem um pouco ao toque e o «gostar» pulsa uma vez. Com `prefers-reduced-motion`, nada se mexe e os painéis fecham logo.
 - **Medidas:** alvos de 44 px nas barras e nos painéis (40 px no mínimo no resto), campos com letra de 16 px, `100dvh` e `env(safe-area-inset-*)` no topo e no fundo.
 
+### Ecrãs no telemóvel (até 760 px)
+
+- **Feed:** números numa só linha; «Partilha algo com a comunidade» abre «Nova publicação» em ecrã inteiro, com o mesmo rascunho do computador; um botão flutuante «+» aparece quando essa linha sai do ecrã. Gostar, comentar e guardar são ícones com o número; «⋯» abre um painel com «Ver perfil» e «Apagar» ou «Denunciar». Os comentários abrem num painel.
+- **Apagar com «Anular»** (também no computador): a publicação some logo, a mensagem «Publicação apagada.» tem o botão «Anular» com o foco, e só é apagada ao fim de 5 segundos.
+- **Filtros:** numa só linha que desliza, em pílulas.
+- **Listas** (vagas, vagas da empresa, contas): os botões de cada linha ocupam a largura toda, em partes iguais.
+- **Perfil:** banner de margem a margem, «Alterar banner» e «Alterar foto» sobre o banner, foto sobreposta, números em três colunas e separadores a toda a largura.
+- **Candidatos:** quatro etapas no topo e uma coluna de cada vez; muda-se tocando na etapa ou deslizando para o lado. «‹ Etapa anterior» e «Passar a …» substituem as setas; não há arrastar.
+- **Talentos:** cartões compactos, sem banner, com a foto ao lado do nome.
+- A explicação por baixo do título das páginas não aparece no telemóvel.
+
 ---
 
 ## Elementos Proibidos (Directrizes Estritas)

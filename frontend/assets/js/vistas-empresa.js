@@ -166,7 +166,10 @@
   function vistaQuadro(sessao) {
     const { el, botao, avatar, etiqueta } = ui();
     const cartoes = comunidade().listarQuadro(sessao);
-    const quadro = el("div", "quadro");
+    // No telemóvel vê-se uma etapa de cada vez: muda-se com as etapas do topo ou deslizando para o lado.
+    const movel = ui().ecraMovel();
+    const estadoQuadro = ui().estado("quadro", { etapa: 0 });
+    const quadro = el("div", movel ? "quadro quadro--movel" : "quadro");
     quadro.setAttribute("aria-label", "Candidaturas por etapa");
     const mover = (id, coluna, nome) => {
       if (coluna < 0 || coluna >= NOMES_COLUNAS.length) return;
@@ -195,7 +198,7 @@
 
       itens.forEach((cartao) => {
         const artigo = el("article", "caixa cartao-candidato");
-        artigo.draggable = true;
+        artigo.draggable = !movel;
         artigo.dataset.pesquisavel = "true";
         artigo.addEventListener("dragstart", (evento) => {
           evento.dataTransfer.setData("text/plain", String(cartao.id));
@@ -215,14 +218,81 @@
         const avancar = botao("›", () => mover(cartao.id, indice + 1, cartao.nome), { rotuloAcessivel: `Avançar ${cartao.nome} para ${NOMES_COLUNAS[indice + 1] || ""}`, chave: `avancar-${cartao.id}` });
         recuar.disabled = indice === 0;
         avancar.disabled = indice === NOMES_COLUNAS.length - 1;
-        rodape.append(etiqueta(`${cartao.compatibilidade}%`), ...(decisao ? [etiqueta(decisao[0], decisao[1])] : []), el("span", "espacador"), recuar, avancar);
-        artigo.append(topo, accoes, rodape);
+        if (movel) {
+          recuar.textContent = `‹ ${NOMES_COLUNAS[indice - 1] || ""}`;
+          avancar.textContent = `Passar a ${NOMES_COLUNAS[indice + 1] || ""} ›`;
+          avancar.removeAttribute("aria-label");
+          recuar.hidden = indice === 0;
+          avancar.hidden = indice === NOMES_COLUNAS.length - 1;
+          const etiquetas = el("div", "grupo-etiquetas");
+          etiquetas.append(etiqueta(`${cartao.compatibilidade}% compatível`), ...(decisao ? [etiqueta(decisao[0], decisao[1])] : []));
+          const mudar = el("div", "cartao-candidato__mudar");
+          mudar.append(recuar, avancar);
+          artigo.append(topo, accoes, etiquetas, mudar);
+        } else {
+          rodape.append(etiqueta(`${cartao.compatibilidade}%`), ...(decisao ? [etiqueta(decisao[0], decisao[1])] : []), el("span", "espacador"), recuar, avancar);
+          artigo.append(topo, accoes, rodape);
+        }
         coluna.append(artigo);
       });
       if (!itens.length) coluna.append(el("p", "quadro__vazio", "Sem candidaturas."));
       quadro.append(coluna);
     });
-    return quadro;
+    return movel ? quadroMovel(quadro, cartoes, estadoQuadro) : quadro;
+  }
+
+  function quadroMovel(quadro, cartoes, estadoQuadro) {
+    const { el } = ui();
+    const etapas = el("div", "etapas-quadro");
+    etapas.setAttribute("role", "group");
+    etapas.setAttribute("aria-label", "Etapas das candidaturas");
+    const botoes = NOMES_COLUNAS.map((nome, indice) => {
+      const botao = el("button", "etapas-quadro__etapa");
+      botao.type = "button";
+      botao.dataset.chaveFoco = `etapa-${indice}`;
+      const total = cartoes.filter((cartao) => cartao.coluna === indice).length;
+      botao.append(el("span", "etapas-quadro__numero", total), el("span", "", nome));
+      botao.setAttribute("aria-label", `${nome}: ${total}`);
+      botao.addEventListener("click", () => irParaEtapa(indice, true));
+      etapas.append(botao);
+      return botao;
+    });
+    const colunas = [...quadro.children];
+
+    function marcar(indice) {
+      estadoQuadro.etapa = indice;
+      botoes.forEach((botao, posicao) => botao.setAttribute("aria-pressed", String(posicao === indice)));
+      colunas.forEach((coluna, posicao) => { coluna.inert = posicao !== indice; });
+    }
+
+    // Enquanto o quadro desliza até à etapa escolhida, as posições intermédias não mudam a etapa activa.
+    let destino = null;
+    let fimDestino = null;
+    function irParaEtapa(indice, animar) {
+      marcar(indice);
+      destino = indice;
+      window.clearTimeout(fimDestino);
+      fimDestino = window.setTimeout(() => { destino = null; }, 1000);
+      const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      quadro.scrollTo({ left: indice * quadro.clientWidth, behavior: animar && !reduzido ? "smooth" : "auto" });
+    }
+
+    // Ao deslizar com o dedo, a etapa activa acompanha a coluna que ficou no ecrã.
+    let espera = null;
+    quadro.addEventListener("scroll", () => {
+      window.clearTimeout(espera);
+      espera = window.setTimeout(() => {
+        const indice = Math.round(quadro.scrollLeft / Math.max(1, quadro.clientWidth));
+        if (destino !== null) {
+          if (indice === destino) destino = null;
+          return;
+        }
+        if (indice !== estadoQuadro.etapa) marcar(indice);
+      }, 80);
+    });
+    marcar(estadoQuadro.etapa);
+    window.requestAnimationFrame(() => irParaEtapa(estadoQuadro.etapa, false));
+    return [etapas, quadro];
   }
 
   // ---------- Talentos ----------

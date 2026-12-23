@@ -27,7 +27,7 @@ Manter o projecto concentrado no fluxo de empregabilidade e portfólios digitais
 
 - publicações dos três perfis: Projecto, Conquista, Pergunta, Evento e, para EMPRESA, Vaga;
 - imagens, sondagem, evento com participação e projecto anexado;
-- gostar, comentar, guardar, apagar a própria publicação e denunciar;
+- gostar, comentar, guardar, apagar a própria publicação e denunciar; apagar não pede confirmação: a publicação some logo e pode anular-se durante 5 segundos, e só então é apagada;
 - filtros Tudo, Projectos, Vagas, Eventos e Guardados.
 
 ### Projectos
