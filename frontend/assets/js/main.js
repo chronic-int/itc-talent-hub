@@ -181,7 +181,8 @@
     return cartao;
   }
 
-  function mostrarToast(mensagem, tipo = "sucesso") {
+  // Uma acção opcional (por exemplo «Anular») aparece como botão dentro da mensagem e fecha-a.
+  function mostrarToast(mensagem, tipo = "sucesso", { accao } = {}) {
     let regiao = seleccionar(".regiao-toast");
 
     if (!regiao) {
@@ -208,9 +209,22 @@
     fechar.textContent = "×";
     fechar.addEventListener("click", () => toast.remove());
 
-    toast.append(indicador, texto, fechar);
+    toast.append(indicador, texto);
+    if (accao) {
+      const botaoAccao = document.createElement("button");
+      botaoAccao.type = "button";
+      botaoAccao.className = "toast__accao";
+      botaoAccao.textContent = accao.rotulo;
+      botaoAccao.addEventListener("click", () => {
+        toast.remove();
+        accao.aoClicar();
+      });
+      toast.append(botaoAccao);
+    }
+    toast.append(fechar);
     regiao.append(toast);
-    window.setTimeout(() => toast.remove(), 5200);
+    window.setTimeout(() => toast.remove(), accao?.duracao || 5200);
+    return toast;
   }
 
   function activarNavegacao() {

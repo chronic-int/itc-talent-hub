@@ -579,8 +579,10 @@
     padding-bottom: calc(var(--altura-navegacao-movel) + env(safe-area-inset-bottom));
   }
 
+  /* O conteúdo que entra pelo lado não pode alargar a página durante a animação. */
   .app-shell {
     min-height: 100dvh;
+    overflow-x: clip;
   }
 
   .sidebar,
@@ -1069,5 +1071,254 @@
   .pagina-aplicacao button:active,
   .pagina-aplicacao .botao-painel:active {
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   ECRÃS NO TELEMÓVEL (até 760 px): feed, filtros, listas, perfil, candidatos e talentos
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  /* O título está na barra de topo e a explicação da página não cabe no ecrã. */
+  #conteudo .cabeca-pagina {
+    margin-bottom: 0;
+  }
+
+  #conteudo .cabeca-pagina > p {
+    display: none;
+  }
+
+  /* Alvos de toque: 40 px no mínimo, 44 px nos principais */
+  .pagina-aplicacao .botao-painel {
+    min-height: 40px;
+    font-size: 0.9rem;
+  }
+
+  .pagina-aplicacao .botao-painel--primario,
+  .pagina-aplicacao .botao-painel--icone,
+  .linha-lista__accoes .botao-painel,
+  .cartao-candidato .botao-painel,
+  .cartao-talento .botao-painel {
+    min-height: 44px;
+  }
+
+  /* Números do feed numa só linha */
+  .faixa-numeros {
+    flex-wrap: nowrap;
+  }
+
+  .faixa-numeros__item {
+    min-width: 0;
+    padding: 10px 8px;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  .faixa-numeros__item strong {
+    font-size: 1.2rem;
+  }
+
+  /* Filtros numa só linha que desliza */
+  .filtros-painel {
+    margin-inline: -16px;
+    padding: 2px 16px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+
+  .filtros-painel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filtros-painel > .botao-painel {
+    flex: 0 0 auto;
+    border-radius: 999px;
+  }
+
+  /* Publicações: gostar, comentar e guardar com ícones */
+  .publicacao__accoes--icones {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .publicacao__accoes--icones .botao-painel {
+    min-height: 44px;
+  }
+
+  .publicacao__cabeca .botao-painel--icone {
+    margin: -8px -8px 0 0;
+  }
+
+  .dialogo-painel--ecra-inteiro {
+    height: 100dvh;
+    max-height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    border-radius: 0;
+  }
+
+  .dialogo-painel--ecra-inteiro .dialogo-painel__pega {
+    display: none;
+  }
+
+  .compositor-ecra__topo {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0 -18px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--dashboard-borda);
+    background: var(--dashboard-card);
+  }
+
+  /* Listas: botões alinhados e com a mesma largura */
+  .linha-lista__accoes {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .linha-lista__accoes > * {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  /* Perfil: banner de margem a margem e foto sobreposta */
+  .perfil-cabeca {
+    position: relative;
+    margin: -20px -16px 0;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+
+  .perfil-cabeca .perfil-capa {
+    height: 130px;
+  }
+
+  .perfil-cabeca__imagens {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 0;
+  }
+
+  .perfil-cabeca__imagens .botao-painel,
+  .perfil-cabeca__imagens label {
+    border-color: transparent;
+    background: var(--dashboard-sidebar-bg);
+    color: #FFFFFF;
+  }
+
+  .perfil-cabeca__corpo {
+    padding-inline: 16px;
+  }
+
+  .perfil-cabeca__imagens + .perfil-cabeca__corpo .avatar-painel--perfil {
+    margin-top: -48px;
+  }
+
+  .perfil-cabeca__numeros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .perfil-cabeca__numeros span {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.86rem;
+  }
+
+  .abas-perfil {
+    padding: 0;
+  }
+
+  .aba-perfil {
+    min-height: 48px;
+    flex: 1 1 0;
+  }
+
+  /* Candidatos: uma etapa de cada vez, a deslizar para o lado */
+  .quadro--movel {
+    display: flex;
+    margin-inline: -16px;
+    overflow-x: auto;
+    gap: 0;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .quadro--movel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quadro--movel .quadro__coluna {
+    min-height: 200px;
+    padding: 12px 16px;
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    scroll-snap-align: start;
+  }
+
+  .quadro--movel .quadro__cabeca {
+    display: none;
+  }
+
+  .quadro--movel .cartao-candidato {
+    padding: 14px;
+    cursor: default;
+  }
+
+  .cartao-candidato .grupo-botoes > * {
+    flex: 1 1 0;
+  }
+
+  /* Talentos: cartões compactos, sem banner */
+  .cartao-talento__capa {
+    display: none;
+  }
+
+  .cartao-talento__corpo {
+    display: grid;
+    padding: 14px;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 6px;
+  }
+
+  .cartao-talento__corpo > * {
+    grid-column: 1 / -1;
+  }
+
+  .cartao-talento__corpo > .avatar-painel--cartao {
+    width: 64px;
+    height: 64px;
+    margin-top: 0;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+
+  .cartao-talento__corpo > .cartao-talento__nome,
+  .cartao-talento__corpo > small,
+  .cartao-talento__corpo > .grupo-etiquetas {
+    grid-column: 2;
+  }
+
+  .cartao-talento__nome {
+    justify-self: start;
+  }
+
+  .cartao-talento .grupo-botoes {
+    flex-wrap: nowrap;
+  }
+
+  .cartao-talento .botao-painel--cheio {
+    flex: 1;
   }
 }

@@ -3612,3 +3612,240 @@ p.caixa.caixa__vazio {
   line-height: 22px;
   text-align: center;
 }
+
+/* ==========================================================================
+   ECRÃS NO TELEMÓVEL (Fase 3): componentes que as vistas só desenham até 760 px
+   ========================================================================== */
+
+.icone-painel {
+  display: inline-flex;
+}
+
+.icone-painel svg {
+  width: 22px;
+  height: 22px;
+}
+
+.botao-painel--icone {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--dashboard-texto-corpo);
+}
+
+.botao-painel--icone:hover,
+.botao-painel--icone:focus-visible {
+  border-color: transparent;
+  background: var(--itc-azul-suave);
+}
+
+.botao-painel--com-icone {
+  gap: 6px;
+}
+
+.botao-painel--com-icone[aria-pressed="true"] .icone-painel svg {
+  fill: currentColor;
+}
+
+.botao-painel--flutuante {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(var(--altura-navegacao-movel) + env(safe-area-inset-bottom) + 16px);
+  z-index: 400;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--itc-azul);
+  color: #FFFFFF;
+  box-shadow: var(--itc-azul-glow-forte);
+}
+
+.botao-painel--flutuante:hover,
+.botao-painel--flutuante:focus-visible {
+  background: var(--itc-azul-hover);
+}
+
+.botao-painel--flutuante[hidden] {
+  display: none;
+}
+
+.toast__accao {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--itc-azul);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.toast__accao:hover,
+.toast__accao:focus-visible {
+  background: var(--itc-azul-suave);
+}
+
+button.lista-mais__item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.lista-mais__item:disabled {
+  color: var(--dashboard-texto-suave);
+  cursor: default;
+}
+
+.lista-mais__item--perigo {
+  color: var(--erro-texto);
+}
+
+.cabeca-painel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.comentarios-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comentario-painel__balao {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--dashboard-card-cabecalho);
+  color: var(--dashboard-texto-corpo);
+  overflow-wrap: anywhere;
+}
+
+.comentario-painel__balao strong {
+  color: var(--dashboard-texto-titulo);
+  font-size: 0.86rem;
+}
+
+.compositor-reduzido {
+  display: flex;
+  padding: 12px;
+  align-items: center;
+  gap: 12px;
+}
+
+.compositor-reduzido__abrir {
+  overflow: hidden;
+  min-height: 44px;
+  padding: 0 16px;
+  flex: 1;
+  border: 1px solid var(--dashboard-borda);
+  border-radius: 999px;
+  background: var(--dashboard-card);
+  color: var(--dashboard-texto-suave);
+  font: inherit;
+  font-size: 1rem;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.compositor-reduzido__abrir:hover,
+.compositor-reduzido__abrir:focus-visible {
+  border-color: var(--itc-azul);
+}
+
+.compositor-ecra__topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compositor-ecra__topo .dialogo-painel__titulo {
+  flex: 1;
+}
+
+.compositor--ecra-inteiro {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+/* As etapas encostam à barra de topo: anulam o espaço de cima do conteúdo no telemóvel (20 px). */
+.etapas-quadro {
+  display: grid;
+  margin: -20px -16px 4px;
+  padding: 8px 8px 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--dashboard-borda);
+  background: var(--dashboard-card);
+}
+
+.etapas-quadro__etapa {
+  display: flex;
+  min-height: 56px;
+  padding: 0 2px 8px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--dashboard-texto-suave);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.etapas-quadro__numero {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--dashboard-borda);
+  border-radius: 50%;
+  background: var(--dashboard-card);
+  color: var(--dashboard-texto-titulo);
+  font-weight: 800;
+}
+
+.etapas-quadro__etapa[aria-pressed="true"] {
+  border-bottom-color: var(--itc-azul);
+  color: var(--dashboard-texto-titulo);
+  font-weight: 800;
+}
+
+.etapas-quadro__etapa[aria-pressed="true"] .etapas-quadro__numero {
+  border-color: var(--itc-azul);
+  background: var(--itc-azul);
+  color: #FFFFFF;
+}
+
+.etapas-quadro__etapa:focus-visible {
+  outline: 2px solid var(--itc-azul);
+  outline-offset: -2px;
+}
+
+.cartao-candidato__mudar {
+  display: flex;
+  gap: 8px;
+}
+
+.cartao-candidato__mudar > :last-child {
+  flex: 1;
+}
